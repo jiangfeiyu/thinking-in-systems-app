@@ -1,4 +1,5 @@
 compile_full_book.py
+drills_ep*.py
 start_mobile_server.bat
 _verify_*.png
 _chk.js

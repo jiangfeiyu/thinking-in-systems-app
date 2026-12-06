@@ -238,9 +238,7 @@
     }
     .lesson-card:active { transform: scale(0.985); }
     .lesson-card.done { border-color: var(--emerald); background: #F7FCF9; }
-    .lesson-card.interactive { border-color: var(--amber); background: linear-gradient(135deg, #FFFEFA 0%, #FFF9EC 100%); box-shadow: 0 6px 16px rgba(217,119,6,0.12); }
-    .lesson-card.interactive .lc-num { background: linear-gradient(135deg, #D97706, #B45309); color: #FFFEFA; }
-    .lesson-card.done.interactive .lc-num { background: var(--emerald); color: #fff; }
+    .lesson-card.interactive { border-color: #C7D7DC; background: var(--card); }
     .lc-num {
       width: 42px; height: 42px; border-radius: 12px;
       background: var(--teal); color: #FDE68A;
@@ -251,7 +249,7 @@
     .lc-body { flex: 1; min-width: 0; }
     .lc-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--amber); }
     .lc-toy-tag { background: var(--emerald-soft); color: var(--emerald); padding: 1px 6px; border-radius: 6px; font-size: 10.5px; }
-    .lc-v2-tag { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 900; border: 1px solid rgba(217,119,6,0.35); }
+    .lc-v2-tag { background: var(--emerald-soft); color: var(--emerald); padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 800; border: 1px solid rgba(30,122,95,0.25); }
     .lc-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.32; }
     .lc-go { font-size: 18px; color: var(--teal); font-weight: 900; }
 
@@ -469,6 +467,43 @@
     .hm-val { font-size: 13px; font-weight: 900; font-family: Consolas, monospace; }
     .hm-val.good { color: var(--emerald); }
     .hm-val.bad { color: var(--crimson); }
+    .hm-val.warn { color: var(--amber); }
+    .lever-switch {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #F4FBF8; border: 1.5px solid #B7E0D0; border-radius: 11px;
+      padding: 9px 11px; margin: 8px 0 9px; cursor: pointer; transition: all 0.16s;
+    }
+    .lever-switch.on { background: var(--emerald-soft); border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(30,122,95,0.16); }
+    .lever-sw-txt { font-size: 12.5px; font-weight: 800; color: #0F513D; line-height: 1.38; }
+    .lever-sw-sub { font-size: 11px; font-weight: 600; color: #3A6B5C; margin-top: 2px; }
+    .layer-scene {
+      border-radius: 13px; overflow: hidden; padding: 13px 11px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .layer-scene.theme-iceberg {
+      border: 1.5px solid #B7D4DF;
+      background: linear-gradient(180deg, #E8F4F8 0%, #D5EAF2 27%, #1C5D73 28%, #0E3849 62%, #082330 100%);
+    }
+    .layer-scene.theme-ladder {
+      border: 1.5px solid #E5D4B3;
+      background: linear-gradient(180deg, #FFFBF0 0%, #F7EFE0 50%, #EFE6D5 100%);
+    }
+    .layer-scene.theme-rings {
+      border: 1.5px solid #C6DCE2;
+      background: linear-gradient(180deg, #F3F9FA 0%, #E7F2F5 55%, #DAEAF0 100%);
+    }
+    .layer-card-btn {
+      border: 2px solid #D5CEC2; border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.16s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #FFFEFA; color: var(--ink); width: 100%;
+    }
+    .layer-card-btn.active { border-color: var(--teal); background: #EEF7F9; box-shadow: 0 0 0 3px rgba(15,76,92,0.18); transform: scale(1.01); }
+    .layer-card-btn.seen .ice-check { background: var(--emerald); color: #fff; }
+    .layer-scene.theme-ladder .layer-card-btn .ice-check,
+    .layer-scene.theme-rings .layer-card-btn .ice-check { background: var(--teal-soft); color: var(--teal); }
+    .layer-scene.theme-ladder .layer-card-btn.seen .ice-check,
+    .layer-scene.theme-rings .layer-card-btn.seen .ice-check { background: var(--emerald); color: #fff; }
     .model-quote {
       margin-top: 10px; background: #EEF6F8; border: 1px solid #C5DFE6; border-left: 4px solid var(--teal);
       border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; color: var(--teal); font-weight: 700;
@@ -568,7 +603,7 @@
       padding: 8px 6px; text-align: center;
     }
     .kpi-lbl { font-size: 10.8px; font-weight: 800; color: var(--slate); }
-    .kpi-val { font-size: 16.5px; font-weight: 900; margin-top: 2px; font-family: Consolas, monospace; color: var(--ink); }
+    .kpi-val { font-size: 14.5px; font-weight: 900; margin-top: 2px; font-family: Consolas, monospace; color: var(--ink); line-height: 1.25; }
     .kpi-val.amber { color: var(--amber); }
     .kpi-val.good { color: var(--emerald); }
     .kpi-val.bad { color: var(--crimson); }
@@ -1289,7 +1324,8 @@
         nextBtn.textContent = '完成并返回地图 ✓';
         nextBtn.className = 'btn-next good';
       } else if (dStart > 0 && curCardIdx === dStart - 1) {
-        nextBtn.textContent = '听完原声，进入 5 步真交互闯关 →';
+        const drillCnt = Math.max(1, total - dStart - 1);
+        nextBtn.textContent = `听完原声，进入 ${drillCnt} 步真交互闯关 →`;
         nextBtn.className = 'btn-next good';
       } else {
         nextBtn.textContent = '下一页 →';
@@ -1378,8 +1414,10 @@
         if (shouldAutoPlay) toggleStory();
       } else if (card.type === 'toy_slinky') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 物理体感</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="slinky-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1389,12 +1427,16 @@
               </div>
               <div id="slinky-note" class="m-fb"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         runSlinkyAnim('spring');
       } else if (card.type === 'toy_pyramid') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>互动透视</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <div>
               <button class="pyr-btn active" onclick="pickPyr(this, 0)">★ 顶层：功能与目标（终极核弹）</button>
@@ -1402,12 +1444,16 @@
               <button class="pyr-btn" onclick="pickPyr(this, 2)">● 底层：具体要素与人员（影响最弱）</button>
             </div>
             <div id="pyr-out" class="m-fb good"></div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         pickPyr(document.querySelectorAll('.pyr-btn')[0], 0);
       } else if (card.type === 'toy_bathtub') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>存量沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="bath-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1421,12 +1467,16 @@
               <input id="bt-out" class="big-slider" type="range" min="10" max="100" step="5" value="45" oninput="drawBathtub()" />
               <div id="bt-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         drawBathtub();
       } else if (card.type === 'toy_delay') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>延迟沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="m-delay-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1440,13 +1490,17 @@
               </label>
               <div id="md-diag" class="m-fb bad" style="margin-top:10px;"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         drawMiniDelay();
       } else if (card.type === 'toy_sonar') {
         const isE = card.skin === 'energy';
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>红线沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="sn-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1464,12 +1518,16 @@
               </label>
               <div id="sn-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         drawSonar(card.skin);
       } else if (card.type === 'toy_erosion') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>滑坡沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="er-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1483,12 +1541,16 @@
               </label>
               <div id="er-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         drawErosion();
       } else if (card.type === 'toy_burden') {
         body.innerHTML = `
-          <span class="step-chip chip-play">${card.chip}</span>
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>上瘾沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
           <div class="toy-box toy-layout">
             <canvas id="bd-cv" class="toy-canvas" width="540" height="270"></canvas>
             <div>
@@ -1502,8 +1564,103 @@
               <input id="bd-fund" class="big-slider" type="range" min="0" max="100" step="5" value="15" oninput="drawBurden()" />
               <div id="bd-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-          </div>`;
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
         drawBurden();
+      } else if (card.type === 'toy_sim') {
+        const kLbls = card.kpiLabels || ['系统主存量', '关键风险/压力', '最终状态'];
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>实时动力学沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="gsim-cv" class="toy-canvas" width="560" height="295"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800;">
+                <span>${card.sliderLbl || '投入/推进强度'}</span>
+                <span id="gsim-val" style="color:#0F4C5C; font-family:Consolas,monospace; font-size:15px;">${card.sliderVal ?? 45}${card.sliderUnit ?? '%'}</span>
+              </div>
+              <input id="gsim-slide" class="big-slider" type="range" min="${card.sliderMin ?? 10}" max="${card.sliderMax ?? 100}" step="1" value="${card.sliderVal ?? 45}" oninput="drawGenericSim()" />
+              <label id="gsim-lev-box" class="lever-switch">
+                <div>
+                  <div class="lever-sw-txt">${card.switchLbl || '🛡️ 开启系统高杠杆开关'}</div>
+                  <div class="lever-sw-sub">${card.switchSub || '打开后观察曲线如何瞬间反转'}</div>
+                </div>
+                <input id="gsim-lever" type="checkbox" style="width:20px; height:20px; accent-color:#1E7A5F; flex-shrink:0;" onchange="drawGenericSim()" />
+              </label>
+              <div class="kpi-strip">
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[0]}</div><div id="gsim-k0" class="kpi-val">-</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[1]}</div><div id="gsim-k1" class="kpi-val">-</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[2]}</div><div id="gsim-k2" class="kpi-val">-</div></div>
+              </div>
+              <div id="gsim-diag" class="m-fb"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawGenericSim();
+      } else if (card.type === 'toy_layers') {
+        const lCnt = card.cases[0].layers.length;
+        glState = { caseIdx: 0, layer: 0, seen: Array(lCnt).fill(false) };
+        glState.seen[0] = true;
+        const theme = card.theme || 'rings';
+        const isIce = theme === 'iceberg';
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>结构透视机关</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="seg-bar">
+            ${card.cases.map((cs, ci) => `<button class="seg-btn ${ci === 0 ? 'active' : ''}" id="gl-c-${ci}" onclick="setGenericLayerCase(${ci})">${cs.tab}</button>`).join('')}
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="layer-scene theme-${theme}">
+              <div class="ice-prog" style="${isIce ? '' : 'color:#0F4C5C;'}">
+                <span>逐层点击探测，对比表层与底层威力</span>
+                <span id="gl-seen-cnt">已探测 1/${lCnt}</span>
+              </div>
+              ${card.cases[0].layers.map((ly, li) => {
+                const wPct = theme === 'ladder' ? (68 + Math.round((li / Math.max(1, lCnt - 1)) * 30)) : (isIce ? (68 + li * 15) : 100);
+                const cls = isIce ? `ice-layer l${Math.min(3, li + 1)} ${li === 0 ? 'active seen' : ''}` : `layer-card-btn ${li === 0 ? 'active seen' : ''}`;
+                const water = (isIce && li === 0) ? '<div class="ice-waterline">🌊 水面线 · 多数人的归因止步于此 🌊</div>' : '';
+                return `
+                  <button class="${cls}" id="gl-l-${li}" style="width:${wPct}%" onclick="pickGenericLayer(${li})">
+                    <div>
+                      <div class="ice-l-title" id="gl-lt-${li}">${ly.title}</div>
+                      <div class="ice-l-sub" id="gl-ls-${li}">${ly.sub}</div>
+                    </div>
+                    <span class="ice-check">${li === 0 ? '✓ 已看' : '点我探测'}</span>
+                  </button>${water}`;
+              }).join('')}
+            </div>
+            <div id="gl-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        renderGenericLayerDetail();
+      } else if (card.type === 'toy_loop') {
+        gloopSeen = Array(card.modes.length).fill(false);
+        gloopSeen[0] = true;
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>因果回路手术刀</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="seg-bar">
+            ${card.modes.map((md, mi) => `<button class="seg-btn ${mi === 0 ? 'active' : ''}" id="gloop-b-${mi}" onclick="pickGenericLoop(${mi})">${md.tab}</button>`).join('')}
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="bnd-stage">
+              <div id="gloop-status" class="bnd-status s-narrow"></div>
+              <div id="gloop-svg-host"></div>
+            </div>
+            <div id="gloop-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        pickGenericLoop(0);
       } else if (card.type === 'hook') {
         const metrics = card.metrics || [
           { lbl: 'Bug 平均修复时长', val: '2天 → 1天 (-50%)', cls: 'good' },
@@ -2709,6 +2866,400 @@
       if (doneCnt === totalQ) {
         const nextBtn = document.getElementById('lo-next');
         if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '2/2 闯关完成，领取通关沉淀 →'; }
+      }
+    }
+
+    // ---------- Universal Data-Driven Interactive Engines (All 30 Episodes!) ----------
+    // Engine A: Generic Real-Time System Dynamics Canvas Simulator (10 real physics models)
+    function runSimModel(model, v, lever) {
+      const N = 50;
+      const a = [], b = [];
+      const u = v / 100; // 0.1..1.0
+      let k0 = '', k1 = '', k2 = '', tone = 'good', dangerY = 20, yMax = 100;
+
+      if (model === 'r_vs_b') {
+        // EP04: Reinforcing loop (Rule of 70 compounding) vs Balancing brake
+        const rate = 0.02 + u * 0.10;
+        let xR = 12, xB = 12;
+        for (let t = 0; t <= N; t++) {
+          a.push(xR); b.push(xB);
+          const effR = lever ? rate * 0.55 : rate;
+          xR = Math.min(100, xR * (1 + effR * (1 - (lever ? xR / 95 : 0))));
+          xB = xB + (62 - xB) * (0.08 + u * 0.14);
+        }
+        const dbl = Math.max(1, Math.round(70 / (rate * 100)));
+        k0 = Math.round(a[N]) + '分'; k1 = `约${dbl}期翻倍`; k2 = lever ? '受控稳态' : (a[N] > 85 ? '雪球失控' : '温和增长');
+        tone = lever ? 'good' : (a[N] > 85 ? 'bad' : 'warn');
+        dangerY = undefined;
+      } else if (model === 'dom_shift') {
+        // EP05: Population / Capital inflow vs Depreciation lifetime -> Dominance Shift
+        let st = 40;
+        const inflowR = 0.04 + u * 0.12;
+        const depR = lever ? 0.045 : 0.105;
+        for (let t = 0; t <= N; t++) {
+          a.push(st);
+          b.push(Math.min(100, (inflowR - depR) * 450 + 50));
+          st = Math.max(4, Math.min(100, st + st * (inflowR - depR) * (1 - st / 115)));
+        }
+        k0 = Math.round(a[N]) + '%'; k1 = lever ? '寿命翻倍' : '高折旧损耗'; k2 = a[N] > 60 ? '增长回路主导' : '衰落回路主导';
+        tone = a[N] > 60 ? 'good' : 'bad';
+      } else if (model === 'nonrenew') {
+        // EP07: Hubbert non-renewable oil stock vs extraction peak-and-crash
+        let stock = 95;
+        const cap = lever ? Math.min(0.45, u) : u;
+        let peak = 0;
+        for (let t = 0; t <= N; t++) {
+          const ext = Math.min(stock, (0.03 + cap * 0.16) * stock * (1 + (lever ? 0 : (1 - stock / 100) * 0.9)));
+          peak = Math.max(peak, ext * 6.5);
+          a.push(stock);
+          b.push(Math.min(100, ext * 6.5));
+          stock = Math.max(0, stock - ext);
+        }
+        k0 = Math.round(a[N]) + '%储量'; k1 = `峰值${Math.round(peak)}`; k2 = lever ? '细水长流' : (a[N] < 15 ? '巅峰断崖枯竭' : '缓慢消耗');
+        tone = lever ? 'good' : (a[N] < 15 ? 'bad' : 'warn');
+      } else if (model === 'limit_factor') {
+        // EP11: Dynamic Limiting Factor (Barrel law)
+        let out = 32, bottle = 38;
+        for (let t = 0; t <= N; t++) {
+          a.push(out); b.push(bottle);
+          if (lever) {
+            bottle = Math.min(92, bottle + u * 2.2);
+            out = Math.min(92, out + (bottle - out) * 0.24 + u * 1.4);
+          } else {
+            // Pouring money into non-bottleneck -> output barely moves past bottle!
+            out = Math.min(bottle + 4, out + u * 0.28);
+            bottle = Math.max(30, bottle - (u > 0.65 ? 0.12 : 0));
+          }
+        }
+        k0 = Math.round(a[N]) + '分'; k1 = Math.round(b[N]) + '短板上限'; k2 = lever ? '精准破瓶颈' : '砸钱打水漂';
+        tone = lever ? 'good' : 'bad';
+      } else if (model === 'policy_resist') {
+        // EP12: Policy Resistance tug-of-war
+        let res = 42, pushBack = 20;
+        for (let t = 0; t <= N; t++) {
+          a.push(res); b.push(pushBack);
+          if (lever) {
+            pushBack = Math.max(6, pushBack - 1.2);
+            res = Math.min(90, res + (88 - res) * 0.11);
+          } else {
+            pushBack = Math.min(96, pushBack + (u * 95 - pushBack) * 0.2);
+            res = Math.max(18, Math.min(54, 42 + (u * 14 - pushBack * 0.18) + Math.sin(t * 0.6) * 2.5));
+          }
+        }
+        k0 = Math.round(a[N]) + '实效'; k1 = Math.round(b[N]) + '反弹阻力'; k2 = lever ? '共同目标脱困' : (b[N] > 55 ? '越推越反噬' : '僵持内耗');
+        tone = lever ? 'good' : (b[N] > 55 ? 'bad' : 'warn');
+      } else if (model === 'commons') {
+        // EP13: Tragedy of the Commons shared pasture
+        let grass = 85;
+        const load = lever ? Math.min(0.42, u * 0.55) : u;
+        let tot = 0;
+        for (let t = 0; t <= N; t++) {
+          const eat = Math.min(grass, load * 16 * (grass > 5 ? 1 : grass / 5));
+          a.push(grass);
+          b.push(Math.min(100, eat * 5.2));
+          tot += eat;
+          const regen = 0.26 * grass * (1 - grass / 100) * (grass < 20 ? (grass / 20) : 1);
+          grass = Math.max(0, Math.min(100, grass + regen - eat));
+        }
+        k0 = Math.round(a[N]) + '%草场'; k1 = `总产出${Math.round(tot)}`; k2 = lever ? '确权配额永续' : (a[N] < 20 ? '公地彻底荒漠' : '逼近超载');
+        tone = lever ? 'good' : (a[N] < 20 ? 'bad' : 'warn');
+      } else if (model === 'escalation') {
+        // EP15: Escalation / Price War
+        let margin = 72, rival = 25;
+        for (let t = 0; t <= N; t++) {
+          a.push(margin); b.push(rival);
+          if (lever) {
+            rival = Math.max(18, rival - 0.8);
+            margin = Math.min(86, margin + (84 - margin) * 0.09);
+          } else {
+            rival = Math.min(98, rival + u * 2.4);
+            margin = Math.max(2, margin - (u * 1.1 + rival * 0.015));
+          }
+        }
+        k0 = Math.round(a[N]) + '净利健康'; k1 = Math.round(b[N]) + '对手卷度'; k2 = lever ? '绝对价值止血' : (a[N] < 25 ? '双输血本无归' : '内卷消耗');
+        tone = lever ? 'good' : (a[N] < 25 ? 'bad' : 'warn');
+      } else if (model === 'richer') {
+        // EP16: Success to the Successful / Matthew effect
+        let eco = 65, mono = 35;
+        for (let t = 0; t <= N; t++) {
+          a.push(eco); b.push(mono);
+          if (lever) {
+            eco = Math.min(88, eco + (84 - eco) * 0.08);
+            mono = Math.max(42, mono - (mono - 45) * 0.08);
+          } else {
+            mono = Math.min(98, mono + u * 2.0 * (1 - mono / 105));
+            eco = Math.max(4, eco - u * 1.9);
+          }
+        }
+        k0 = Math.round(a[N]) + '生态活力'; k1 = Math.round(b[N]) + '%集中度'; k2 = lever ? '小生境共生' : (a[N] < 22 ? '赢家通吃枯竭' : '失衡分化');
+        tone = lever ? 'good' : (a[N] < 22 ? 'bad' : 'warn');
+      } else if (model === 'cycle_moat') {
+        // EP28: Business Moat & Capacity Cycle Oscillation
+        let cash = 68, supply = 45;
+        for (let t = 0; t <= N; t++) {
+          a.push(cash); b.push(supply);
+          if (lever) {
+            supply = 50 + Math.sin(t * 0.25) * 8;
+            cash = Math.min(94, cash + 0.55);
+          } else {
+            const wave = Math.sin(t * 0.35) * (25 + u * 28);
+            supply = Math.max(8, Math.min(98, 50 + wave));
+            cash = Math.max(4, Math.min(95, cash - (supply > 68 ? u * 2.4 : -0.7)));
+          }
+        }
+        k0 = Math.round(a[N]) + '护城河现金'; k1 = Math.round(Math.max(...b) - Math.min(...b)) + '周期振幅'; k2 = lever ? '厚缓冲穿越周期' : (a[N] < 25 ? '闪电扩张崩盘' : '剧烈震荡');
+        tone = lever ? 'good' : (a[N] < 25 ? 'bad' : 'warn');
+      } else {
+        // ai_addict (EP29): AI Cognitive Offloading Addiction vs Compounding
+        let muscle = 72, speed = 40;
+        for (let t = 0; t <= N; t++) {
+          a.push(muscle); b.push(speed);
+          if (lever) {
+            muscle = Math.min(96, muscle + 0.45);
+            speed = Math.min(94, speed + 1.05);
+          } else {
+            muscle = Math.max(8, muscle - u * 1.45);
+            const hallucCrash = t >= 34 ? (u * 52) : 0;
+            speed = Math.max(10, Math.min(95, 45 + u * 44 - hallucCrash));
+          }
+        }
+        k0 = Math.round(a[N]) + '判断肌肉'; k1 = Math.round(b[N]) + '最终产出'; k2 = lever ? '人机认知复利' : (a[N] < 30 ? '幻觉雪崩失能' : '技能退化中');
+        tone = lever ? 'good' : (a[N] < 30 ? 'bad' : 'warn');
+      }
+      return { a, b, k0, k1, k2, tone, dangerY, yMax };
+    }
+
+    function drawGenericSim() {
+      const card = curEp.cards[curCardIdx];
+      const sl = document.getElementById('gsim-slide');
+      const cb = document.getElementById('gsim-lever');
+      const cv = document.getElementById('gsim-cv');
+      if (!card || !sl || !cv) return;
+      const v = parseInt(sl.value, 10);
+      const lever = !!(cb && cb.checked);
+      document.getElementById('gsim-val').textContent = v + (card.sliderUnit ?? '%');
+      document.getElementById('gsim-lev-box')?.classList.toggle('on', lever);
+
+      const res = runSimModel(card.model, v, lever);
+      const k0 = document.getElementById('gsim-k0');
+      const k1 = document.getElementById('gsim-k1');
+      const k2 = document.getElementById('gsim-k2');
+      if (k0) { k0.textContent = res.k0; k0.className = 'kpi-val ' + (res.tone === 'bad' ? 'bad' : (res.tone === 'good' ? 'good' : 'amber')); }
+      if (k1) { k1.textContent = res.k1; k1.className = 'kpi-val amber'; }
+      if (k2) { k2.textContent = res.k2; k2.className = 'kpi-val ' + (res.tone === 'bad' ? 'bad' : (res.tone === 'good' ? 'good' : 'amber')); }
+
+      const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 38, padR = 16, padT = 28, padB = 26;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const n = res.a.length;
+      const xPx = i => padL + (i / Math.max(1, n - 1)) * plotW;
+      const yPx = val => padT + ((res.yMax - Math.max(0, Math.min(res.yMax, val))) / res.yMax) * plotH;
+
+      // Grid
+      ctx.strokeStyle = '#E6E0D4'; ctx.lineWidth = 1;
+      [0, 25, 50, 75, 100].forEach(yv => {
+        const py = yPx(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = '#738291'; ctx.font = '10.5px Consolas, sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), padL - 5, py + 3);
+      });
+
+      if (res.dangerY !== undefined) {
+        const yd = yPx(res.dangerY);
+        ctx.fillStyle = 'rgba(185,56,44,0.09)'; ctx.fillRect(padL, yd, plotW, yPx(0) - yd);
+        ctx.strokeStyle = 'rgba(185,56,44,0.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, yd); ctx.lineTo(w - padR, yd); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      // Curve B (dashed amber)
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      res.b.forEach((val, i) => i === 0 ? ctx.moveTo(xPx(i), yPx(val)) : ctx.lineTo(xPx(i), yPx(val)));
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Curve A (bold teal/emerald/crimson)
+      ctx.strokeStyle = res.tone === 'bad' ? '#B9382C' : (lever ? '#1E7A5F' : '#0F4C5C');
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      res.a.forEach((val, i) => i === 0 ? ctx.moveTo(xPx(i), yPx(val)) : ctx.lineTo(xPx(i), yPx(val)));
+      ctx.stroke();
+
+      // Legend & X axis (dynamically spaced so long labels never touch)
+      const legA = card.legendA || '━━ 主系统状态';
+      const legB = card.legendB || '--- 暗线/压力';
+      ctx.font = 'bold 11.2px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = res.tone === 'bad' ? '#B9382C' : (lever ? '#1E7A5F' : '#0F4C5C');
+      ctx.fillText(legA, padL + 6, padT - 10);
+      const legBx = padL + 6 + Math.max(152, ctx.measureText(legA).width + 20);
+      ctx.fillStyle = '#D97706';
+      ctx.fillText(legB, Math.min(w - 150, legBx), padT - 10);
+      ctx.fillStyle = '#526170'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('起点 T0', xPx(2), h - 8);
+      ctx.fillText('中期演进', xPx(Math.floor(n / 2)), h - 8);
+      ctx.fillText('长期结果 T50', xPx(n - 4), h - 8);
+
+      const d = document.getElementById('gsim-diag');
+      if (d) {
+        if (lever) {
+          d.className = 'm-fb good';
+          d.innerHTML = card.diagLever;
+          const nb = document.getElementById('lo-next');
+          if (nb) { nb.className = 'btn-next good'; nb.textContent = '已亲测高杠杆反转，进入下一机关 →'; }
+        } else if (v >= 65 || res.tone === 'bad') {
+          d.className = 'm-fb bad';
+          d.innerHTML = card.diagHigh;
+        } else {
+          d.className = 'm-fb warn';
+          d.innerHTML = card.diagLow;
+        }
+      }
+    }
+
+    // Engine B: Generic Multi-Layer Explorer (Iceberg / Leverage Ladder / Structural Rings)
+    let glState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+
+    function setGenericLayerCase(cIdx) {
+      const card = curEp.cards[curCardIdx];
+      if (!card || !card.cases || !card.cases[cIdx]) return;
+      glState.caseIdx = cIdx;
+      card.cases.forEach((_, i) => document.getElementById('gl-c-' + i)?.classList.toggle('active', i === cIdx));
+      const lys = card.cases[cIdx].layers;
+      lys.forEach((ly, li) => {
+        const t = document.getElementById('gl-lt-' + li);
+        const s = document.getElementById('gl-ls-' + li);
+        if (t) t.textContent = ly.title;
+        if (s) s.textContent = ly.sub;
+      });
+      renderGenericLayerDetail();
+    }
+
+    function pickGenericLayer(lIdx) {
+      const card = curEp.cards[curCardIdx];
+      const lCnt = card.cases[0].layers.length;
+      glState.layer = lIdx;
+      glState.seen[lIdx] = true;
+      for (let i = 0; i < lCnt; i++) {
+        const el = document.getElementById('gl-l-' + i);
+        if (!el) continue;
+        el.classList.toggle('active', i === lIdx);
+        el.classList.toggle('seen', glState.seen[i]);
+        const ck = el.querySelector('.ice-check');
+        if (ck) ck.textContent = glState.seen[i] ? '✓ 已探测' : '点我探测';
+      }
+      const cnt = glState.seen.filter(Boolean).length;
+      const cntEl = document.getElementById('gl-seen-cnt');
+      if (cntEl) cntEl.textContent = cnt === lCnt ? `${lCnt}/${lCnt} 全部穿透 ✓` : `已探测 ${cnt}/${lCnt}`;
+      if (cnt === lCnt) {
+        const nb = document.getElementById('lo-next');
+        if (nb) { nb.className = 'btn-next good'; nb.textContent = `全部 ${lCnt} 层穿透！进入下一步 →`; }
+      }
+      renderGenericLayerDetail();
+    }
+
+    function renderGenericLayerDetail() {
+      const card = curEp.cards[curCardIdx];
+      const host = document.getElementById('gl-detail');
+      if (!card || !host) return;
+      const item = card.cases[glState.caseIdx].layers[glState.layer];
+      const allSeen = glState.seen.every(Boolean);
+      host.innerHTML = `
+        <div class="m-fb ${item.cls || 'warn'}" style="margin-bottom:9px;">
+          <div style="font-size:11.5px; font-weight:900; margin-bottom:4px;">${item.badge}</div>
+          <div>${item.slice}</div>
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-card bad">
+            <div class="cmp-tag">✕ 表层惯性误区</div>
+            <div>${item.bad}</div>
+          </div>
+          <div class="cmp-card good">
+            <div class="cmp-tag">✓ 系统高杠杆动作</div>
+            <div>${item.good}</div>
+          </div>
+        </div>
+        <div style="font-size:11.8px; color:#526170; font-weight:700; margin-top:9px; padding:7px 10px; background:var(--paper); border-radius:9px;">
+          ${allSeen
+            ? '🏆 <b>全部层次穿透完成！</b>也可以切换上方「📖 原书对照」标签对比梅多斯原书经典案例。'
+            : '👇 点击左侧每一层逐一探测，亲眼对比不同层级的杠杆落差！'}
+        </div>`;
+    }
+
+    // Engine C: Generic 3-Mode Interactive SVG Causal Loop Surgery
+    let gloopSeen = [true, false, false];
+
+    function renderGenericLoopSvg(md) {
+      const tone = md.loopTone || 'bad';
+      const loopColor = tone === 'good' ? '#1E7A5F' : (tone === 'warn' ? '#D97706' : '#B9382C');
+      const nodeBg = tone === 'good' ? '#EAF6F1' : (tone === 'warn' ? '#FEF5E6' : '#FDEEEC');
+      const boxStroke = loopColor;
+      const boxFill = tone === 'good' ? 'rgba(30,122,95,0.06)' : (tone === 'warn' ? 'rgba(217,119,6,0.06)' : 'rgba(185,56,44,0.06)');
+      const [n0, n1, n2, n3] = md.nodes || ['节点A', '节点B', '节点C', '节点D'];
+      const mkId = 'garr-' + tone;
+      return `
+        <svg class="bnd-svg" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="${mkId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${loopColor}"/>
+            </marker>
+          </defs>
+          <rect x="28" y="20" width="464" height="240" rx="18" fill="${boxFill}" stroke="${boxStroke}" stroke-width="2.4" stroke-dasharray="8 5"/>
+          <text x="260" y="44" fill="${loopColor}" font-size="12" font-weight="900" text-anchor="middle">${md.loopLabel || '系统因果回路'}</text>
+
+          <path d="M 186 78 L 326 78" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 400 102 L 400 176" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 326 202 L 186 202" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 120 176 L 120 102" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+
+          <rect x="54" y="58" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="120" y="84" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n0}</text>
+
+          <rect x="334" y="58" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="400" y="84" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n1}</text>
+
+          <rect x="334" y="182" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="400" y="208" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n2}</text>
+
+          <rect x="54" y="182" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="120" y="208" fill="${loopColor}" font-size="12.5" font-weight="900" text-anchor="middle">${n3}</text>
+
+          <rect x="186" y="114" width="148" height="52" rx="13" fill="#0F4C5C" stroke="#FDE68A" stroke-width="2.2"/>
+          <text x="260" y="137" fill="#FFFEFA" font-size="12.5" font-weight="900" text-anchor="middle">${md.centerTitle || '核心动作'}</text>
+          <text x="260" y="155" fill="#FDE68A" font-size="10.8" font-weight="800" text-anchor="middle">${md.centerSub || ''}</text>
+        </svg>`;
+    }
+
+    function pickGenericLoop(idx) {
+      const card = curEp.cards[curCardIdx];
+      if (!card || !card.modes || !card.modes[idx]) return;
+      gloopSeen[idx] = true;
+      card.modes.forEach((_, i) => document.getElementById('gloop-b-' + i)?.classList.toggle('active', i === idx));
+      const m = card.modes[idx];
+      const st = document.getElementById('gloop-status');
+      if (st) { st.className = 'bnd-status ' + (m.statusCls || 's-narrow'); st.textContent = m.statusTxt; }
+      const host = document.getElementById('gloop-svg-host');
+      if (host) host.innerHTML = renderGenericLoopSvg(m);
+      const det = document.getElementById('gloop-detail');
+      if (det) {
+        const exp = gloopSeen.filter(Boolean).length;
+        const tot = card.modes.length;
+        det.innerHTML = `
+          <div class="s-card" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; color:#526170; margin-bottom:4px;">🔭 当前结构与连接</div>
+            <div style="font-size:13.2px;">${m.scope}</div>
+          </div>
+          <div class="m-fb ${m.loopTone === 'good' ? 'good' : (m.loopTone === 'bad' ? 'bad' : 'warn')}" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; margin-bottom:3px;">真实系统后果</div>
+            <div>${m.cost}</div>
+          </div>
+          <div class="s-note" style="margin-bottom:0;">
+            ${m.rule}
+            <div style="font-size:11.5px; color:#526170; margin-top:5px;">${exp === tot ? '🏆 全部模式对比完毕！进入换皮高压实战！' : `已对比 ${exp}/${tot} 种模式，点上方按钮切换体验`}</div>
+          </div>`;
+      }
+      if (gloopSeen[1] && gloopSeen.filter(Boolean).length >= 2) {
+        const nb = document.getElementById('lo-next');
+        if (nb) { nb.className = 'btn-next good'; nb.textContent = '已看穿因果回路！去打 2 场换皮实战 →'; }
       }
     }
 
