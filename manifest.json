@@ -1,0 +1,9 @@
+{
+  "name": "《系统之美》30集手机实战微课",
+  "short_name": "系统之美30集",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#0F4C5C",
+  "orientation": "portrait"
+}

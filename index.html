@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C5C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>《系统之美》30 集全书手机实战微课 V3</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-2: #EDE8DD;
+      --card: #FFFEFA;
+      --line: #DDD5C7;
+      --ink: #1B2632;
+      --slate: #526170;
+      --teal: #0F4C5C;
+      --teal-soft: #E8F3F5;
+      --amber: #D97706;
+      --amber-soft: #FEF5E6;
+      --emerald: #1E7A5F;
+      --emerald-soft: #EAF6F1;
+      --crimson: #B9382C;
+      --crimson-soft: #FDEEEC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      background: #1B242E;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 520px) {
+      body { display: flex; align-items: center; justify-content: center; padding: 14px; }
+      .phone-frame { height: min(890px, 95vh); border-radius: 30px; border: 6px solid #10171F; }
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--teal);
+      color: #FFFEFA;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .topbar > div:first-child { min-width: 0; }
+    .tb-title { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+    .tb-sub { font-size: 11px; color: #C5E2E8; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tb-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(253,230,138,0.45);
+      color: #FDE68A;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .view-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 13px 14px 24px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--card);
+      border-top: 1.5px solid var(--line);
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--teal); }
+    .nav-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+
+    /* Resume + Warmup Cards */
+    .resume-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFBF0;
+      border: 1.5px solid var(--amber);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      cursor: pointer;
+    }
+    .resume-pill.show { display: flex; }
+    .rp-txt { font-size: 13px; font-weight: 800; color: #7C4A03; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp-go { font-size: 12px; font-weight: 800; color: #fff; background: var(--amber); padding: 4px 10px; border-radius: 8px; flex-shrink: 0; }
+
+    .warmup-card {
+      background: linear-gradient(140deg, #0F4C5C 0%, #156073 100%);
+      color: #FFFEFA;
+      border-radius: 17px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 22px rgba(15, 76, 92, 0.22);
+      cursor: pointer;
+    }
+    .wc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wc-kicker { font-size: 11px; font-weight: 800; color: #FDE68A; letter-spacing: 0.7px; }
+    .wc-due { background: rgba(253,230,138,0.22); color: #FDE68A; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .wc-title { font-size: 16.5px; font-weight: 900; margin-top: 5px; }
+    .wc-sub { font-size: 12px; color: #D3EBF0; margin-top: 3px; }
+
+    /* Emergency Search Box */
+    .search-box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .search-input-row { display: flex; gap: 7px; align-items: center; }
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .search-clr {
+      border: none; background: var(--paper-2); color: var(--slate);
+      padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: none;
+    }
+    .search-clr.show { display: inline-block; }
+    .chip-wrap {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    }
+    .sym-chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--slate);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sym-chip.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); }
+
+    /* Stage Filter Pills */
+    .stage-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .stage-scroll::-webkit-scrollbar { display: none; }
+    .st-pill {
+      white-space: nowrap;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .st-pill.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); }
+
+    .stage-hdr {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 10px 2px 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27,38,50,0.04);
+    }
+    .lesson-card:active { transform: scale(0.985); }
+    .lesson-card.done { border-color: var(--emerald); background: #F7FCF9; }
+    .lc-num {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--teal); color: #FDE68A;
+      font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .lesson-card.done .lc-num { background: var(--emerald); color: #fff; }
+    .lc-body { flex: 1; min-width: 0; }
+    .lc-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--amber); }
+    .lc-toy-tag { background: var(--emerald-soft); color: var(--emerald); padding: 1px 6px; border-radius: 6px; font-size: 10.5px; }
+    .lc-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.32; }
+    .lc-go { font-size: 18px; color: var(--teal); font-weight: 900; }
+
+    /* Fullscreen Overlays (Lesson & Warmup SM-2) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+    }
+    .overlay.open { display: flex; }
+    .lo-head {
+      padding: calc(10px + env(safe-area-inset-top)) 12px 9px;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card); border-bottom: 1px solid var(--line);
+    }
+    .lo-close {
+      border: none; background: var(--paper-2); color: var(--ink);
+      width: 32px; height: 32px; border-radius: 9px; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    .lo-prog-bar { flex: 1; height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+    .lo-prog-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s; }
+    .lo-step { font-size: 11.5px; font-weight: 800; color: var(--slate); min-width: 34px; text-align: right; }
+    .auto-pill {
+      border: 1.5px solid var(--line); background: var(--paper); color: var(--slate);
+      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .auto-pill.on { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+
+    .lo-body { flex: 1; overflow-y: auto; padding: 13px 14px 20px; }
+    .lo-foot {
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line);
+      display: flex; gap: 9px;
+    }
+    .btn-back {
+      width: 78px; padding: 12px 0; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--paper);
+      color: var(--slate); font-weight: 800; font-size: 13.5px; cursor: pointer;
+    }
+    .btn-next {
+      flex: 1; padding: 12px 0; border-radius: 12px; border: none;
+      background: var(--teal); color: #FFFEFA; font-weight: 800; font-size: 14.5px; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 76, 92, 0.2);
+    }
+    .btn-next.good { background: var(--emerald); }
+
+    /* Story Audio Player + Live Caption Bar */
+    .story-stage {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 11px;
+      box-shadow: 0 6px 18px rgba(15, 76, 92, 0.08);
+    }
+    .s-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+    .live-cap-bar {
+      background: #142030;
+      color: #F8F6F1;
+      border-left: 6px solid #D97706;
+      padding: 10px 13px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      font-size: 14.8px;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+    .live-cap-bar.idle { color: #A6B8C8; font-weight: 500; font-size: 13px; border-left-color: #0F4C5C; }
+
+    .story-controls { padding: 9px 11px 11px; background: #FBF9F4; border-top: 1px solid #EAE3D7; }
+    .sc-top { display: flex; align-items: center; gap: 9px; }
+    .sc-play {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: var(--teal); color: #FDE68A; font-size: 15px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sc-play.playing { background: var(--amber); color: #fff; }
+    .sc-slider-wrap { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .sc-slider { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .sc-time { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--slate); font-family: Consolas, monospace; }
+    .sc-rate {
+      border: 1.5px solid var(--line); background: var(--card); color: var(--teal);
+      font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 8px; cursor: pointer;
+    }
+    .sc-extras { display: flex; gap: 7px; margin-top: 8px; }
+    .sc-ext-btn {
+      flex: 1; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--slate);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .sc-ext-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+    .cue-drawer {
+      display: none; max-height: 185px; overflow-y: auto;
+      padding: 7px 11px 9px; background: #FFFEFA; border-top: 1px dashed #E2DACB;
+    }
+    .cue-drawer.show { display: block; }
+    .cue-line {
+      padding: 6px 8px; border-radius: 8px; font-size: 12.8px; line-height: 1.46;
+      color: var(--slate); cursor: pointer; margin-bottom: 3px; display: flex; gap: 7px;
+    }
+    .cue-line .ct { font-family: Consolas, monospace; font-size: 10.5px; color: #8B98A5; flex-shrink: 0; margin-top: 2px; }
+    .cue-line.now { background: var(--teal-soft); color: var(--teal); font-weight: 800; }
+
+    /* Content Cards */
+    .step-chip {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; margin-bottom: 7px;
+      background: var(--teal-soft); color: var(--teal);
+    }
+    .chip-play { background: var(--emerald-soft); color: var(--emerald); }
+    .s-title {
+      font-family: "Songti SC", "Source Han Serif SC", Georgia, serif;
+      font-size: 19.5px; font-weight: 900; line-height: 1.28; margin-bottom: 9px;
+    }
+    .s-card {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 14px; padding: 11px 13px; font-size: 13.8px; line-height: 1.58; margin-bottom: 10px;
+    }
+    .s-bullet {
+      display: flex; gap: 8px; align-items: flex-start;
+      padding: 7px 8px; border-radius: 10px; margin-bottom: 4px;
+      border: 1.5px solid transparent; transition: all 0.2s; cursor: pointer;
+    }
+    .s-bullet:last-child { margin-bottom: 0; }
+    .s-bullet.lit { background: var(--amber-soft); border-color: rgba(217,119,6,0.48); }
+    .s-bullet.acc-crimson { border-left: 4px solid var(--crimson); background: #FFF8F7; }
+    .s-bullet.acc-emerald { border-left: 4px solid var(--emerald); background: #F5FCF9; }
+    .s-bullet.acc-amber { border-left: 4px solid var(--amber); background: #FFFBF2; }
+    .s-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+      background: var(--teal); color: #FDE68A; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    }
+    .s-bullet.lit .s-tag { background: var(--amber); color: #fff; }
+    .s-note {
+      background: #F4EFE4; border-left: 4px solid var(--amber); border-radius: 9px;
+      padding: 9px 11px; font-size: 12.8px; font-weight: 700; color: var(--ink); margin-bottom: 10px;
+    }
+
+    /* Sandboxes */
+    .toy-box {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 15px; padding: 12px; margin-bottom: 10px;
+    }
+    .toy-canvas {
+      width: 100%; height: 190px; background: #FCFBF7;
+      border: 1px solid #E5DFD3; border-radius: 11px; display: block; margin-bottom: 10px;
+    }
+    .big-slider { width: 100%; height: 10px; accent-color: var(--teal); margin: 6px 0; }
+    .m-fb {
+      border-radius: 11px; padding: 11px 12px; font-size: 13px; line-height: 1.55;
+      border-left: 5px solid var(--teal); background: var(--teal-soft);
+    }
+    .m-fb.good { background: var(--emerald-soft); border-left-color: var(--emerald); }
+    .m-fb.bad { background: var(--crimson-soft); border-left-color: var(--crimson); }
+    .m-fb.warn { background: var(--amber-soft); border-left-color: var(--amber); }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      flex: 1; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--teal);
+      font-size: 12.8px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn.quote { border-color: var(--line); background: var(--paper); color: var(--slate); }
+    .pyr-btn {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 2px solid var(--line); background: var(--paper);
+      font-size: 13.5px; font-weight: 800; margin-bottom: 7px; cursor: pointer;
+    }
+    .pyr-btn.active { border-color: var(--teal); background: var(--teal); color: #FDE68A; }
+
+    /* Podcast Tab */
+    .pod-ep-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+    .pod-ep-bar::-webkit-scrollbar { display: none; }
+    .pod-ep-pill {
+      white-space: nowrap; border: 1.5px solid var(--line); background: var(--card);
+      color: var(--slate); font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .pod-ep-pill.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    .pod-card {
+      background: linear-gradient(155deg, #132A38 0%, #0F4C5C 100%);
+      color: #FFFEFA; border-radius: 18px; padding: 15px 15px 13px; margin-bottom: 11px;
+      box-shadow: 0 12px 24px rgba(15, 76, 92, 0.25); position: sticky; top: 0; z-index: 10;
+    }
+    .pod-tag { font-size: 10.5px; font-weight: 800; color: #FDE68A; letter-spacing: 0.8px; }
+    .pod-title { font-size: 15.8px; font-weight: 900; margin-top: 3px; line-height: 1.3; }
+    .pod-live-cap {
+      margin-top: 9px; background: rgba(10, 18, 28, 0.72); border-left: 4px solid #FDE68A;
+      border-radius: 9px; padding: 8px 10px; min-height: 52px; font-size: 13.2px; line-height: 1.44;
+    }
+    .pod-live-spk { font-size: 11px; font-weight: 800; color: #FDE68A; margin-bottom: 2px; }
+    .pod-prog { width: 100%; accent-color: #FDE68A; margin: 9px 0 3px; cursor: pointer; }
+    .pod-times { display: flex; justify-content: space-between; font-size: 11px; color: #C5E2E8; font-family: Consolas, monospace; }
+    .pod-ctrls { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; gap: 5px; }
+    .pod-sm-btn {
+      background: rgba(255,255,255,0.14); border: none; color: #fff;
+      padding: 7px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .pod-sm-btn.on { background: rgba(253,230,138,0.24); color: #FDE68A; border: 1px solid rgba(253,230,138,0.5); }
+    .pod-play-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: none;
+      background: #FDE68A; color: #0F4C5C; font-size: 19px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .script-list { display: flex; flex-direction: column; gap: 8px; }
+    .bubble {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 13px; padding: 10px 12px; cursor: pointer;
+    }
+    .bubble.role-B { background: #FFFBF4; border-left: 4px solid var(--amber); }
+    .bubble.role-A { border-left: 4px solid var(--teal); }
+    .bubble.now { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 4px 12px rgba(15,76,92,0.14); }
+    .b-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 3px; }
+    .b-spk-A { color: var(--teal); }
+    .b-spk-B { color: var(--amber); }
+    .b-time { color: var(--slate); font-family: Consolas, monospace; }
+    .b-txt { font-size: 13.2px; line-height: 1.54; color: var(--ink); }
+
+    /* Tab 3: Practice / SM-2 / Notes */
+    .sub-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--paper-2); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .sub-seg-btn {
+      border: none; background: transparent; padding: 7px 4px; border-radius: 9px;
+      font-size: 12px; font-weight: 800; color: var(--slate); cursor: pointer;
+    }
+    .sub-seg-btn.active { background: var(--card); color: var(--teal); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .ifthen-card {
+      background: var(--card); border: 1.5px solid var(--line); border-left: 6px solid var(--emerald);
+      border-radius: 14px; padding: 12px 13px; margin-bottom: 10px;
+    }
+    .it-if { font-size: 13.2px; font-weight: 800; color: var(--crimson); line-height: 1.46; }
+    .it-then { font-size: 13.2px; font-weight: 700; color: var(--teal); margin-top: 5px; line-height: 1.46; }
+    .it-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; }
+    .it-cnt { font-size: 11.5px; font-weight: 800; color: var(--emerald); background: var(--emerald-soft); padding: 4px 9px; border-radius: 999px; }
+    .it-hit-btn {
+      border: none; background: var(--emerald); color: #fff;
+      font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+    }
+
+    .rev-card {
+      background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--teal);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .rev-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 800; }
+    .rev-due-badge { background: var(--crimson-soft); color: var(--crimson); padding: 2px 8px; border-radius: 999px; }
+    .rev-ok-badge { background: var(--emerald-soft); color: var(--emerald); padding: 2px 8px; border-radius: 999px; }
+    .rev-q { font-size: 13.8px; line-height: 1.56; margin-bottom: 10px; }
+    .rev-ans {
+      display: none; background: var(--emerald-soft); border-left: 4px solid var(--emerald);
+      border-radius: 9px; padding: 10px; font-size: 13px; line-height: 1.55; margin-bottom: 9px;
+    }
+    .rev-ans.show { display: block; }
+    .rev-btns { display: flex; gap: 7px; }
+    .rev-btn {
+      flex: 1; padding: 9px 6px; border-radius: 9px; border: 1.5px solid var(--line);
+      background: var(--paper); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .rev-btn.ok { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .rev-btn.warn { background: var(--amber-soft); color: #92400E; border-color: var(--amber); }
+
+    .note-input {
+      width: 100%; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 10px 11px; font-size: 13.5px; font-family: inherit;
+      background: #FFFEFA; color: var(--ink); margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="topbar">
+      <div>
+        <div class="tb-title">《系统之美》30 集全书微课</div>
+        <div class="tb-sub">零渲染完整故事 · 实时字幕 · 艾宾浩斯复刷 · 急诊反查</div>
+      </div>
+      <div id="top-streak" class="tb-badge">⚡ 0/30 集</div>
+    </header>
+
+    <main class="view-area" id="main-scroll">
+      <!-- TAB 1: FULL 30-EPISODE MAP & EMERGENCY SEARCH -->
+      <section id="pane-learn" class="tab-pane active">
+        <div id="resume-pill" class="resume-pill" onclick="resumeLast()">
+          <span id="rp-txt" class="rp-txt">▶ 继续上次学习</span>
+          <span class="rp-go">直达断点</span>
+        </div>
+
+        <div class="warmup-card" onclick="openWarmup()">
+          <div class="wc-top">
+            <span class="wc-kicker">🔥 艾宾浩斯跨章交错复刷（1 / 3 / 7 / 21 天）</span>
+            <span id="wc-due" class="wc-due">今日到期 3 题</span>
+          </div>
+          <div class="wc-title">今日 1 分钟情境热身（随机混考）</div>
+          <div class="wc-sub">不看章节名，10 秒认出真实烂摊子背后的底层陷阱与高杠杆解药</div>
+        </div>
+
+        <div class="search-box">
+          <div class="search-input-row">
+            <input id="em-search" class="search-input" type="text" placeholder="🔍 遇事急诊反查：如 推诿 / 插单 / 考核 / 精力..." oninput="renderHome()" />
+            <button id="em-clr" class="search-clr" onclick="clearSearch()">清除</button>
+          </div>
+          <div id="sym-chips" class="chip-wrap"></div>
+        </div>
+
+        <div id="stage-pills" class="stage-scroll"></div>
+        <div id="lesson-list"></div>
+      </section>
+
+      <!-- TAB 2: 4-EPISODE DUAL-HOST DEBATE PODCASTS -->
+      <section id="pane-podcast" class="tab-pane">
+        <div id="pod-ep-bar" class="pod-ep-bar"></div>
+
+        <div class="pod-card">
+          <div class="pod-tag">DUAL-HOST DEBATE · 4 集交锋专辑 · 锁屏可听</div>
+          <div id="pod-title" class="pod-title">-</div>
+          <div class="pod-live-cap">
+            <div class="pod-live-spk" id="pod-live-spk">🎧 点击播放开始双人交锋</div>
+            <div id="pod-live-txt">-</div>
+          </div>
+          <audio id="pod-audio" preload="metadata"></audio>
+          <input id="pod-seek" class="pod-prog" type="range" min="0" max="300" step="0.5" value="0" />
+          <div class="pod-times"><span id="pod-cur">00:00</span><span id="pod-dur">05:00</span></div>
+          <div class="pod-ctrls">
+            <button class="pod-sm-btn" onclick="skipPod(-15)">↺ 15s</button>
+            <button id="pod-play-btn" class="pod-play-btn" onclick="togglePod()">▶</button>
+            <button class="pod-sm-btn" onclick="skipPod(15)">15s ↻</button>
+            <button id="pod-rate-btn" class="pod-sm-btn" onclick="cyclePodRate()">1.0x</button>
+            <button id="pod-follow-btn" class="pod-sm-btn on" onclick="togglePodFollow()">🔄 跟随</button>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:#526170; margin:0 2px 8px;">
+          💬 完整交锋文稿（点击任意一句直接跳播）
+        </div>
+        <div id="script-list" class="script-list"></div>
+      </section>
+
+      <!-- TAB 3: PRACTICE / SM-2 / NOTES -->
+      <section id="pane-review" class="tab-pane">
+        <div class="sub-seg">
+          <button id="sub-ifthen-btn" class="sub-seg-btn active" onclick="switchSubTab('ifthen')">🎯 If-Then</button>
+          <button id="sub-sm2-btn" class="sub-seg-btn" onclick="switchSubTab('sm2')">🔁 30 情境卡</button>
+          <button id="sub-notes-btn" class="sub-seg-btn" onclick="switchSubTab('notes')">📝 实战联想</button>
+        </div>
+
+        <div id="sub-ifthen">
+          <div id="ifthen-list"></div>
+          <div class="action-row" style="margin-top:8px;">
+            <button class="mini-btn" onclick="exportWeeklyLog()">📋 复制本周实战复盘</button>
+            <button class="mini-btn quote" onclick="addCustomTrigger()">＋ 自定义 1 条</button>
+          </div>
+          <div id="log-toast" style="text-align:center; font-size:12px; font-weight:800; color:#1E7A5F; margin-top:8px; opacity:0; transition:opacity 0.2s;">✓ 已复制到剪贴板！</div>
+        </div>
+
+        <div id="sub-sm2" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span id="sm2-summary" style="font-size:12px; color:#526170; font-weight:800;">30 张纯情境反向诊断卡</span>
+            <button class="pod-sm-btn" style="background:#0F4C5C;" onclick="openWarmup()">🔥 开刷到期题</button>
+          </div>
+          <div id="sm2-list"></div>
+        </div>
+
+        <div id="sub-notes" style="display:none;">
+          <div id="notes-list"></div>
+          <button class="mini-btn" style="width:100%; margin-top:8px;" onclick="exportNotesMd()">📋 复制全部实战联想笔记 Markdown</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-pane="learn" onclick="switchTab('learn')">
+        <span class="ico">🎯</span><span>30集微课</span>
+      </button>
+      <button class="nav-btn" data-pane="podcast" onclick="switchTab('podcast')">
+        <span class="ico">🎧</span><span>交锋播客</span>
+      </button>
+      <button class="nav-btn" data-pane="review" onclick="switchTab('review')">
+        <span class="ico">⚡</span><span>实战复刷<span id="nav-due-badge" class="nav-badge">3</span></span>
+      </button>
+    </nav>
+
+    <!-- Fullscreen Lesson Runner Overlay -->
+    <div id="lesson-overlay" class="overlay">
+      <div class="lo-head">
+        <button class="lo-close" onclick="closeLesson()">✕</button>
+        <div class="lo-prog-bar"><div id="lo-fill" class="lo-prog-fill" style="width:0%"></div></div>
+        <div id="lo-step" class="lo-step">1/10</div>
+        <button id="auto-play-pill" class="auto-pill on" onclick="toggleAutoPlay()">▶ 连播开</button>
+      </div>
+      <div id="lo-body" class="lo-body"></div>
+      <div class="lo-foot">
+        <button id="lo-prev" class="btn-back" onclick="stepLesson(-1)">上一页</button>
+        <button id="lo-next" class="btn-next" onclick="stepLesson(1)">下一页 →</button>
+      </div>
+    </div>
+
+    <!-- Fullscreen SM-2 Interleaved Warmup Overlay -->
+    <div id="warmup-overlay" class="overlay">
+      <div class="lo-head">
+        <button class="lo-close" onclick="closeWarmup()">✕</button>
+        <div class="lo-prog-bar"><div id="wu-fill" class="lo-prog-fill" style="width:0%"></div></div>
+        <div id="wu-step" class="lo-step">1/3</div>
+      </div>
+      <div id="wu-body" class="lo-body"></div>
+    </div>
+  </div>
+
+  <audio id="story-audio" preload="metadata"></audio>
+  <script src="data/book_data.js"></script>
+  <script>
+    const BD = window.BOOK_DATA;
+    const RATES = [1.0, 1.25, 1.5];
+    const SM2_STEPS = [1, 3, 7, 21]; // days
+
+    // ---------- Persistent Local State ----------
+    let doneEps = JSON.parse(localStorage.getItem('tis3_done') || '[]');
+    let lastPos = JSON.parse(localStorage.getItem('tis3_last') || 'null'); // {epId, idx}
+    let autoPlayNext = JSON.parse(localStorage.getItem('tis3_auto') ?? 'true');
+    let sm2State = JSON.parse(localStorage.getItem('tis3_sm2') || '{}'); // id -> {level, dueTs}
+    let userNotes = JSON.parse(localStorage.getItem('tis3_notes') || '{}'); // epId -> text
+    let ifThenList = JSON.parse(localStorage.getItem('tis3_ifthen') || 'null') || [
+      { id: 'it_ep12', ifTxt: 'IF 我想发通知/立禁令强压跨部门或团队问题', thenTxt: 'THEN 先停 10 秒画“绳子另一头是谁、他在怕什么”，用信息透明替代硬压', hits: 0 },
+      { id: 'it_ep14', ifTxt: 'IF 连续两次延期我心软想放宽质量或验收标准', thenTxt: 'THEN 绝不降底线，改为立刻砍掉 30% 低优先级范围保核心质量', hits: 0 },
+      { id: 'it_ep21', ifTxt: 'IF 跨部门老提低质量需求我想在评审会吵架', thenTxt: 'THEN 把返工次数与挤出延期公示在共享看板上（第 6 级信息流）', hits: 0 }
+    ];
+
+    function saveAll() {
+      localStorage.setItem('tis3_done', JSON.stringify(doneEps));
+      localStorage.setItem('tis3_last', JSON.stringify(lastPos));
+      localStorage.setItem('tis3_auto', JSON.stringify(autoPlayNext));
+      localStorage.setItem('tis3_sm2', JSON.stringify(sm2State));
+      localStorage.setItem('tis3_notes', JSON.stringify(userNotes));
+      localStorage.setItem('tis3_ifthen', JSON.stringify(ifThenList));
+    }
+
+    function fmtTime(s) {
+      if (!isFinite(s) || s < 0) return '00:00';
+      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    // ---------- SM-2 Interleaved Spaced Repetition ----------
+    function getDueCards() {
+      const now = Date.now();
+      return BD.situationalDeck.filter(c => {
+        const st = sm2State[c.id];
+        return !st || st.dueTs <= now;
+      });
+    }
+
+    function rateSm2(cardId, good) {
+      const prev = sm2State[cardId] || { level: 0, dueTs: 0 };
+      const nextLv = good ? Math.min(SM2_STEPS.length - 1, prev.level + (prev.dueTs ? 1 : 0)) : 0;
+      const days = good ? SM2_STEPS[nextLv] : 1;
+      sm2State[cardId] = {
+        level: good ? Math.min(SM2_STEPS.length - 1, prev.level + 1) : 0,
+        days,
+        dueTs: Date.now() + days * 86400 * 1000
+      };
+      saveAll();
+    }
+
+    // ---------- Navigation ----------
+    let activeStage = 0; // 0 = all
+    let activeSymptom = null;
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+      document.getElementById('pane-' + name).classList.add('active');
+      if (name === 'review') { renderIfThen(); renderSm2List(); renderNotesList(); }
+    }
+    function switchSubTab(sub) {
+      ['ifthen', 'sm2', 'notes'].forEach(k => {
+        document.getElementById(`sub-${k}-btn`).classList.toggle('active', k === sub);
+        document.getElementById(`sub-${k}`).style.display = k === sub ? 'block' : 'none';
+      });
+      if (sub === 'sm2') renderSm2List();
+      if (sub === 'notes') renderNotesList();
+    }
+
+    // ---------- Home Rendering & Emergency Search ----------
+    function initHomeControls() {
+      document.getElementById('sym-chips').innerHTML = BD.symptoms.map((s, i) =>
+        `<button class="sym-chip" id="sym-${i}" onclick="toggleSymptom(${i})">${s.label}</button>`
+      ).join('');
+      document.getElementById('stage-pills').innerHTML =
+        `<button class="st-pill active" id="st-0" onclick="pickStage(0)">全部 30 集</button>` +
+        BD.stages.map(s => `<button class="st-pill" id="st-${s.id}" onclick="pickStage(${s.id})">${s.range}</button>`).join('');
+    }
+
+    function pickStage(sid) {
+      activeStage = sid;
+      document.querySelectorAll('.st-pill').forEach(el => el.classList.remove('active'));
+      document.getElementById('st-' + sid).classList.add('active');
+      renderHome();
+    }
+
+    function toggleSymptom(idx) {
+      activeSymptom = activeSymptom === idx ? null : idx;
+      document.querySelectorAll('.sym-chip').forEach((el, i) => el.classList.toggle('active', i === activeSymptom));
+      document.getElementById('em-search').value = '';
+      renderHome();
+    }
+
+    function clearSearch() {
+      document.getElementById('em-search').value = '';
+      activeSymptom = null;
+      document.querySelectorAll('.sym-chip').forEach(el => el.classList.remove('active'));
+      renderHome();
+    }
+
+    function renderHome() {
+      // Resume banner
+      const rp = document.getElementById('resume-pill');
+      if (lastPos && BD.episodes.some(e => e.id === lastPos.epId)) {
+        const ep = BD.episodes.find(e => e.id === lastPos.epId);
+        rp.classList.add('show');
+        document.getElementById('rp-txt').textContent = `▶ 上次读到：${ep.id} 第 ${lastPos.idx + 1} 页 · ${ep.title}`;
+      } else {
+        rp.classList.remove('show');
+      }
+
+      // Warmup count
+      const due = getDueCards();
+      const showDue = Math.min(3, due.length);
+      document.getElementById('wc-due').textContent = due.length ? `今日推荐 ${showDue} 题（共 ${due.length} 到期）` : '今日全部清零 ✓';
+      document.getElementById('nav-due-badge').textContent = due.length;
+      document.getElementById('top-streak').textContent = `⚡ ${doneEps.length}/30 集`;
+
+      // Filtering
+      const q = (document.getElementById('em-search').value || '').trim().toLowerCase();
+      document.getElementById('em-clr').classList.toggle('show', !!(q || activeSymptom !== null));
+
+      let eps = BD.episodes;
+      if (activeSymptom !== null) {
+        const sym = BD.symptoms[activeSymptom];
+        eps = eps.filter(e => sym.eps.includes(e.id));
+      } else if (q) {
+        eps = eps.filter(e => e.searchText.includes(q));
+      } else if (activeStage > 0) {
+        eps = eps.filter(e => e.stage === activeStage);
+      }
+
+      const list = document.getElementById('lesson-list');
+      if (!eps.length) {
+        list.innerHTML = `<div class="s-card" style="text-align:center; padding:24px;">未找到匹配集数，试试切换症状标签或清空搜索词。</div>`;
+        return;
+      }
+
+      let html = '';
+      let lastStage = -1;
+      eps.forEach(ep => {
+        if (!q && activeSymptom === null && ep.stage !== lastStage) {
+          lastStage = ep.stage;
+          const stObj = BD.stages.find(s => s.id === ep.stage);
+          html += `<div class="stage-hdr"><span>${stObj.name}</span><span>${stObj.range}</span></div>`;
+        }
+        const isDone = doneEps.includes(ep.id);
+        html += `
+          <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
+            <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
+            <div class="lc-body">
+              <div class="lc-meta">
+                <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
+                ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+              </div>
+              <div class="lc-title">${ep.title}</div>
+            </div>
+            <div class="lc-go">›</div>
+          </div>`;
+      });
+      list.innerHTML = html;
+    }
+
+    function resumeLast() {
+      if (lastPos) openLesson(lastPos.epId, lastPos.idx);
+    }
+
+    // ---------- SM-2 Warmup Runner (3 Interleaved Cards) ----------
+    let wuQueue = [];
+    let wuIdx = 0;
+
+    function openWarmup() {
+      const due = getDueCards();
+      const pool = due.length ? due : BD.situationalDeck;
+      // Shuffle for true Interleaving!
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      wuQueue = shuffled.slice(0, 3);
+      wuIdx = 0;
+      document.getElementById('warmup-overlay').classList.add('open');
+      renderWarmupCard();
+    }
+    function closeWarmup() {
+      document.getElementById('warmup-overlay').classList.remove('open');
+      renderHome();
+      renderSm2List();
+    }
+    function renderWarmupCard() {
+      if (wuIdx >= wuQueue.length) {
+        document.getElementById('wu-fill').style.width = '100%';
+        document.getElementById('wu-step').textContent = '完成';
+        document.getElementById('wu-body').innerHTML = `
+          <div style="text-align:center; padding:34px 12px;">
+            <div style="font-size:52px;">🔥</div>
+            <div class="s-title" style="margin-top:10px;">今日 1 分钟交错热身完成！</div>
+            <div style="font-size:13.5px; color:#526170; margin-top:6px;">大脑在无章节提示下完成 3 次真实情境检索，间隔已按艾宾浩斯曲线自动更新。</div>
+            <button class="btn-next good" style="width:100%; margin-top:22px;" onclick="closeWarmup()">回到全书地图 ✓</button>
+          </div>`;
+        return;
+      }
+      const c = wuQueue[wuIdx];
+      document.getElementById('wu-fill').style.width = Math.round(((wuIdx) / wuQueue.length) * 100) + '%';
+      document.getElementById('wu-step').textContent = `${wuIdx + 1}/${wuQueue.length}`;
+      document.getElementById('wu-body').innerHTML = `
+        <span class="step-chip" style="background:#FEF5E6; color:#D97706;">交错情境盲测 · 不提示章节名</span>
+        <div class="s-card" style="font-size:14.5px; line-height:1.65;">${c.front}</div>
+        <button id="wu-reveal" class="btn-next" style="width:100%; margin-bottom:12px;" onclick="document.getElementById('wu-ans').classList.add('show'); this.style.display='none'; document.getElementById('wu-rate-row').style.display='flex';">
+          👀 我想好了，揭晓高杠杆诊断
+        </button>
+        <div id="wu-ans" class="rev-ans" style="font-size:13.8px;">${c.back}</div>
+        <div id="wu-rate-row" class="rev-btns" style="display:none;">
+          <button class="rev-btn warn" onclick="finishWuItem('${c.id}', false)">🤔 犹豫/答偏（明天再考）</button>
+          <button class="rev-btn ok" onclick="finishWuItem('${c.id}', true)">⚡ 秒认出（拉长间隔）</button>
+        </div>`;
+    }
+    function finishWuItem(cid, good) {
+      rateSm2(cid, good);
+      wuIdx++;
+      renderWarmupCard();
+    }
+
+    // ---------- Story Audio Player & Lesson Runner ----------
+    const storyAudio = document.getElementById('story-audio');
+    let curEp = null;
+    let curCardIdx = 0;
+    let storyRateIdx = 0;
+    let autoTimer = null;
+
+    function stopStoryAudio() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      storyAudio.pause();
+      storyAudio.currentTime = 0;
+    }
+
+    function toggleAutoPlay() {
+      autoPlayNext = !autoPlayNext;
+      saveAll();
+      const pill = document.getElementById('auto-play-pill');
+      pill.classList.toggle('on', autoPlayNext);
+      pill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+    }
+
+    function openLesson(epId, startIdx = 0) {
+      podAudio.pause();
+      document.getElementById('pod-play-btn').textContent = '▶';
+      curEp = BD.episodes.find(e => e.id === epId);
+      curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, startIdx));
+      const pill = document.getElementById('auto-play-pill');
+      pill.classList.toggle('on', autoPlayNext);
+      pill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+      document.getElementById('lesson-overlay').classList.add('open');
+      renderCard(false);
+    }
+
+    function closeLesson() {
+      stopStoryAudio();
+      document.getElementById('lesson-overlay').classList.remove('open');
+      renderHome();
+    }
+
+    function renderCard(shouldAutoPlay = false) {
+      stopStoryAudio();
+      lastPos = { epId: curEp.id, idx: curCardIdx };
+      saveAll();
+
+      const total = curEp.cards.length;
+      const card = curEp.cards[curCardIdx];
+      document.getElementById('lo-fill').style.width = Math.round(((curCardIdx + 1) / total) * 100) + '%';
+      document.getElementById('lo-step').textContent = `${curCardIdx + 1}/${total}`;
+      document.getElementById('lo-prev').style.visibility = curCardIdx === 0 ? 'hidden' : 'visible';
+
+      const nextBtn = document.getElementById('lo-next');
+      nextBtn.textContent = curCardIdx === total - 1 ? '完成并返回地图 ✓' : '下一页 →';
+      nextBtn.className = 'btn-next' + (curCardIdx === total - 1 ? ' good' : '');
+
+      const body = document.getElementById('lo-body');
+      body.scrollTop = 0;
+
+      if (card.type === 'story') {
+        const cuesHtml = card.cues.map((c, idx) =>
+          `<div class="cue-line" id="scue-${idx}" onclick="jumpStory(${c.s})"><span class="ct">${fmtTime(c.s)}</span><span>${c.t}</span></div>`
+        ).join('');
+        const itemsHtml = card.items && card.items.length ? `
+          <div class="s-card">
+            <div style="font-size:11px; font-weight:800; color:#526170; margin-bottom:5px;">✨ 随语音自动亮灯（点击条目可直接跳听）</div>
+            ${card.items.map((it, i) => `
+              <div class="s-bullet ${i === 0 ? 'lit' : ''} ${it.accent ? 'acc-' + it.accent : ''}" onclick="jumpStory(${it.at || 0})">
+                <span class="s-tag">${it.tag}</span>
+                <span>${it.txt}</span>
+              </div>`).join('')}
+          </div>` : '';
+
+        body.innerHTML = `
+          <span class="step-chip">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="story-stage">
+            ${card.img ? `<img class="s-img" src="${card.img}" alt="" />` : ''}
+            <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放完整故事（${Math.round(card.duration)} 秒，实时同步大字字幕）</div>
+            <div class="story-controls">
+              <div class="sc-top">
+                <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
+                <div class="sc-slider-wrap">
+                  <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(card.duration)}" step="0.2" value="0" oninput="seekStory(this.value)" />
+                  <div class="sc-time"><span id="sc-cur">00:00</span><span>${fmtTime(card.duration)}</span></div>
+                </div>
+                <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
+              </div>
+              <div class="sc-extras">
+                <button id="sc-tr-btn" class="sc-ext-btn" onclick="toggleCueDrawer()">📜 同步逐句文字稿（点句跳播）</button>
+              </div>
+            </div>
+            <div id="cue-drawer" class="cue-drawer">${cuesHtml}</div>
+          </div>
+          ${itemsHtml}
+          ${card.note ? `<div class="s-note">💡 ${card.note}</div>` : ''}
+        `;
+        storyAudio.src = card.audio;
+        storyAudio.playbackRate = RATES[storyRateIdx];
+        if (shouldAutoPlay) toggleStory();
+      } else if (card.type === 'toy_slinky') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="slinky-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div class="action-row">
+              <button class="mini-btn" onclick="runSlinkyAnim('spring')">🌀 松手：金属弹簧</button>
+              <button class="mini-btn quote" onclick="runSlinkyAnim('box')">📦 松手：空纸盒</button>
+            </div>
+          </div>
+          <div id="slinky-note" class="m-fb"></div>`;
+        runSlinkyAnim('spring');
+      } else if (card.type === 'toy_pyramid') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <button class="pyr-btn active" onclick="pickPyr(this, 0)">★ 顶层：功能与目标（终极核弹）</button>
+            <button class="pyr-btn" onclick="pickPyr(this, 1)">▲ 中层：内在连接与规则（剧烈变革）</button>
+            <button class="pyr-btn" onclick="pickPyr(this, 2)">● 底层：具体要素与人员（影响最弱）</button>
+            <div id="pyr-out" class="m-fb good" style="margin-top:8px;"></div>
+          </div>`;
+        pickPyr(document.querySelectorAll('.pyr-btn')[0], 0);
+      } else if (card.type === 'toy_bathtub') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="bath-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
+              <span>流入水龙头（第 15 天调小后）</span><span id="bt-in-v" style="color:#1E7A5F;">60%</span>
+            </div>
+            <input id="bt-in" class="big-slider" type="range" min="10" max="100" step="5" value="60" oninput="drawBathtub()" />
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
+              <span>流出排水口（恒定消耗/偿还）</span><span id="bt-out-v" style="color:#B9382C;">45%</span>
+            </div>
+            <input id="bt-out" class="big-slider" type="range" min="10" max="100" step="5" value="45" oninput="drawBathtub()" />
+          </div>
+          <div id="bt-diag" class="m-fb"></div>`;
+        drawBathtub();
+      } else if (card.type === 'toy_delay') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="m-delay-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
+              <span>你的反应速度（交付固定 6 天）</span><span id="md-val" style="color:#0F4C5C;">1.5 天</span>
+            </div>
+            <input id="md-react" class="big-slider" type="range" min="1.5" max="8.0" step="0.5" value="1.5" oninput="drawMiniDelay()" />
+            <label style="display:flex; align-items:center; justify-content:space-between; background:#F6F3EC; padding:9px 11px; border-radius:10px; font-size:12.8px; font-weight:800; margin-top:6px;">
+              <span>💡 打开第 6 级杠杆：看见在途订单</span>
+              <input id="md-pipe" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawMiniDelay()" />
+            </label>
+          </div>
+          <div id="md-diag" class="m-fb bad"></div>`;
+        drawMiniDelay();
+      } else if (card.type === 'toy_sonar') {
+        const isE = card.skin === 'energy';
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="sn-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
+              <span>${isE ? '加班透支强度' : '船队捕捞强度'}</span><span id="sn-val" style="color:#0F4C5C;">70%</span>
+            </div>
+            <input id="sn-eff" class="big-slider" type="range" min="25" max="90" step="5" value="70" oninput="drawSonar('${card.skin}')" />
+            <label style="display:flex; align-items:center; justify-content:space-between; background:#FDEEEC; padding:8px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
+              <span>🚨 ${isE ? '开启咖啡因硬撑（屏蔽困倦刹车）' : '开启声呐拖网（拆掉自然刹车）'}</span>
+              <input id="sn-on" type="checkbox" checked style="width:18px; height:18px; accent-color:#B9382C;" onchange="drawSonar('${card.skin}')" />
+            </label>
+            <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:8px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
+              <span>🛡️ 开启 35% 红线硬熔断规则</span>
+              <input id="sn-guard" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawSonar('${card.skin}')" />
+            </label>
+          </div>
+          <div id="sn-diag" class="m-fb"></div>`;
+        drawSonar(card.skin);
+      } else if (card.type === 'toy_erosion') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="er-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
+              <span>心软妥协度（向糟糕现状看齐）</span><span id="er-val" style="color:#B9382C;">65%</span>
+            </div>
+            <input id="er-slide" class="big-slider" type="range" min="0" max="90" step="5" value="65" oninput="drawErosion()" />
+            <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:9px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
+              <span>🚀 向上锚定历史最佳表现（绝不降标）</span>
+              <input id="er-best" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawErosion()" />
+            </label>
+          </div>
+          <div id="er-diag" class="m-fb"></div>`;
+        drawErosion();
+      } else if (card.type === 'toy_burden') {
+        body.innerHTML = `
+          <span class="step-chip chip-play">${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="toy-box">
+            <canvas id="bd-cv" class="toy-canvas" width="360" height="190"></canvas>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
+              <span>短期救火/止痛药依赖</span><span id="bd-fix-v" style="color:#B9382C;">80%</span>
+            </div>
+            <input id="bd-fix" class="big-slider" type="range" min="0" max="100" step="5" value="80" oninput="drawBurden()" />
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
+              <span>底层重构/自愈能力投资</span><span id="bd-fund-v" style="color:#1E7A5F;">15%</span>
+            </div>
+            <input id="bd-fund" class="big-slider" type="range" min="0" max="100" step="5" value="15" oninput="drawBurden()" />
+          </div>
+          <div id="bd-diag" class="m-fb"></div>`;
+        drawBurden();
+      } else if (card.type === 'done') {
+        if (!doneEps.includes(curEp.id)) {
+          doneEps.push(curEp.id);
+          saveAll();
+        }
+        const added = ifThenList.some(x => x.id === card.ifthen.id);
+        const savedNote = userNotes[curEp.id] || '';
+        body.innerHTML = `
+          <div style="text-align:center; padding:8px 4px 6px;">
+            <div style="font-size:40px;">🏆</div>
+            <div class="s-title" style="margin-top:4px;">${card.title}</div>
+          </div>
+          <div class="s-card" style="background:#0F4C5C; color:#FFFEFA; border:none;">
+            <div style="font-size:11px; color:#FDE68A; font-weight:800; margin-bottom:6px;">本集必背核心心法</div>
+            ${card.mantras.map((m, i) => `<div style="font-size:13.8px; font-weight:700; line-height:1.5; margin-bottom:5px;">0${i+1}. ${m}</div>`).join('')}
+          </div>
+          <div class="s-card" style="background:#FFFBF0; border-color:rgba(217,119,6,0.45);">
+            <div style="font-size:12px; font-weight:800; color:#92400E;">🎤 15 秒生成效应（手机语音说 1 句大白话联想）：</div>
+            <div style="font-size:12px; color:#6B7785; margin-top:2px;">这集让你瞬间想到了工作/生活里的哪件真事或哪个人？</div>
+            <input id="ep-note-inp" class="note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="点键盘麦克风说 15 个字，自动存入「实战联想」本..." oninput="saveEpNote('${curEp.id}', this.value)" />
+          </div>
+          <div class="ifthen-card">
+            <div style="font-size:11.5px; font-weight:800; color:#1E7A5F; margin-bottom:5px;">🎯 装入本周 If-Then 行为改变开关</div>
+            <div class="it-if">${card.ifthen.ifTxt}</div>
+            <div class="it-then">${card.ifthen.thenTxt}</div>
+            <button id="add-it-btn" class="btn-next good" style="width:100%; margin-top:10px; padding:10px;" onclick="enrollEpTrigger()" ${added ? 'disabled' : ''}>
+              ${added ? '✓ 已装入我的「实战改变」清单' : '＋ 装入我的本周实战触发器'}
+            </button>
+          </div>`;
+      }
+    }
+
+    function saveEpNote(epId, txt) {
+      if (txt.trim()) userNotes[epId] = txt.trim();
+      else delete userNotes[epId];
+      saveAll();
+    }
+
+    function enrollEpTrigger() {
+      const card = curEp.cards[curCardIdx];
+      if (!ifThenList.some(x => x.id === card.ifthen.id)) {
+        ifThenList.unshift({ ...card.ifthen, hits: 0 });
+        saveAll();
+      }
+      const b = document.getElementById('add-it-btn');
+      if (b) { b.disabled = true; b.textContent = '✓ 已装入我的「实战改变」清单'; }
+    }
+
+    function stepLesson(delta, auto = false) {
+      if (delta > 0 && curCardIdx === curEp.cards.length - 1) { closeLesson(); return; }
+      curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, curCardIdx + delta));
+      const nextCard = curEp.cards[curCardIdx];
+      renderCard(auto && nextCard.type === 'story');
+    }
+
+    // Touch swipe navigation on lesson body (ignoring sliders/inputs)
+    let touchX0 = 0, touchY0 = 0;
+    const loBody = document.getElementById('lo-body');
+    loBody.addEventListener('touchstart', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') { touchX0 = -1; return; }
+      touchX0 = e.touches[0].clientX; touchY0 = e.touches[0].clientY;
+    }, { passive: true });
+    loBody.addEventListener('touchend', e => {
+      if (touchX0 < 0) return;
+      const dx = e.changedTouches[0].clientX - touchX0;
+      const dy = e.changedTouches[0].clientY - touchY0;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0 && curCardIdx < curEp.cards.length - 1) stepLesson(1, false);
+        if (dx > 0 && curCardIdx > 0) stepLesson(-1, false);
+      }
+    }, { passive: true });
+
+    // Story Audio Controls & Live Sync
+    function toggleStory() {
+      const btn = document.getElementById('sc-play-btn');
+      if (storyAudio.paused) {
+        storyAudio.play().catch(() => {});
+        if (btn) { btn.classList.add('playing'); btn.textContent = '⏸'; }
+      } else {
+        storyAudio.pause();
+        if (btn) { btn.classList.remove('playing'); btn.textContent = '▶'; }
+      }
+    }
+    function seekStory(val) { storyAudio.currentTime = parseFloat(val); }
+    function jumpStory(t) {
+      storyAudio.currentTime = t;
+      if (storyAudio.paused) toggleStory();
+    }
+    function cycleStoryRate() {
+      storyRateIdx = (storyRateIdx + 1) % RATES.length;
+      storyAudio.playbackRate = RATES[storyRateIdx];
+      const b = document.getElementById('sc-rate-btn');
+      if (b) b.textContent = RATES[storyRateIdx] + 'x';
+    }
+    function toggleCueDrawer() {
+      const d = document.getElementById('cue-drawer');
+      const b = document.getElementById('sc-tr-btn');
+      if (!d) return;
+      const open = d.classList.toggle('show');
+      if (b) b.classList.toggle('active', open);
+    }
+
+    storyAudio.addEventListener('timeupdate', () => {
+      if (!curEp) return;
+      const card = curEp.cards[curCardIdx];
+      if (!card || card.type !== 'story') return;
+      const t = storyAudio.currentTime;
+      const seek = document.getElementById('sc-seek');
+      const curEl = document.getElementById('sc-cur');
+      if (seek) seek.value = t;
+      if (curEl) curEl.textContent = fmtTime(t);
+
+      const cues = card.cues || [];
+      let hit = -1;
+      for (let i = 0; i < cues.length; i++) {
+        if (t >= cues[i].s - 0.08 && t <= cues[i].e + 0.35) { hit = i; break; }
+      }
+      const capBar = document.getElementById('live-cap-bar');
+      if (hit >= 0 && capBar) {
+        capBar.classList.remove('idle');
+        capBar.textContent = cues[hit].t;
+      }
+      document.querySelectorAll('.cue-line.now').forEach(el => el.classList.remove('now'));
+      if (hit >= 0) {
+        const cl = document.getElementById('scue-' + hit);
+        if (cl) {
+          cl.classList.add('now');
+          const d = document.getElementById('cue-drawer');
+          if (d && d.classList.contains('show')) cl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      if (card.items && card.items.length) {
+        let bIdx = 0;
+        for (let i = 0; i < card.items.length; i++) {
+          if (t >= (card.items[i].at || 0)) bIdx = i;
+        }
+        document.querySelectorAll('.s-bullet').forEach((el, i) => el.classList.toggle('lit', i === bIdx));
+      }
+    });
+
+    storyAudio.addEventListener('ended', () => {
+      const btn = document.getElementById('sc-play-btn');
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '↺'; }
+      if (autoPlayNext && curEp && curCardIdx < curEp.cards.length - 1) {
+        const nxt = curEp.cards[curCardIdx + 1];
+        if (nxt.type === 'story') {
+          autoTimer = setTimeout(() => stepLesson(1, true), 1200);
+        } else {
+          // Pause automatically on sandboxes / done cards!
+          autoTimer = setTimeout(() => stepLesson(1, false), 1400);
+        }
+      }
+    });
+
+    // ---------- Mini Sandboxes ----------
+    let slinkyRaf = null;
+    function runSlinkyAnim(kind) {
+      if (slinkyRaf) cancelAnimationFrame(slinkyRaf);
+      const cv = document.getElementById('slinky-cv'); if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const note = document.getElementById('slinky-note');
+      let t = 0;
+      note.className = 'm-fb ' + (kind === 'spring' ? 'good' : 'bad');
+      note.innerHTML = kind === 'spring'
+        ? '<b>🌀 金属螺旋弹簧：</b>松手后内在弹性结构让它反复弹跳！'
+        : '<b>📦 空纸盒：</b>一模一样的松手动作，只啪嗒砸地——结构决定行为。';
+      function frame() {
+        t += 0.055;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.strokeStyle = '#D8D1C4'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, 170); ctx.lineTo(340, 170); ctx.stroke();
+        ctx.fillStyle = '#0F4C5C'; ctx.fillRect(150, 16, 60, 12);
+        if (kind === 'spring') {
+          const bY = 124 + Math.sin(t * 3.4) * 36 * Math.exp(-t * 0.14);
+          ctx.strokeStyle = '#0F4C5C'; ctx.lineWidth = 3;
+          for (let i = 0; i < 10; i++) {
+            const y = 32 + ((bY - 32) / 10) * i;
+            ctx.beginPath(); ctx.ellipse(180, y, 28, 7, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        } else {
+          const y = Math.min(128, 32 + 0.5 * 380 * t * t);
+          ctx.fillStyle = '#D97706'; ctx.fillRect(145, y, 70, 42);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('空纸盒', 180, y + 26);
+        }
+        if (t < 8) slinkyRaf = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    const PYR_T = [
+      '<b>★ 改变目标 = 终极核弹</b><br>把球赛目标从“比谁赢”改成“比谁输”，球员场地不变，全场打法瞬间颠覆。',
+      '<b>▲ 改变连接与规则 = 剧烈变革</b><br>把“教授给学生打分”改成“学生给教授打分”，或让开发者直连凌晨告警，行为立刻蜕变。',
+      '<b>● 更换要素 = 影响最弱</b><br>换光 11 名球员只要规则没动，它仍是同一支球队；只换人不改结构，半年必重演。'
+    ];
+    function pickPyr(el, idx) {
+      document.querySelectorAll('.pyr-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const o = document.getElementById('pyr-out');
+      o.className = 'm-fb ' + (idx === 2 ? 'bad' : 'good');
+      o.innerHTML = PYR_T[idx];
+    }
+
+    function drawSimpleLines(cvId, lines, yMax, dangerY) {
+      const cv = document.getElementById(cvId); if (!cv) return;
+      const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+      const n = lines[0].data.length;
+      const xAt = i => 16 + (i / Math.max(1, n - 1)) * (w - 28);
+      const yAt = v => (h - 18) - (Math.max(0, Math.min(yMax, v)) / yMax) * (h - 32);
+      if (dangerY !== undefined) {
+        const yd = yAt(dangerY);
+        ctx.fillStyle = 'rgba(185,56,44,0.10)'; ctx.fillRect(16, yd, w - 28, h - 18 - yd);
+        ctx.strokeStyle = '#B9382C'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(16, yd); ctx.lineTo(w - 12, yd); ctx.stroke(); ctx.setLineDash([]);
+      }
+      lines.forEach(l => {
+        ctx.strokeStyle = l.color; ctx.lineWidth = l.w || 2.8;
+        if (l.dash) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        l.data.forEach((v, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v)));
+        ctx.stroke(); ctx.setLineDash([]);
+      });
+    }
+
+    function drawBathtub() {
+      const inflow = parseInt(document.getElementById('bt-in').value, 10);
+      const outflow = parseInt(document.getElementById('bt-out').value, 10);
+      document.getElementById('bt-in-v').textContent = inflow + '%';
+      document.getElementById('bt-out-v').textContent = outflow + '%';
+      let stock = 30; const sh = [];
+      for (let t = 0; t <= 45; t++) {
+        sh.push(stock);
+        const curIn = t < 15 ? 90 : inflow;
+        stock = Math.max(0, Math.min(100, stock + (curIn - outflow) * 0.065));
+      }
+      drawSimpleLines('bath-cv', [{ data: sh, color: '#0F4C5C', w: 3.2 }], 100);
+      const d = document.getElementById('bt-diag');
+      if (inflow > outflow) {
+        d.className = 'm-fb warn';
+        d.innerHTML = `<b>🛁 浴缸铁律验证！</b>第 15 天你把进水从 90% 砍到 ${inflow}%，但只要流入（${inflow}%）＞ 流出（${outflow}%），存量依然一路涨到 <b>${Math.round(sh[45])}%</b>！`;
+      } else if (inflow < outflow) {
+        d.className = 'm-fb good';
+        d.innerHTML = `<b>✓ 存量真正开始下降！</b>只有当流出（${outflow}%）大于流入（${inflow}%），存量才会回落至 ${Math.round(sh[45])}%。`;
+      } else {
+        d.className = 'm-fb';
+        d.innerHTML = `<b>⚖️ 动态平衡：</b>流入 = 流出（${inflow}%），存量稳稳锁定在 ${Math.round(sh[45])}%。`;
+      }
+    }
+
+    function drawMiniDelay() {
+      const react = parseFloat(document.getElementById('md-react').value);
+      const seePipe = document.getElementById('md-pipe').checked;
+      document.getElementById('md-val').textContent = `${react.toFixed(1)} 天`;
+      const deliv = 6, days = 65; let inv = 100, percDem = 10, pipe = Array(deliv).fill(10), stockouts = 0;
+      const invH = [], tgtH = [];
+      for (let t = 0; t <= days; t++) {
+        const dem = t >= 8 ? 11.5 : 10, tgt = percDem * 10;
+        invH.push(inv); tgtH.push(tgt);
+        const arr = pipe.shift();
+        if (inv + arr < dem - 0.01) stockouts++;
+        inv = Math.max(0, inv + arr - dem);
+        percDem += (dem - percDem) / 3;
+        const gap = seePipe ? (tgt + percDem * deliv) - (inv + pipe.reduce((a, b) => a + b, 0)) : (tgt - inv);
+        pipe.push(Math.max(0, percDem + gap / react));
+      }
+      const yMax = Math.max(180, Math.max(...invH) * 1.1);
+      drawSimpleLines('m-delay-cv', [
+        { data: tgtH, color: '#D97706', w: 1.8, dash: true },
+        { data: invH, color: stockouts > 0 ? '#B9382C' : '#0F4C5C', w: 2.8 }
+      ], yMax);
+      const amp = Math.round(Math.max(...invH.slice(8)) - Math.min(...invH.slice(8)));
+      const d = document.getElementById('md-diag');
+      if (seePipe) { d.className = 'm-fb good'; d.innerHTML = `<b>💡 第 6 级信息流生效！</b>看见在途订单后振幅仅 ${amp}，稳如泰山。`; }
+      else if (stockouts > 0 || amp > 75) { d.className = 'm-fb bad'; d.innerHTML = `<b>🚨 越心急越崩盘！</b>振幅 ${amp}${stockouts ? `、断货 ${stockouts} 天` : ''}。把滑块往右拖到 <b>7 天</b> 看看！`; }
+      else { d.className = 'm-fb good'; d.innerHTML = `<b>✓ 惊涛骇浪抚平！</b>放慢到 ${react} 天等在途落地再微调，振幅压低到 ${amp}，零断货。`; }
+    }
+
+    function drawSonar(skin) {
+      const eff = parseInt(document.getElementById('sn-eff').value, 10) / 100;
+      const sonar = document.getElementById('sn-on').checked;
+      const guard = document.getElementById('sn-guard').checked;
+      document.getElementById('sn-val').textContent = Math.round(eff * 100) + '%';
+      let stock = 85, dynE = eff, rest = false, tot = 0; const sh = [];
+      for (let t = 0; t <= 60; t++) {
+        if (guard) { if (stock < 38) rest = true; else if (stock > 62) rest = false; } else rest = false;
+        dynE = (!sonar && !guard) ? dynE + ((stock < 35 ? eff * 0.35 : eff) - dynE) * 0.28 : (rest ? eff * 0.18 : eff);
+        const catchable = sonar ? (stock > 2 ? 1 : stock / 2) : Math.min(1, stock / 55);
+        const harv = Math.min(stock, dynE * 24 * catchable);
+        sh.push(stock); tot += harv;
+        const allee = stock < 20 ? Math.pow(stock / 20, 2.2) : 1;
+        stock = Math.max(0, Math.min(100, stock + 0.45 * 0.95 * stock * (1 - stock / 100) * allee - harv));
+      }
+      drawSimpleLines('sn-cv', [{ data: sh, color: sh[60] < 15 ? '#B9382C' : '#0F4C5C', w: 3 }], 100, 20);
+      const d = document.getElementById('sn-diag');
+      if (sh[60] < 15) { d.className = 'm-fb bad'; d.innerHTML = `<b>🚨 碾穿 20% 红线永久崩盘！</b>累计总产出反而仅 ${Math.round(tot)}。打开下方「35% 红线硬熔断」对比总产出！`; }
+      else { d.className = 'm-fb good'; d.innerHTML = `<b>🌿 稳健永续！</b>剩余存量 ${Math.round(sh[60])}%，60 期累计总产出高达 <b>${Math.round(tot)}</b>！`; }
+    }
+
+    function drawErosion() {
+      const slide = parseInt(document.getElementById('er-slide').value, 10) / 100;
+      const bestOn = document.getElementById('er-best').checked;
+      document.getElementById('er-val').textContent = Math.round(slide * 100) + '%';
+      let g = 85, p = 76, best = 85; const gh = [], ph = [];
+      for (let w = 0; w <= 52; w++) {
+        gh.push(g); ph.push(p);
+        const shock = (w === 8 || w === 18) ? -8 : 0;
+        p = Math.max(10, Math.min(100, p + (g - p) * 0.16 - 4.4 + shock));
+        if (p > best) best = p;
+        g = bestOn ? Math.min(98, Math.max(g, best + 2)) : Math.max(15, g - Math.max(0, g - p) * slide * 0.22);
+      }
+      drawSimpleLines('er-cv', [{ data: gh, color: '#D97706', w: 2.2, dash: true }, { data: ph, color: '#0F4C5C', w: 3 }], 100, 45);
+      const d = document.getElementById('er-diag');
+      d.className = 'm-fb ' + (ph[52] < 50 ? 'bad' : ph[52] >= 75 ? 'good' : 'warn');
+      d.innerHTML = ph[52] < 50
+        ? `<b>🐸 温水煮青蛙成型：</b>目标从 85 滑到 ${Math.round(gh[52])}，实际表现跌到 ${Math.round(ph[52])} 分！把妥协度拉到 0% 或打开“向上锚定”。`
+        : `<b>⚓ 守住标杆成功：</b>第 52 周目标稳在 ${Math.round(gh[52])} 分，实际表现回升到 ${Math.round(ph[52])} 分！`;
+    }
+
+    function drawBurden() {
+      const fix = parseInt(document.getElementById('bd-fix').value, 10) / 100;
+      const fund = parseInt(document.getElementById('bd-fund').value, 10) / 100;
+      document.getElementById('bd-fix-v').textContent = Math.round(fix * 100) + '%';
+      document.getElementById('bd-fund-v').textContent = Math.round(fund * 100) + '%';
+      let cap = 68; const kh = [], ch = [];
+      for (let w = 0; w <= 52; w++) {
+        const af = w >= 30 ? 0 : fix;
+        kh.push(Math.max(5, Math.min(100, cap + af * 34 - 10)));
+        ch.push(cap);
+        cap = Math.max(4, Math.min(96, cap + fund * 2.15 * (w > 5 ? 1 : 0.4) - (af * 2.45 + 0.35)));
+      }
+      drawSimpleLines('bd-cv', [{ data: kh, color: '#0F4C5C', w: 3 }, { data: ch, color: '#B9382C', w: 2.4, dash: true }], 100, 25);
+      const d = document.getElementById('bd-diag');
+      d.className = 'm-fb ' + (ch[52] < 30 ? 'bad' : 'good');
+      d.innerHTML = ch[52] < 30
+        ? `<b>💉 救火成瘾雪崩：</b>前 25 周表面 KPI 光鲜，但红虚线（底层自愈力）萎缩到 ${Math.round(ch[52])} 分，第 30 周一停药瞬间崩盘！`
+        : `<b>🩺 双轨戒断成功：</b>底层自愈力重建到 ${Math.round(ch[52])} 分，第 30 周撤掉临时补丁依然稳健！`;
+    }
+
+    // ---------- Podcast Album Tab (4 Dual-Host Episodes) ----------
+    const podAudio = document.getElementById('pod-audio');
+    const podSeek = document.getElementById('pod-seek');
+    let curPodIdx = 0;
+    let podRateIdx = 0;
+    let podAutoFollow = true;
+    let lastPodTurnIdx = -1;
+
+    function initPodcasts() {
+      const bar = document.getElementById('pod-ep-bar');
+      bar.innerHTML = BD.podcasts.map((p, i) =>
+        `<button class="pod-ep-pill ${i === 0 ? 'active' : ''}" id="pe-${i}" onclick="selectPodcast(${i})">${p.id.toUpperCase()} 交锋</button>`
+      ).join('');
+      if (BD.podcasts.length) selectPodcast(0, false);
+    }
+
+    function selectPodcast(idx, autoStart = false) {
+      curPodIdx = idx;
+      lastPodTurnIdx = -1;
+      document.querySelectorAll('.pod-ep-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const p = BD.podcasts[idx];
+      document.getElementById('pod-title').textContent = p.title;
+      document.getElementById('pod-live-spk').textContent = '🎧 林深 × 苏明 · 点击播放';
+      document.getElementById('pod-live-txt').textContent = p.subtitle;
+      document.getElementById('pod-dur').textContent = fmtTime(p.duration);
+      podSeek.max = Math.ceil(p.duration);
+      podSeek.value = 0;
+      document.getElementById('pod-cur').textContent = '00:00';
+      podAudio.src = p.audio;
+      podAudio.playbackRate = RATES[podRateIdx];
+      document.getElementById('pod-play-btn').textContent = '▶';
+      document.getElementById('script-list').innerHTML = p.turns.map(t => `
+        <div class="bubble role-${t.role}" id="turn-${t.idx}" onclick="jumpPod(${t.start})">
+          <div class="b-meta"><span class="b-spk-${t.role}">${t.speaker}</span><span class="b-time">${fmtTime(t.start)}</span></div>
+          <div class="b-txt">${t.text}</div>
+        </div>`).join('');
+      if (autoStart) togglePod();
+    }
+
+    function togglePod() {
+      if (podAudio.paused) {
+        podAudio.play().catch(() => {});
+        document.getElementById('pod-play-btn').textContent = '⏸';
+        const p = BD.podcasts[curPodIdx];
+        if ('mediaSession' in navigator && p) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: p.title, artist: '林深 × 苏明 · 《系统之美》双人交锋播客' });
+        }
+      } else {
+        podAudio.pause();
+        document.getElementById('pod-play-btn').textContent = '▶';
+      }
+    }
+    function skipPod(delta) { podAudio.currentTime = Math.max(0, Math.min(podAudio.duration || 300, podAudio.currentTime + delta)); }
+    function jumpPod(t) { podAudio.currentTime = t; if (podAudio.paused) togglePod(); }
+    function cyclePodRate() {
+      podRateIdx = (podRateIdx + 1) % RATES.length;
+      podAudio.playbackRate = RATES[podRateIdx];
+      document.getElementById('pod-rate-btn').textContent = RATES[podRateIdx] + 'x';
+    }
+    function togglePodFollow() {
+      podAutoFollow = !podAutoFollow;
+      document.getElementById('pod-follow-btn').classList.toggle('on', podAutoFollow);
+    }
+    podAudio.addEventListener('timeupdate', () => {
+      const p = BD.podcasts[curPodIdx]; if (!p) return;
+      const t = podAudio.currentTime;
+      podSeek.value = t;
+      document.getElementById('pod-cur').textContent = fmtTime(t);
+      const cur = p.turns.find(x => t >= x.start && t <= x.end + 0.35);
+      if (cur && cur.idx !== lastPodTurnIdx) {
+        lastPodTurnIdx = cur.idx;
+        document.getElementById('pod-live-spk').textContent = (cur.role === 'A' ? '🔷 ' : '🔶 ') + cur.speaker;
+        document.getElementById('pod-live-txt').textContent = cur.text;
+        document.querySelectorAll('.bubble.now').forEach(el => el.classList.remove('now'));
+        const el = document.getElementById('turn-' + cur.idx);
+        if (el) {
+          el.classList.add('now');
+          if (podAutoFollow && document.getElementById('pane-podcast').classList.contains('active')) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+    });
+    podAudio.addEventListener('ended', () => { document.getElementById('pod-play-btn').textContent = '▶'; });
+    podSeek.addEventListener('input', () => { lastPodTurnIdx = -1; podAudio.currentTime = parseFloat(podSeek.value); });
+
+    // ---------- Tab 3: If-Then / SM-2 All 30 / Notes ----------
+    function renderIfThen() {
+      document.getElementById('ifthen-list').innerHTML = ifThenList.map((it, i) => `
+        <div class="ifthen-card">
+          <div class="it-if">${it.ifTxt}</div>
+          <div class="it-then">${it.thenTxt}</div>
+          <div class="it-foot">
+            <span class="it-cnt">本周成功刹车：${it.hits || 0} 次</span>
+            <button class="it-hit-btn" onclick="hitTrigger(${i})">✓ 今日触发 +1</button>
+          </div>
+        </div>`).join('');
+    }
+    function hitTrigger(idx) { ifThenList[idx].hits = (ifThenList[idx].hits || 0) + 1; saveAll(); renderIfThen(); }
+    function addCustomTrigger() {
+      const ifT = prompt('输入触发场景（IF 遇到什么情况...）：', 'IF 我在会上感觉被挑衅想立刻反驳');
+      if (!ifT) return;
+      const thenT = prompt('输入替代动作（THEN 我立刻做什么...）：', 'THEN 先深吸一口气，问对方“你最担心出现什么结果？”');
+      if (!thenT) return;
+      ifThenList.unshift({ id: 'it_' + Date.now(), ifTxt: ifT, thenTxt: thenT, hits: 0 });
+      saveAll(); renderIfThen();
+    }
+    function exportWeeklyLog() {
+      const today = new Date().toISOString().slice(0, 10);
+      const md = `# 《系统之美》本周实战复盘（${today}）\n\n## If-Then 触发器打卡\n` +
+        ifThenList.map((it, i) => `${i+1}. **${it.ifTxt}** → ${it.thenTxt}（本周触发 **${it.hits || 0}** 次）`).join('\n');
+      navigator.clipboard?.writeText(md).catch(() => {});
+      const t = document.getElementById('log-toast'); t.style.opacity = '1'; setTimeout(() => t.style.opacity = '0', 2500);
+    }
+
+    function renderSm2List() {
+      const now = Date.now();
+      const dueCnt = getDueCards().length;
+      document.getElementById('sm2-summary').textContent = `共 30 张 · 当前到期 ${dueCnt} 张`;
+      document.getElementById('sm2-list').innerHTML = BD.situationalDeck.map((c, i) => {
+        const st = sm2State[c.id];
+        const isDue = !st || st.dueTs <= now;
+        const leftDays = st ? Math.max(1, Math.ceil((st.dueTs - now) / 86400000)) : 0;
+        return `
+          <div class="rev-card">
+            <div class="rev-meta">
+              <span style="color:#D97706;">#${String(c.num).padStart(2, '0')} · ${c.tag}</span>
+              <span class="${isDue ? 'rev-due-badge' : 'rev-ok-badge'}">${isDue ? '今日到期' : `${leftDays}天后复刷`}</span>
+            </div>
+            <div class="rev-q">${c.front}</div>
+            <div id="sm-ans-${i}" class="rev-ans">${c.back}</div>
+            <div class="rev-btns">
+              <button class="rev-btn" onclick="document.getElementById('sm-ans-${i}').classList.toggle('show')">👀 答案</button>
+              <button class="rev-btn warn" onclick="rateSm2('${c.id}', false); renderSm2List(); renderHome();">🤔 明天考</button>
+              <button class="rev-btn ok" onclick="rateSm2('${c.id}', true); renderSm2List(); renderHome();">⚡ 秒认出</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderNotesList() {
+      const entries = Object.entries(userNotes);
+      const box = document.getElementById('notes-list');
+      if (!entries.length) {
+        box.innerHTML = `<div class="s-card" style="text-align:center; padding:26px 14px; color:#526170;">还没有联想笔记。<br>每关通关时花 15 秒语音说一句“这集让我想到身边的哪件事”，就会自动沉淀在这里！</div>`;
+        return;
+      }
+      box.innerHTML = entries.map(([epId, txt]) => {
+        const ep = BD.episodes.find(e => e.id === epId);
+        return `<div class="s-card">
+          <div style="font-size:11.5px; font-weight:800; color:#D97706; margin-bottom:4px;">${epId} · ${ep ? ep.title : ''}</div>
+          <div style="font-size:14px; font-weight:600;">${txt}</div>
+        </div>`;
+      }).join('');
+    }
+    function exportNotesMd() {
+      const entries = Object.entries(userNotes);
+      const md = `# 《系统之美》我的实战联想法本\n\n` + entries.map(([ep, txt]) => `- **${ep}**：${txt}`).join('\n');
+      navigator.clipboard?.writeText(md).catch(() => {});
+      alert('已复制全部实战联想笔记 Markdown！');
+    }
+
+    // Boot
+    initHomeControls();
+    initPodcasts();
+    renderHome();
+    renderIfThen();
+  </script>
+</body>
+</html>

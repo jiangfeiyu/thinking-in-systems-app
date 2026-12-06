@@ -1,0 +1,8 @@
+compile_full_book.py
+start_mobile_server.bat
+_verify_*.png
+_chk.js
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
