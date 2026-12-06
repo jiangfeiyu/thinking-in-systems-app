@@ -238,6 +238,9 @@
     }
     .lesson-card:active { transform: scale(0.985); }
     .lesson-card.done { border-color: var(--emerald); background: #F7FCF9; }
+    .lesson-card.interactive { border-color: var(--amber); background: linear-gradient(135deg, #FFFEFA 0%, #FFF9EC 100%); box-shadow: 0 6px 16px rgba(217,119,6,0.12); }
+    .lesson-card.interactive .lc-num { background: linear-gradient(135deg, #D97706, #B45309); color: #FFFEFA; }
+    .lesson-card.done.interactive .lc-num { background: var(--emerald); color: #fff; }
     .lc-num {
       width: 42px; height: 42px; border-radius: 12px;
       background: var(--teal); color: #FDE68A;
@@ -248,6 +251,7 @@
     .lc-body { flex: 1; min-width: 0; }
     .lc-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--amber); }
     .lc-toy-tag { background: var(--emerald-soft); color: var(--emerald); padding: 1px 6px; border-radius: 6px; font-size: 10.5px; }
+    .lc-v2-tag { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 900; border: 1px solid rgba(217,119,6,0.35); }
     .lc-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.32; }
     .lc-go { font-size: 18px; color: var(--teal); font-weight: 900; }
 
@@ -421,6 +425,135 @@
       font-size: 13.5px; font-weight: 800; margin-bottom: 7px; cursor: pointer;
     }
     .pyr-btn.active { border-color: var(--teal); background: var(--teal); color: #FDE68A; }
+
+    /* Route A Interactive Lesson Engines */
+    .chip-hook { background: var(--amber-soft); color: #B45309; }
+    .chip-quiz { background: #EFE9FA; color: #5B21B6; }
+    .hook-wrap { max-width: 740px; margin: 0 auto; }
+    .hook-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 10px; }
+    .hm-pill {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .hm-lbl { font-size: 11.5px; color: var(--slate); font-weight: 700; }
+    .hm-val { font-size: 13.5px; font-weight: 900; font-family: Consolas, monospace; }
+    .hm-val.good { color: var(--emerald); }
+    .hm-val.bad { color: var(--crimson); }
+
+    .m-opt {
+      width: 100%; text-align: left; padding: 12px 13px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      font-size: 13.8px; font-weight: 700; line-height: 1.48; margin-bottom: 8px;
+      cursor: pointer; transition: all 0.16s; font-family: inherit; display: block;
+    }
+    .m-opt:hover { border-color: var(--teal); background: #F7FBFC; }
+    .m-opt.ok { border-color: var(--emerald); background: var(--emerald-soft); color: #0F513D; }
+    .m-opt.bad { border-color: var(--crimson); background: var(--crimson-soft); color: #8A241B; }
+    .m-opt.hint-ok { border: 2px dashed var(--emerald); background: #F5FCF9; }
+
+    .seg-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+    .seg-btn {
+      flex: 1; min-width: 90px; padding: 8px 8px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--slate);
+      font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.16s;
+    }
+    .seg-btn.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); box-shadow: 0 4px 10px rgba(15,76,92,0.18); }
+
+    /* Iceberg Interactive Toy */
+    .ice-scene {
+      border-radius: 13px; overflow: hidden; border: 1.5px solid #B7D4DF;
+      background: linear-gradient(180deg, #E8F4F8 0%, #D5EAF2 27%, #1C5D73 28%, #0E3849 62%, #082330 100%);
+      padding: 13px 11px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .ice-prog {
+      align-self: stretch; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: #0F4C5C; padding: 0 2px 2px;
+    }
+    .ice-layer {
+      border: 2px solid rgba(255,255,255,0.45); border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.18s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .ice-layer.l1 { width: 68%; background: rgba(255,255,255,0.94); color: var(--ink); border-color: #93C5D8; }
+    .ice-layer.l2 { width: 86%; background: rgba(232,243,245,0.16); color: #EBF7FA; border-color: rgba(186,230,253,0.42); }
+    .ice-layer.l3 { width: 98%; background: rgba(15,76,92,0.42); color: #FFFEFA; border-color: rgba(253,230,138,0.42); }
+    .ice-layer.active { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.35); transform: scale(1.015); }
+    .ice-layer.l1.active { background: #FFFDF7; }
+    .ice-layer.l2.active { background: rgba(217,119,6,0.28); }
+    .ice-layer.l3.active { background: rgba(30,122,95,0.52); border-color: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,0.32); }
+    .ice-l-title { font-size: 13.5px; font-weight: 900; }
+    .ice-l-sub { font-size: 11.2px; opacity: 0.88; margin-top: 2px; }
+    .ice-check {
+      font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); white-space: nowrap; flex-shrink: 0;
+    }
+    .ice-layer.l1 .ice-check { background: var(--teal-soft); color: var(--teal); }
+    .ice-layer.seen .ice-check { background: var(--emerald); color: #fff; }
+    .ice-waterline {
+      width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #BAE6FD;
+      letter-spacing: 0.5px; padding: 3px 0; border-top: 1.5px dashed rgba(186,230,253,0.7);
+      border-bottom: 1.5px dashed rgba(186,230,253,0.35); background: rgba(14,56,73,0.38); border-radius: 6px;
+    }
+    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 9px; }
+    .cmp-card { border-radius: 10px; padding: 10px 11px; font-size: 12.8px; line-height: 1.5; }
+    .cmp-card.bad { background: var(--crimson-soft); border-left: 4px solid var(--crimson); }
+    .cmp-card.good { background: var(--emerald-soft); border-left: 4px solid var(--emerald); }
+    .cmp-tag { font-size: 11px; font-weight: 900; margin-bottom: 3px; }
+    .cmp-card.bad .cmp-tag { color: var(--crimson); }
+    .cmp-card.good .cmp-tag { color: var(--emerald); }
+
+    /* Nonlinear KPI Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 10px; }
+    .kpi-box {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 6px; text-align: center;
+    }
+    .kpi-lbl { font-size: 10.8px; font-weight: 800; color: var(--slate); }
+    .kpi-val { font-size: 16.5px; font-weight: 900; margin-top: 2px; font-family: Consolas, monospace; color: var(--ink); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.good { color: var(--emerald); }
+    .kpi-val.bad { color: var(--crimson); }
+
+    /* Boundary SVG Lens */
+    .bnd-stage {
+      background: #FCFBF7; border: 1.5px solid #E5DFD3; border-radius: 13px; overflow: hidden;
+    }
+    .bnd-status {
+      padding: 8px 11px; font-size: 12.2px; font-weight: 800; border-bottom: 1px solid #E8E1D4;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .bnd-status.s-narrow { background: var(--crimson-soft); color: var(--crimson); }
+    .bnd-status.s-right { background: var(--emerald-soft); color: var(--emerald); }
+    .bnd-status.s-wide { background: var(--amber-soft); color: #92400E; }
+    .bnd-svg { width: 100%; height: auto; display: block; }
+
+    /* Transfer Quiz Pair */
+    .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .quiz-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 15px;
+      padding: 13px; box-shadow: 0 4px 12px rgba(27,38,50,0.04);
+    }
+    .quiz-card.solved { border-color: var(--emerald); }
+    .quiz-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; background: var(--teal-soft); color: var(--teal); margin-bottom: 8px;
+    }
+    .quiz-prompt { font-size: 14px; font-weight: 700; line-height: 1.56; margin-bottom: 11px; color: var(--ink); }
+
+    /* Collapsible Optional Audio Pill on Interactive Toys */
+    .opt-audio-wrap {
+      margin-top: 11px; border: 1.5px dashed #C7D6DC; border-radius: 13px;
+      background: #F7FAFB; overflow: hidden;
+    }
+    .opt-audio-toggle {
+      width: 100%; border: none; background: transparent; padding: 10px 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 800; color: var(--teal); cursor: pointer; font-family: inherit;
+    }
+    .opt-audio-panel { display: none; border-top: 1px solid #DCE7EB; }
+    .opt-audio-panel.open { display: block; }
+    .opt-audio-panel .live-cap-bar { min-height: 44px; font-size: 13.5px; padding: 8px 12px; }
+    .opt-audio-panel .story-controls { padding: 8px 11px; }
 
     /* Podcast Tab */
     .pod-ep-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
@@ -607,6 +740,13 @@
         gap: 20px;
         align-items: start;
       }
+
+      .quiz-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .cmp-grid { grid-template-columns: 1fr 1fr; }
 
       .pod-layout {
         display: grid;
@@ -932,13 +1072,14 @@
           html += `<div class="stage-hdr"><span>${stObj.name}</span><span>${stObj.range}</span></div><div class="ep-grid">`;
           grouped[stId].forEach(ep => {
             const isDone = doneEps.includes(ep.id);
+            const isV2 = !!ep.interactiveBadge;
             html += `
-              <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
+              <div class="lesson-card ${isDone ? 'done' : ''} ${isV2 ? 'interactive' : ''}" onclick="openLesson('${ep.id}', 0)">
                 <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
                 <div class="lc-body">
                   <div class="lc-meta">
                     <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
-                    ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+                    ${isV2 ? `<span class="lc-v2-tag">${ep.interactiveBadge}</span>` : (ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : '')}
                   </div>
                   <div class="lc-title">${ep.title}</div>
                 </div>
@@ -951,13 +1092,14 @@
         html += `<div class="ep-grid">`;
         eps.forEach(ep => {
           const isDone = doneEps.includes(ep.id);
+          const isV2 = !!ep.interactiveBadge;
           html += `
-            <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
+            <div class="lesson-card ${isDone ? 'done' : ''} ${isV2 ? 'interactive' : ''}" onclick="openLesson('${ep.id}', 0)">
               <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
               <div class="lc-body">
                 <div class="lc-meta">
                   <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
-                  ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+                  ${isV2 ? `<span class="lc-v2-tag">${ep.interactiveBadge}</span>` : (ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : '')}
                 </div>
                 <div class="lc-title">${ep.title}</div>
               </div>
@@ -1081,6 +1223,17 @@
       const nextBtn = document.getElementById('lo-next');
       nextBtn.textContent = curCardIdx === total - 1 ? '完成并返回地图 ✓' : '下一页 →';
       nextBtn.className = 'btn-next' + (curCardIdx === total - 1 ? ' good' : '');
+
+      const autoPill = document.getElementById('auto-play-pill');
+      if (autoPill) {
+        if (card.type === 'story') {
+          autoPill.style.display = 'inline-block';
+          autoPill.classList.toggle('on', autoPlayNext);
+          autoPill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+        } else {
+          autoPill.style.display = 'none';
+        }
+      }
 
       const bodyScroll = document.getElementById('lo-body');
       const body = document.getElementById('lo-body-inner');
@@ -1259,6 +1412,134 @@
             </div>
           </div>`;
         drawBurden();
+      } else if (card.type === 'hook') {
+        body.innerHTML = `
+          <div class="hook-wrap">
+            <span class="step-chip chip-hook">${curEp.id} · ${card.chip}</span>
+            <div class="s-title">${card.title}</div>
+            <div class="s-card" style="border-left:5px solid var(--amber);">
+              <div>${card.prompt}</div>
+              <div class="hook-metrics">
+                <div class="hm-pill"><span class="hm-lbl">Bug 平均修复时长</span><span class="hm-val good">2天 → 1天 (-50%)</span></div>
+                <div class="hm-pill"><span class="hm-lbl">客户投诉率</span><span class="hm-val bad">纹丝不动 +5% ↑</span></div>
+              </div>
+            </div>
+            <div id="hook-opts">
+              ${card.options.map((o, i) => `<button class="m-opt" id="hk-opt-${i}" onclick="pickHookOpt(${i})">${o.t}</button>`).join('')}
+            </div>
+            <div id="hook-fb" class="m-fb" style="display:none; margin-top:10px;"></div>
+          </div>`;
+      } else if (card.type === 'toy_iceberg') {
+        iceState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+        body.innerHTML = `
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="seg-bar">
+            <button class="seg-btn active" id="ice-c-0" onclick="setIceCase(0)">💼 案例 A：大客户突然撤单</button>
+            <button class="seg-btn" id="ice-c-1" onclick="setIceCase(1)">📉 案例 B：业务转化率骤降</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="ice-scene">
+              <div class="ice-prog">
+                <span>点击冰山三层，由浅入深探测根因</span>
+                <span id="ice-seen-cnt">已下潜 1/3</span>
+              </div>
+              <button class="ice-layer l1 active seen" id="ice-l-0" onclick="pickIceLayer(0)">
+                <div>
+                  <div class="ice-l-title">① 事件层 · 水面之上 10%</div>
+                  <div class="ice-l-sub">👁️ 突发事故、个案吐槽、谁犯了错</div>
+                </div>
+                <span class="ice-check">已看</span>
+              </button>
+              <div class="ice-waterline">🌊 水面线 · 多数人的复盘止步于此 🌊</div>
+              <button class="ice-layer l2" id="ice-l-1" onclick="pickIceLayer(1)">
+                <div>
+                  <div class="ice-l-title">② 行为趋势层 · 水面之下 30%</div>
+                  <div class="ice-l-sub">📈 过去 6–12 个月的历史波动曲线</div>
+                </div>
+                <span class="ice-check">点我下潜</span>
+              </button>
+              <button class="ice-layer l3" id="ice-l-2" onclick="pickIceLayer(2)">
+                <div>
+                  <div class="ice-l-title">③ 系统结构层 · 冰山底座 60%</div>
+                  <div class="ice-l-sub">⚙️ 存量、激励错位与隐形反馈回路</div>
+                </div>
+                <span class="ice-check">点我下潜</span>
+              </button>
+            </div>
+            <div id="ice-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        renderIcebergDetail();
+      } else if (card.type === 'toy_nonlinear') {
+        nlSkin = 'ads';
+        nlCliffSeen = false;
+        body.innerHTML = `
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="seg-bar">
+            <button class="seg-btn active" id="nl-s-ads" onclick="setNlSkin('ads')">💼 获客投放边际回报</button>
+            <button class="seg-btn" id="nl-s-farm" onclick="setNlSkin('farm')">🌾 农田施肥与生态临界</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <canvas id="nl-cv" class="toy-canvas" width="560" height="290"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13.2px; font-weight:800;">
+                <span id="nl-slider-lbl">投放预算投入强度</span>
+                <span id="nl-val" style="color:#0F4C5C; font-family:Consolas,monospace; font-size:15px;">30%</span>
+              </div>
+              <input id="nl-slide" class="big-slider" type="range" min="5" max="100" step="1" value="30" oninput="drawNonlinear()" />
+              <div class="kpi-strip">
+                <div class="kpi-box"><div class="kpi-lbl">线性直觉预期</div><div id="nl-k-lin" class="kpi-val amber">35</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">真实产出回报</div><div id="nl-k-real" class="kpi-val good">34</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">认知偏差</div><div id="nl-k-gap" class="kpi-val">-1</div></div>
+              </div>
+              <div id="nl-diag" class="m-fb"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawNonlinear();
+      } else if (card.type === 'toy_boundary') {
+        bndSeen = [true, false, false];
+        body.innerHTML = `
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="seg-bar">
+            <button class="seg-btn active" id="bnd-b-0" onclick="pickBoundary(0)">🔍 过窄（只框研发）</button>
+            <button class="seg-btn" id="bnd-b-1" onclick="pickBoundary(1)">🎯 恰当（端到端闭环）</button>
+            <button class="seg-btn" id="bnd-b-2" onclick="pickBoundary(2)">🌐 过宽（宏观瘫痪）</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="bnd-stage">
+              <div id="bnd-status" class="bnd-status s-narrow"></div>
+              <div id="bnd-svg-host"></div>
+            </div>
+            <div id="bnd-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        pickBoundary(0);
+      } else if (card.type === 'quiz_pair') {
+        quizSolved = {};
+        body.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+            <span class="step-chip chip-quiz" style="margin-bottom:0;">${curEp.id} · ${card.chip}</span>
+            <span id="qp-prog" style="font-size:12px; font-weight:800; color:#5B21B6; background:#EFE9FA; padding:4px 10px; border-radius:999px;">过关进度：0 / ${card.quizzes.length}</span>
+          </div>
+          <div class="s-title">${card.title}</div>
+          <div class="quiz-grid">
+            ${card.quizzes.map((q, qi) => `
+              <div class="quiz-card" id="qcard-${qi}">
+                <span class="quiz-tag">${q.tag}</span>
+                <div class="quiz-prompt">${q.prompt}</div>
+                <div>
+                  ${q.options.map((o, oi) => `<button class="m-opt" id="qp-${qi}-${oi}" onclick="pickQuizPairOpt(${qi}, ${oi})">${o.t}</button>`).join('')}
+                </div>
+                <div id="qp-fb-${qi}" class="m-fb" style="display:none; margin-top:8px;"></div>
+              </div>`).join('')}
+          </div>`;
       } else if (card.type === 'done') {
         if (!doneEps.includes(curEp.id)) {
           doneEps.push(curEp.id);
@@ -1322,7 +1603,7 @@
     let touchX0 = 0, touchY0 = 0;
     const loBody = document.getElementById('lo-body');
     loBody.addEventListener('touchstart', e => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') { touchX0 = -1; return; }
+      if (e.target.closest('input, button, label, select, textarea')) { touchX0 = -1; return; }
       touchX0 = e.touches[0].clientX; touchY0 = e.touches[0].clientY;
     }, { passive: true });
     loBody.addEventListener('touchend', e => {
@@ -1368,7 +1649,7 @@
     storyAudio.addEventListener('timeupdate', () => {
       if (!curEp) return;
       const card = curEp.cards[curCardIdx];
-      if (!card || card.type !== 'story') return;
+      if (!card || !card.audio) return;
       const t = storyAudio.currentTime;
       const seek = document.getElementById('sc-seek');
       const curEl = document.getElementById('sc-cur');
@@ -1406,7 +1687,8 @@
     storyAudio.addEventListener('ended', () => {
       const btn = document.getElementById('sc-play-btn');
       if (btn) { btn.classList.remove('playing'); btn.textContent = '↺'; }
-      if (autoPlayNext && curEp && curCardIdx < curEp.cards.length - 1) {
+      const curCard = curEp ? curEp.cards[curCardIdx] : null;
+      if (curCard && curCard.type === 'story' && autoPlayNext && curCardIdx < curEp.cards.length - 1) {
         const nxt = curEp.cards[curCardIdx + 1];
         if (nxt.type === 'story') {
           autoTimer = setTimeout(() => stepLesson(1, true), 1200);
@@ -1603,6 +1885,519 @@
         : `<b>🩺 双轨戒断成功：</b>底层自愈力重建到 ${Math.round(ch[52])} 分，第 30 周撤掉临时补丁依然稳健！`;
     }
 
+    // ---------- Route A Interactive Lesson Engines (EP10 Benchmark & Reusable) ----------
+    function buildOptionalAudioHtml(card) {
+      if (!card.audio) return '';
+      const dur = card.duration ? Math.round(card.duration) : 50;
+      const lbl = card.audioLabel || `🎧 可选听原声精讲（${dur}秒）`;
+      return `
+        <div class="opt-audio-wrap">
+          <button class="opt-audio-toggle" onclick="toggleOptAudio()">
+            <span>${lbl}</span>
+            <span id="opt-audio-chev">展开 ▾</span>
+          </button>
+          <div id="opt-audio-panel" class="opt-audio-panel">
+            <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放（${dur}秒原声，带实时同步字幕，不打断互动）</div>
+            <div class="story-controls">
+              <div class="sc-top">
+                <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
+                <div class="sc-slider-wrap">
+                  <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(card.duration || 60)}" step="0.2" value="0" oninput="seekStory(this.value)" />
+                  <div class="sc-time"><span id="sc-cur">00:00</span><span>${fmtTime(card.duration || 60)}</span></div>
+                </div>
+                <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function setupOptionalAudio(card) {
+      if (!card.audio) return;
+      storyAudio.src = card.audio;
+      storyAudio.playbackRate = RATES[storyRateIdx];
+    }
+
+    function toggleOptAudio() {
+      const p = document.getElementById('opt-audio-panel');
+      const ch = document.getElementById('opt-audio-chev');
+      if (!p) return;
+      const opened = p.classList.toggle('open');
+      if (ch) ch.textContent = opened ? '收起 ▴' : '展开 ▾';
+    }
+
+    // 1. Hook Dilemma Engine
+    function pickHookOpt(idx) {
+      const card = curEp.cards[curCardIdx];
+      const opt = card.options[idx];
+      card.options.forEach((o, i) => {
+        const btn = document.getElementById('hk-opt-' + i);
+        if (!btn) return;
+        btn.classList.remove('ok', 'bad', 'hint-ok');
+        if (i === idx) btn.classList.add(o.good ? 'ok' : 'bad');
+        else if (!opt.good && o.good) btn.classList.add('hint-ok');
+      });
+      const fb = document.getElementById('hook-fb');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.className = 'm-fb ' + (opt.good ? 'good' : 'warn');
+        fb.innerHTML = opt.fb;
+      }
+      const nextBtn = document.getElementById('lo-next');
+      if (nextBtn) {
+        nextBtn.className = 'btn-next good';
+        nextBtn.textContent = '带着疑问，进入机关① →';
+      }
+    }
+
+    // 2. System Iceberg Engine
+    let iceState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+    const ICE_DATA = [
+      {
+        name: '大客户突然撤单',
+        layers: [
+          {
+            badge: '事件层 · 杠杆威力 ★☆☆☆☆',
+            cls: 'bad',
+            slice: '<b>水面表象：</b>昨天某大客户在群里发火要求解约，销售、产品、研发立刻互相甩锅。',
+            bad: '全员开批斗会查“昨天谁接的电话”、扣当事人绩效、连夜写一封道歉信草草收场。',
+            good: '立刻按下追责暂停键，问：“这真的是孤立倒霉事，还是过去半年反复出现的同一种剧本？”'
+          },
+          {
+            badge: '行为趋势层 · 杠杆威力 ★★★☆☆',
+            cls: 'warn',
+            slice: '<b>历史曲线：</b>拉出 12 个月数据发现：每逢季度末冲单后的第 6 周，大客户投诉与撤单率都会出现尖峰。',
+            bad: '只做统计外推：“下季度第 6 周提前多排两班客服接电话灭火。”',
+            good: '顺着时间延迟追问：“为什么偏偏滞后 6 周爆雷？是什么存量在季度末被悄悄透支了？”'
+          },
+          {
+            badge: '系统结构层 · 杠杆威力 ★★★★★',
+            cls: 'good',
+            slice: '<b>底层回路：</b>销售只按“签单额”拿提成（承诺过度功能）→ 交付团队缺少验收对齐 → 6 周上线后落差爆发 → 研发被迫救火。',
+            bad: '只考核研发把 Bug 修复速度卷到 1 天，却完全不动“销售提成与交付验收脱钩”的结构。',
+            good: '重连激励与信息流：把 20% 销售尾款提成与“上线 60 天零重大落差验收”挂钩，交付前强制 1 页纸预期确认单！'
+          }
+        ]
+      },
+      {
+        name: '业务转化率骤降',
+        layers: [
+          {
+            badge: '事件层 · 杠杆威力 ★☆☆☆☆',
+            cls: 'bad',
+            slice: '<b>水面表象：</b>本周转化率暴跌 18%，群里炸锅，所有人都在猜是不是昨天弹窗文案写丑了。',
+            bad: '设计师连夜改 5 版按钮颜色、运营临时发 50 元大额补贴强行拉单。',
+            good: '先别急着改按钮！拉出过去 90 天的新老客分群转化曲线，看跌幅从哪一周、哪批人开始。'
+          },
+          {
+            badge: '行为趋势层 · 杠杆威力 ★★★☆☆',
+            cls: 'warn',
+            slice: '<b>历史曲线：</b>老客转化稳如泰山，但过去 8 周随着投放预算翻倍，新客进店率涨了 60%，下单转化却连续 8 周阶梯式下滑。',
+            bad: '把原因归咎于“大环境变差”，继续靠低价补贴维持表面 GMV。',
+            good: '追问结构：“为什么流量越多转化越低？我们的获客人群池与页面承接之间出了什么结构错配？”'
+          },
+          {
+            badge: '系统结构层 · 杠杆威力 ★★★★★',
+            cls: 'good',
+            slice: '<b>底层回路：</b>投放团队只背“拉新点击量 KPI”→ 狂买泛娱乐低意向流量 → 冲淡核心人群模型 → 推荐算法彻底跑偏。',
+            bad: '逼着转化团队每天改落地页，却任由前端源源不断灌入劣质泛流量。',
+            good: '重构端到端指标：把投放结算指标从“点击量”改为“7 日有效下单 ROI”，立刻切断劣质流量注入！'
+          }
+        ]
+      }
+    ];
+
+    function setIceCase(cIdx) {
+      iceState.caseIdx = cIdx;
+      [0, 1].forEach(i => document.getElementById('ice-c-' + i)?.classList.toggle('active', i === cIdx));
+      renderIcebergDetail();
+    }
+
+    function pickIceLayer(lIdx) {
+      iceState.layer = lIdx;
+      iceState.seen[lIdx] = true;
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById('ice-l-' + i);
+        if (!el) return;
+        el.classList.toggle('active', i === lIdx);
+        el.classList.toggle('seen', iceState.seen[i]);
+        const ck = el.querySelector('.ice-check');
+        if (ck) ck.textContent = iceState.seen[i] ? '✓ 已探测' : '点我下潜';
+      });
+      const cnt = iceState.seen.filter(Boolean).length;
+      const cntEl = document.getElementById('ice-seen-cnt');
+      if (cntEl) cntEl.textContent = cnt === 3 ? '3/3 全部穿透 ✓' : `已下潜 ${cnt}/3`;
+      if (cnt === 3) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '已穿透冰山 3 层，进入机关② →'; }
+      }
+      renderIcebergDetail();
+    }
+
+    function renderIcebergDetail() {
+      const host = document.getElementById('ice-detail');
+      if (!host) return;
+      const item = ICE_DATA[iceState.caseIdx].layers[iceState.layer];
+      const allSeen = iceState.seen.every(Boolean);
+      host.innerHTML = `
+        <div class="m-fb ${item.cls}" style="margin-bottom:9px;">
+          <div style="font-size:11.5px; font-weight:900; margin-bottom:4px;">${item.badge}</div>
+          <div>${item.slice}</div>
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-card bad">
+            <div class="cmp-tag">✕ 平庸救火反应</div>
+            <div>${item.bad}</div>
+          </div>
+          <div class="cmp-card good">
+            <div class="cmp-tag">✓ 系统下潜提问</div>
+            <div>${item.good}</div>
+          </div>
+        </div>
+        <div style="font-size:11.8px; color:#526170; font-weight:700; margin-top:9px; padding:7px 10px; background:var(--paper); border-radius:9px;">
+          ${allSeen
+            ? '🏆 <b>穿透完成！</b>梅多斯法则：事件层只能被动挨打，趋势层学会预判，只有潜到结构层才能真正改变系统命运。'
+            : '👇 继续点击冰山水面下的「② 行为趋势层」与「③ 系统结构层」，感受视角跃迁！'}
+        </div>`;
+    }
+
+    // 3. Nonlinear Cliff Sandbox Engine
+    let nlSkin = 'ads';
+    let nlCliffSeen = false;
+
+    function setNlSkin(skin) {
+      nlSkin = skin;
+      document.getElementById('nl-s-ads')?.classList.toggle('active', skin === 'ads');
+      document.getElementById('nl-s-farm')?.classList.toggle('active', skin === 'farm');
+      const lbl = document.getElementById('nl-slider-lbl');
+      if (lbl) lbl.textContent = skin === 'ads' ? '投放预算投入强度（越往右越狂砸）' : '农田化肥施用量（越往右越超标）';
+      drawNonlinear();
+    }
+
+    function nonlinearRealVal(x) {
+      // Smooth rise up to peak ~66%, flattening around 68%, sharp cliff drop after 72%
+      if (x <= 55) return x * 1.12;
+      if (x <= 70) {
+        const u = (x - 55) / 15;
+        return 61.6 + 11.4 * Math.sin(u * Math.PI * 0.5);
+      }
+      const d = (x - 70) / 30;
+      return 73 - 102 * Math.pow(d, 1.65);
+    }
+
+    function drawNonlinear() {
+      const sl = document.getElementById('nl-slide');
+      const cv = document.getElementById('nl-cv');
+      if (!sl || !cv) return;
+      const xVal = parseInt(sl.value, 10);
+      document.getElementById('nl-val').textContent = xVal + '%';
+
+      const linVal = Math.round(xVal * 1.15);
+      const realVal = Math.round(nonlinearRealVal(xVal));
+      const gap = realVal - linVal;
+
+      const kLin = document.getElementById('nl-k-lin');
+      const kReal = document.getElementById('nl-k-real');
+      const kGap = document.getElementById('nl-k-gap');
+      if (kLin) kLin.textContent = '+' + linVal;
+      if (kReal) {
+        kReal.textContent = (realVal >= 0 ? '+' : '') + realVal;
+        kReal.className = 'kpi-val ' + (realVal < 20 ? 'bad' : (xVal > 68 ? 'amber' : 'good'));
+      }
+      if (kGap) {
+        kGap.textContent = (gap >= 0 ? '+' : '') + gap;
+        kGap.className = 'kpi-val ' + (gap < -25 ? 'bad' : (gap < -8 ? 'amber' : ''));
+      }
+
+      if (xVal >= 76 && !nlCliffSeen) {
+        nlCliffSeen = true;
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '已亲测非线性断崖，进入机关③ →'; }
+      }
+
+      const ctx = cv.getContext('2d');
+      const w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 44, padR = 18, padT = 26, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yMin = -35, yMax = 125;
+      const xPx = v => padL + (v / 100) * plotW;
+      const yPx = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+      // Danger cliff zone shading (>70%)
+      ctx.fillStyle = 'rgba(185,56,44,0.09)';
+      ctx.fillRect(xPx(70), padT, xPx(100) - xPx(70), plotH);
+
+      // Grid lines & zero axis
+      ctx.strokeStyle = '#E6E0D4'; ctx.lineWidth = 1;
+      [0, 40, 80, 120].forEach(yv => {
+        const py = yPx(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = '#738291'; ctx.font = '11px Consolas, sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), padL - 6, py + 4);
+      });
+      // Zero baseline stronger
+      ctx.strokeStyle = '#B8AFA0'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL, yPx(0)); ctx.lineTo(w - padR, yPx(0)); ctx.stroke();
+
+      // Cliff vertical marker at 70%
+      ctx.strokeStyle = 'rgba(185,56,44,0.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xPx(70), padT); ctx.lineTo(xPx(70), padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#B9382C'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⚠ 临界拐点 70%', xPx(70), padT - 8);
+
+      // Linear expectation dashed line
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(xPx(0), yPx(0));
+      ctx.lineTo(xPx(100), yPx(115));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // True nonlinear curve
+      ctx.strokeStyle = '#0F4C5C'; ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const px = xPx(i), py = yPx(nonlinearRealVal(i));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Highlight cliff drop segment in crimson
+      ctx.strokeStyle = '#B9382C'; ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      for (let i = 70; i <= 100; i++) {
+        const px = xPx(i), py = yPx(nonlinearRealVal(i));
+        if (i === 70) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Current slider cursor & gap bar
+      const cx = xPx(xVal), cyLin = yPx(xVal * 1.15), cyReal = yPx(nonlinearRealVal(xVal));
+      ctx.strokeStyle = 'rgba(185,56,44,0.65)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx, cyLin); ctx.lineTo(cx, cyReal); ctx.stroke();
+
+      // Linear dot
+      ctx.fillStyle = '#D97706';
+      ctx.beginPath(); ctx.arc(cx, cyLin, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Real dot
+      ctx.fillStyle = xVal > 70 ? '#B9382C' : '#0F4C5C';
+      ctx.beginPath(); ctx.arc(cx, cyReal, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Legend & X labels
+      ctx.fillStyle = '#D97706'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('--- 线性直觉预期', padL + 8, padT + 14);
+      ctx.fillStyle = '#0F4C5C';
+      ctx.fillText('━━ 真实非线性回报', padL + 122, padT + 14);
+      ctx.fillStyle = '#526170'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('投入 0%', xPx(4), h - 10);
+      ctx.fillText('50% 甜蜜区', xPx(50), h - 10);
+      ctx.fillText('100% 过载烧苗', xPx(92), h - 10);
+
+      // Diagnosis text
+      const d = document.getElementById('nl-diag');
+      const isAds = nlSkin === 'ads';
+      if (xVal <= 55) {
+        d.className = 'm-fb';
+        d.innerHTML = isAds
+          ? `<b>😌 线性舒适区（${xVal}%）：</b>核心精准人群远未饱和，多投 1 元确实多赚 1 元。大脑就是在这里养成了“加倍投入=加倍回报”的危险错觉！<b>试着把滑块拉过 75% 看看！</b>`
+          : `<b>🌱 线性增产区（${xVal}%）：</b>土壤养分刚好够吸收，施 10 斤多收 2 斗，看起来完全符合“越多越好”的直觉。<b>试着把滑块拉过 75% 看看！</b>`;
+      } else if (xVal <= 72) {
+        d.className = 'm-fb warn';
+        d.innerHTML = isAds
+          ? `<b>⚠ 逼近饱和拐点（${xVal}%）：</b>精准受众已见顶，再追加预算只能买到泛流量，曲线开始变平。继续猛加预算即将反噬！`
+          : `<b>⚠ 土壤吸收上限（${xVal}%）：</b>继续追加化肥几乎不再增产，再多撒一点就会跨过生态临界点！`;
+      } else {
+        d.className = 'm-fb bad';
+        d.innerHTML = isAds
+          ? `<b>🚨 断崖反噬！（${xVal}%，偏差 ${gap}）</b>铺天盖地广告轰炸引发全网反感、获客成本飙升，你以为加码能冲业绩，真实 ROI 却断崖暴跌！`
+          : `<b>🚨 化肥烧苗崩盘！（${xVal}%，偏差 ${gap}）</b>浓肥烧死根系、板结土壤，投入创历史新高，收成反而跌穿零线！这就是梅多斯警告的非线性突变。`;
+      }
+    }
+
+    // 4. Boundary Zoom Lens Engine
+    let bndSeen = [true, false, false];
+    const BND_META = [
+      {
+        statusCls: 's-narrow',
+        statusTxt: '🔴 过窄边界：真凶藏在云朵背后，客户投诉依然 +5%',
+        scope: '只框住了【研发修 Bug】一个孤立部门，把销售、交付、客户预期全当成“不管我的外部云朵”。',
+        cost: '研发疯狂加班把修复时间砍半，结果内部绩效拿了 A，外部客户照样天天投诉撤单——这就是哈丁说的“自欺欺人的副作用”。',
+        rule: '<b>梅多斯边界法则①：</b>边界划太窄时，系统最核心的因果回路被截断在框外，你在框里怎么使劲都治不好病。'
+      },
+      {
+        statusCls: 's-right',
+        statusTxt: '🟢 恰当边界：隐藏红线闭环现形！只改 2 个接口即止血',
+        scope: '刚好向外扩一圈：把【销售承诺 → 客户预期 → 交付上手 → 研发修 Bug → 客户投诉】完整端到端闭环请进框内，同时把无关的宏观大盘大方化简为云。',
+        cost: '瞬间看清真凶：销售为冲单画大饼 + 交付缺上手培训才是投诉洪峰源头！无需全员熬夜，只加“售前预期对齐单 + 交付 7 日陪跑”就让投诉腰斩。',
+        rule: '<b>梅多斯边界法则②：</b>每面对一个新问题，先忘掉旧部门墙，只把对当前核心问题影响显著的反馈回路请进边界！'
+      },
+      {
+        statusCls: 's-wide',
+        statusTxt: '🟠 过宽边界：38 条无关因素淹没杠杆，开会 3 小时零行动',
+        scope: '把美联储利率、全球 GDP、行业寒冬、AI 替代焦虑、上游芯片全塞进同一张分析图，美其名曰“全局系统思维”。',
+        cost: '这就是梅多斯痛批的<b>“我的模型比你的大”陷阱</b>：信号彻底被噪声淹没，大家聊完国际局势得出结论“大环境不行没办法”，陷入分析瘫痪！',
+        rule: '<b>梅多斯边界法则③：</b>系统思考不是把全世界都画进图里，而是有勇气把次要变量大方简化成边界外的“云朵”。'
+      }
+    ];
+
+    function renderBoundarySvg(lv) {
+      const showMid = lv >= 1;
+      const showWide = lv === 2;
+      const box = lv === 0
+        ? { x: 184, y: 94, w: 152, h: 94, stroke: '#B9382C', fill: 'rgba(185,56,44,0.06)', lbl: '窄边界：只看研发部' }
+        : lv === 1
+          ? { x: 84, y: 42, w: 352, h: 204, stroke: '#1E7A5F', fill: 'rgba(30,122,95,0.07)', lbl: '恰当边界：端到端客户闭环' }
+          : { x: 10, y: 10, w: 500, h: 270, stroke: '#D97706', fill: 'rgba(217,119,6,0.06)', lbl: '过宽边界：塞进一切宏观噪声（分析瘫痪）' };
+
+      const midOp = showMid ? 1 : 0.25;
+      const wideOp = showWide ? 0.92 : 0.14;
+      const loopColor = lv === 1 ? '#B9382C' : (lv === 2 ? '#94A3B8' : '#CBD5E1');
+      const loopW = lv === 1 ? 3 : 1.6;
+
+      return `
+        <svg class="bnd-svg" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${loopColor}"/>
+            </marker>
+            <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+            </marker>
+          </defs>
+
+          <!-- Outer noise web (highlighted only in Level 2) -->
+          <g opacity="${wideOp}">
+            ${showWide ? `
+              <line x1="52" y1="42" x2="148" y2="82" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="468" y1="42" x2="372" y2="82" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="48" y1="246" x2="148" y2="206" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="472" y1="246" x2="372" y2="206" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="260" y1="26" x2="260" y2="112" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="52" y1="145" x2="195" y2="145" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="468" y1="145" x2="325" y2="145" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+            ` : ''}
+            <g fill="#FEF5E6" stroke="#D97706" stroke-width="1.2">
+              <rect x="16" y="24" width="66" height="26" rx="13"/><rect x="438" y="24" width="66" height="26" rx="13"/>
+              <rect x="14" y="132" width="62" height="26" rx="13"/><rect x="444" y="132" width="62" height="26" rx="13"/>
+              <rect x="16" y="238" width="68" height="26" rx="13"/><rect x="436" y="238" width="68" height="26" rx="13"/>
+            </g>
+            <g fill="#92400E" font-size="10.5" font-weight="700" text-anchor="middle">
+              <text x="49" y="41">美联储加息</text><text x="471" y="41">宏观 GDP</text>
+              <text x="45" y="149">AI 焦虑</text><text x="475" y="149">上游芯片</text>
+              <text x="50" y="255">行业寒冬</text><text x="470" y="255">竞品 PR</text>
+            </g>
+          </g>
+
+          <!-- Dynamic Boundary Dashed Frame -->
+          <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="16"
+                fill="${box.fill}" stroke="${box.stroke}" stroke-width="2.6" stroke-dasharray="8 5"/>
+          <text x="${box.x + 12}" y="${box.y + 18}" fill="${box.stroke}" font-size="11.5" font-weight="800">${box.lbl}</text>
+
+          <!-- Mid-ring causal loop arrows -->
+          <g opacity="${midOp}">
+            <path d="M 192 84 L 318 84" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 374 108 L 374 176" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 318 202 L 192 202" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 145 176 L 145 108" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            ${lv === 1 ? `<text x="260" y="76" fill="#B9382C" font-size="11" font-weight="900" text-anchor="middle">⚡ 真正制造投诉的隐藏回路</text>` : ''}
+
+            <!-- 4 Mid-ring Nodes -->
+            <rect x="96" y="64" width="96" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="144" y="88" fill="#1B2632" font-size="12" font-weight="800" text-anchor="middle">销售过度承诺</text>
+
+            <rect x="324" y="64" width="98" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="373" y="88" fill="#1B2632" font-size="12" font-weight="800" text-anchor="middle">客户预期拉满</text>
+
+            <rect x="324" y="182" width="98" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="373" y="206" fill="#1B2632" font-size="12" font-weight="800" text-anchor="middle">交付上手断层</text>
+
+            <rect x="96" y="182" width="96" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="144" y="206" fill="#B9382C" font-size="12" font-weight="900" text-anchor="middle">客户投诉暴涨</text>
+          </g>
+
+          <!-- Clouds hint when too narrow (placed cleanly at node corners, zero text overlap) -->
+          ${lv === 0 ? `
+            <text x="188" y="64" font-size="16" text-anchor="middle">☁️</text>
+            <text x="418" y="64" font-size="16" text-anchor="middle">☁️</text>
+            <text x="418" y="182" font-size="16" text-anchor="middle">☁️</text>
+            <text x="188" y="182" font-size="16" text-anchor="middle">☁️</text>
+          ` : ''}
+
+          <!-- Core Center Node: R&D -->
+          <rect x="200" y="122" width="120" height="48" rx="12" fill="#0F4C5C" stroke="#FDE68A" stroke-width="2.2"/>
+          <text x="260" y="144" fill="#FFFEFA" font-size="12.5" font-weight="900" text-anchor="middle">研发修 Bug</text>
+          <text x="260" y="161" fill="#FDE68A" font-size="10.5" font-weight="800" text-anchor="middle">速度翻倍 2x ✓</text>
+        </svg>`;
+    }
+
+    function pickBoundary(lv) {
+      bndSeen[lv] = true;
+      [0, 1, 2].forEach(i => document.getElementById('bnd-b-' + i)?.classList.toggle('active', i === lv));
+      const m = BND_META[lv];
+      const st = document.getElementById('bnd-status');
+      if (st) { st.className = 'bnd-status ' + m.statusCls; st.textContent = m.statusTxt; }
+      const host = document.getElementById('bnd-svg-host');
+      if (host) host.innerHTML = renderBoundarySvg(lv);
+      const det = document.getElementById('bnd-detail');
+      if (det) {
+        const explored = bndSeen.filter(Boolean).length;
+        det.innerHTML = `
+          <div class="s-card" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; color:#526170; margin-bottom:4px;">🔭 当前边界框住了什么</div>
+            <div style="font-size:13.3px;">${m.scope}</div>
+          </div>
+          <div class="m-fb ${lv === 1 ? 'good' : (lv === 0 ? 'bad' : 'warn')}" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; margin-bottom:3px;">真实系统后果</div>
+            <div>${m.cost}</div>
+          </div>
+          <div class="s-note" style="margin-bottom:0;">
+            ${m.rule}
+            <div style="font-size:11.5px; color:#526170; margin-top:5px;">${explored === 3 ? '🏆 3 种边界全部对比完毕！' : `已对比 ${explored}/3 种边界，点上方按钮全部体验一次`}</div>
+          </div>`;
+      }
+      if (bndSeen[1] && bndSeen.filter(Boolean).length >= 2) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '已掌握边界缩放，进入高压过招 →'; }
+      }
+    }
+
+    // 5. Dual Transfer Quiz Engine
+    let quizSolved = {};
+    function pickQuizPairOpt(qi, oi) {
+      const card = curEp.cards[curCardIdx];
+      const q = card.quizzes[qi];
+      const opt = q.options[oi];
+      q.options.forEach((o, i) => {
+        const btn = document.getElementById(`qp-${qi}-${i}`);
+        if (!btn) return;
+        btn.classList.remove('ok', 'bad', 'hint-ok');
+        if (i === oi) btn.classList.add(o.good ? 'ok' : 'bad');
+        else if (!opt.good && o.good) btn.classList.add('hint-ok');
+      });
+      const fb = document.getElementById(`qp-fb-${qi}`);
+      if (fb) {
+        fb.style.display = 'block';
+        fb.className = 'm-fb ' + (opt.good ? 'good' : 'bad');
+        fb.innerHTML = opt.fb;
+      }
+      quizSolved[qi] = true;
+      document.getElementById(`qcard-${qi}`)?.classList.add('solved');
+      const doneCnt = Object.keys(quizSolved).length;
+      const totalQ = card.quizzes.length;
+      const prog = document.getElementById('qp-prog');
+      if (prog) prog.textContent = doneCnt === totalQ ? `过关进度：${doneCnt} / ${totalQ} 全部攻克 ✓` : `过关进度：${doneCnt} / ${totalQ}`;
+      if (doneCnt === totalQ) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '2/2 闯关完成，领取通关沉淀 →'; }
+      }
+    }
+
     // ---------- Podcast Album Tab (4 Dual-Host Episodes) ----------
     const podAudio = document.getElementById('pod-audio');
     const podSeek = document.getElementById('pod-seek');
@@ -1780,6 +2575,18 @@
     initPodcasts();
     renderHome();
     renderIfThen();
+
+    // Optional deep-link hash support (#ep=EP10&step=2)
+    (function checkHashBoot() {
+      const h = (location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      const params = new URLSearchParams(h);
+      const epId = (params.get('ep') || '').toUpperCase();
+      const step = parseInt(params.get('step') || '0', 10) || 0;
+      if (epId && BD.episodes.some(e => e.id === epId)) {
+        openLesson(epId, step);
+      }
+    })();
   </script>
 </body>
 </html>
