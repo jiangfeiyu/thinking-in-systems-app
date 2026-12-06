@@ -283,6 +283,25 @@
     }
     .auto-pill.on { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
 
+    .lo-phase-bar {
+      display: none; gap: 7px; margin: 8px auto 0; max-width: 1180px; width: 100%;
+    }
+    .lo-phase-bar.show { display: flex; }
+    .lo-phase-btn {
+      flex: 1; border: 1.5px solid var(--line); background: var(--paper); color: var(--slate);
+      font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 10px;
+      cursor: pointer; font-family: inherit; transition: all 0.16s;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .lo-phase-btn.active {
+      background: var(--teal); color: #FDE68A; border-color: var(--teal);
+      box-shadow: 0 3px 8px rgba(15,76,92,0.16);
+    }
+    .lo-phase-btn.drill.active {
+      background: var(--emerald); color: #FFFEFA; border-color: var(--emerald);
+      box-shadow: 0 3px 8px rgba(30,122,95,0.2);
+    }
+
     .lo-body { flex: 1; overflow-y: auto; padding: 14px 14px 22px; }
     .lo-foot {
       padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
@@ -937,6 +956,10 @@
           <div id="lo-step" class="lo-step">1/10</div>
           <button id="auto-play-pill" class="auto-pill on" onclick="toggleAutoPlay()">▶ 连播开</button>
         </div>
+        <div id="lo-phase-bar" class="lo-phase-bar">
+          <button id="phase-story-btn" class="lo-phase-btn active" onclick="jumpPhase('story')">🎧 上半场：原声精讲 (1–9)</button>
+          <button id="phase-drill-btn" class="lo-phase-btn drill" onclick="jumpPhase('drill')">🎮 下半场：真交互闯关 (10–15)</button>
+        </div>
       </div>
       <div id="lo-body" class="lo-body"><div id="lo-body-inner" class="lo-body-inner"></div></div>
       <div class="lo-foot">
@@ -1261,8 +1284,37 @@
       document.getElementById('lo-prev').style.visibility = curCardIdx === 0 ? 'hidden' : 'visible';
 
       const nextBtn = document.getElementById('lo-next');
-      nextBtn.textContent = curCardIdx === total - 1 ? '完成并返回地图 ✓' : '下一页 →';
-      nextBtn.className = 'btn-next' + (curCardIdx === total - 1 ? ' good' : '');
+      const dStart = curEp.drillStartIdx || 0;
+      if (curCardIdx === total - 1) {
+        nextBtn.textContent = '完成并返回地图 ✓';
+        nextBtn.className = 'btn-next good';
+      } else if (dStart > 0 && curCardIdx === dStart - 1) {
+        nextBtn.textContent = '听完原声，进入 5 步真交互闯关 →';
+        nextBtn.className = 'btn-next good';
+      } else {
+        nextBtn.textContent = '下一页 →';
+        nextBtn.className = 'btn-next';
+      }
+
+      const phaseBar = document.getElementById('lo-phase-bar');
+      if (phaseBar) {
+        if (dStart > 0) {
+          phaseBar.classList.add('show');
+          const inDrill = curCardIdx >= dStart;
+          const stBtn = document.getElementById('phase-story-btn');
+          const drBtn = document.getElementById('phase-drill-btn');
+          if (stBtn) {
+            stBtn.classList.toggle('active', !inDrill);
+            stBtn.textContent = `🎧 上半场：原声精讲 (1–${dStart})`;
+          }
+          if (drBtn) {
+            drBtn.classList.toggle('active', inDrill);
+            drBtn.textContent = `🎮 下半场：真交互闯关 (${dStart + 1}–${total})`;
+          }
+        } else {
+          phaseBar.classList.remove('show');
+        }
+      }
 
       const autoPill = document.getElementById('auto-play-pill');
       if (autoPill) {
@@ -1669,6 +1721,14 @@
       curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, curCardIdx + delta));
       const nextCard = curEp.cards[curCardIdx];
       renderCard(auto && nextCard.type === 'story');
+    }
+
+    function jumpPhase(which) {
+      if (!curEp || !curEp.drillStartIdx) return;
+      const target = which === 'drill' ? curEp.drillStartIdx : 0;
+      if (curCardIdx === target) return;
+      curCardIdx = target;
+      renderCard(false);
     }
 
     // Touch swipe navigation on lesson body (ignoring sliders/inputs)
