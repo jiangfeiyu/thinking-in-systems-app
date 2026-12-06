@@ -28,14 +28,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%;
-      background: #1B242E;
+      background: var(--paper);
       font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
       color: var(--ink);
     }
 
     .phone-frame {
       width: 100%;
-      max-width: 440px;
       height: 100dvh;
       margin: 0 auto;
       background: var(--paper);
@@ -43,11 +42,13 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    @media (min-width: 520px) {
-      body { display: flex; align-items: center; justify-content: center; padding: 14px; }
-      .phone-frame { height: min(890px, 95vh); border-radius: 30px; border: 6px solid #10171F; }
+
+    /* Inner responsive container */
+    .topbar-inner, .view-inner, .nav-inner, .lo-head-inner, .lo-body-inner, .lo-foot-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
     /* Top Header */
@@ -55,13 +56,15 @@
       background: var(--teal);
       color: #FFFEFA;
       padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      flex-shrink: 0;
+    }
+    .topbar-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 10px;
     }
-    .topbar > div:first-child { min-width: 0; }
+    .topbar-inner > div:first-child { min-width: 0; }
     .tb-title { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
     .tb-sub { font-size: 11px; color: #C5E2E8; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tb-badge {
@@ -87,12 +90,15 @@
 
     /* Bottom Navigation */
     .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       background: var(--card);
       border-top: 1.5px solid var(--line);
       padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
       flex-shrink: 0;
+    }
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 560px;
     }
     .nav-btn {
       appearance: none;
@@ -256,29 +262,29 @@
     }
     .overlay.open { display: flex; }
     .lo-head {
-      padding: calc(10px + env(safe-area-inset-top)) 12px 9px;
-      display: flex; align-items: center; gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 9px;
       background: var(--card); border-bottom: 1px solid var(--line);
     }
+    .lo-head-inner { display: flex; align-items: center; gap: 10px; }
     .lo-close {
       border: none; background: var(--paper-2); color: var(--ink);
-      width: 32px; height: 32px; border-radius: 9px; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 9px; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
     .lo-prog-bar { flex: 1; height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
     .lo-prog-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s; }
-    .lo-step { font-size: 11.5px; font-weight: 800; color: var(--slate); min-width: 34px; text-align: right; }
+    .lo-step { font-size: 12px; font-weight: 800; color: var(--slate); min-width: 36px; text-align: right; }
     .auto-pill {
       border: 1.5px solid var(--line); background: var(--paper); color: var(--slate);
-      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
     .auto-pill.on { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
 
-    .lo-body { flex: 1; overflow-y: auto; padding: 13px 14px 20px; }
+    .lo-body { flex: 1; overflow-y: auto; padding: 14px 14px 22px; }
     .lo-foot {
       padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
       background: var(--card); border-top: 1px solid var(--line);
-      display: flex; gap: 9px;
     }
+    .lo-foot-inner { display: flex; gap: 10px; max-width: 720px; }
     .btn-back {
       width: 78px; padding: 12px 0; border-radius: 12px;
       border: 1.5px solid var(--line); background: var(--paper);
@@ -515,19 +521,123 @@
       padding: 10px 11px; font-size: 13.5px; font-family: inherit;
       background: #FFFEFA; color: var(--ink); margin-top: 8px;
     }
+
+    /* ========== TABLET & DESKTOP ADAPTIVE LAYOUTS ========== */
+    .home-top-grid { display: block; }
+    .ep-grid { display: block; }
+    .story-layout { display: block; }
+    .toy-layout { display: block; }
+    .done-layout { display: block; }
+    .pod-layout { display: block; }
+    .cards-2col { display: block; }
+    .wu-center { width: 100%; max-width: 720px; margin: 0 auto; }
+
+    /* Tablet Portrait & Up (>= 768px) */
+    @media (min-width: 768px) {
+      .topbar { padding: calc(14px + env(safe-area-inset-top)) 24px 14px; }
+      .tb-title { font-size: 19px; }
+      .tb-sub { font-size: 12.5px; }
+      .tb-badge { font-size: 13px; padding: 6px 14px; }
+      .view-area { padding: 20px 24px 32px; }
+      .lo-head { padding: calc(12px + env(safe-area-inset-top)) 24px 11px; }
+      .lo-body { padding: 20px 24px 28px; }
+      .lo-foot { padding: 12px 24px calc(14px + env(safe-area-inset-bottom)); }
+
+      .home-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 16px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .home-top-grid .warmup-card, .home-top-grid .search-box {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .ep-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .ep-grid .lesson-card { margin-bottom: 0; height: 100%; padding: 14px 15px; }
+      .lc-title { font-size: 15.5px; }
+
+      .cards-2col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      .cards-2col .ifthen-card, .cards-2col .rev-card, .cards-2col .s-card { margin-bottom: 0; }
+
+      .s-title { font-size: 23px; margin-bottom: 14px; }
+      .live-cap-bar { font-size: 16.5px; padding: 13px 16px; min-height: 60px; }
+      .toy-canvas { height: 250px; }
+      .sub-seg { max-width: 520px; }
+      .nav-btn { font-size: 12.5px; }
+    }
+
+    /* Tablet Landscape & Desktop (>= 960px) */
+    @media (min-width: 960px) {
+      .story-layout {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .story-layout .story-stage { position: sticky; top: 0; margin-bottom: 0; }
+      .story-layout .s-card { font-size: 14.5px; padding: 14px 16px; }
+      .story-layout .s-bullet { padding: 9px 10px; }
+
+      .toy-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .toy-canvas { height: 290px; margin-bottom: 0; }
+
+      .done-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .pod-layout {
+        display: grid;
+        grid-template-columns: 390px 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .pod-layout .pod-card { position: sticky; top: 0; margin-bottom: 0; }
+      .pod-ep-bar { flex-wrap: wrap; }
+      .b-txt { font-size: 14.5px; }
+    }
+
+    @media (min-width: 1120px) {
+      .ep-grid { grid-template-columns: repeat(3, 1fr); }
+    }
   </style>
 </head>
 <body>
   <div class="phone-frame">
     <header class="topbar">
-      <div>
-        <div class="tb-title">《系统之美》30 集全书微课</div>
-        <div class="tb-sub">零渲染完整故事 · 实时字幕 · 艾宾浩斯复刷 · 急诊反查</div>
+      <div class="topbar-inner">
+        <div>
+          <div class="tb-title">《系统之美》30 集全书微课</div>
+          <div class="tb-sub">零渲染完整故事 · 实时字幕 · 艾宾浩斯复刷 · 手机/平板自适应</div>
+        </div>
+        <div id="top-streak" class="tb-badge">⚡ 0/30 集</div>
       </div>
-      <div id="top-streak" class="tb-badge">⚡ 0/30 集</div>
     </header>
 
     <main class="view-area" id="main-scroll">
+      <div class="view-inner">
       <!-- TAB 1: FULL 30-EPISODE MAP & EMERGENCY SEARCH -->
       <section id="pane-learn" class="tab-pane active">
         <div id="resume-pill" class="resume-pill" onclick="resumeLast()">
@@ -535,21 +645,23 @@
           <span class="rp-go">直达断点</span>
         </div>
 
-        <div class="warmup-card" onclick="openWarmup()">
-          <div class="wc-top">
-            <span class="wc-kicker">🔥 艾宾浩斯跨章交错复刷（1 / 3 / 7 / 21 天）</span>
-            <span id="wc-due" class="wc-due">今日到期 3 题</span>
+        <div class="home-top-grid">
+          <div class="warmup-card" onclick="openWarmup()">
+            <div class="wc-top">
+              <span class="wc-kicker">🔥 艾宾浩斯跨章交错复刷（1 / 3 / 7 / 21 天）</span>
+              <span id="wc-due" class="wc-due">今日到期 3 题</span>
+            </div>
+            <div class="wc-title">今日 1 分钟情境热身（随机混考）</div>
+            <div class="wc-sub">不看章节名，10 秒认出真实烂摊子背后的底层陷阱与高杠杆解药</div>
           </div>
-          <div class="wc-title">今日 1 分钟情境热身（随机混考）</div>
-          <div class="wc-sub">不看章节名，10 秒认出真实烂摊子背后的底层陷阱与高杠杆解药</div>
-        </div>
 
-        <div class="search-box">
-          <div class="search-input-row">
-            <input id="em-search" class="search-input" type="text" placeholder="🔍 遇事急诊反查：如 推诿 / 插单 / 考核 / 精力..." oninput="renderHome()" />
-            <button id="em-clr" class="search-clr" onclick="clearSearch()">清除</button>
+          <div class="search-box">
+            <div class="search-input-row">
+              <input id="em-search" class="search-input" type="text" placeholder="🔍 遇事急诊反查：如 推诿 / 插单 / 考核 / 精力..." oninput="renderHome()" />
+              <button id="em-clr" class="search-clr" onclick="clearSearch()">清除</button>
+            </div>
+            <div id="sym-chips" class="chip-wrap"></div>
           </div>
-          <div id="sym-chips" class="chip-wrap"></div>
         </div>
 
         <div id="stage-pills" class="stage-scroll"></div>
@@ -560,29 +672,33 @@
       <section id="pane-podcast" class="tab-pane">
         <div id="pod-ep-bar" class="pod-ep-bar"></div>
 
-        <div class="pod-card">
-          <div class="pod-tag">DUAL-HOST DEBATE · 4 集交锋专辑 · 锁屏可听</div>
-          <div id="pod-title" class="pod-title">-</div>
-          <div class="pod-live-cap">
-            <div class="pod-live-spk" id="pod-live-spk">🎧 点击播放开始双人交锋</div>
-            <div id="pod-live-txt">-</div>
+        <div class="pod-layout">
+          <div class="pod-card">
+            <div class="pod-tag">DUAL-HOST DEBATE · 4 集交锋专辑 · 锁屏可听</div>
+            <div id="pod-title" class="pod-title">-</div>
+            <div class="pod-live-cap">
+              <div class="pod-live-spk" id="pod-live-spk">🎧 点击播放开始双人交锋</div>
+              <div id="pod-live-txt">-</div>
+            </div>
+            <audio id="pod-audio" preload="metadata"></audio>
+            <input id="pod-seek" class="pod-prog" type="range" min="0" max="300" step="0.5" value="0" />
+            <div class="pod-times"><span id="pod-cur">00:00</span><span id="pod-dur">05:00</span></div>
+            <div class="pod-ctrls">
+              <button class="pod-sm-btn" onclick="skipPod(-15)">↺ 15s</button>
+              <button id="pod-play-btn" class="pod-play-btn" onclick="togglePod()">▶</button>
+              <button class="pod-sm-btn" onclick="skipPod(15)">15s ↻</button>
+              <button id="pod-rate-btn" class="pod-sm-btn" onclick="cyclePodRate()">1.0x</button>
+              <button id="pod-follow-btn" class="pod-sm-btn on" onclick="togglePodFollow()">🔄 跟随</button>
+            </div>
           </div>
-          <audio id="pod-audio" preload="metadata"></audio>
-          <input id="pod-seek" class="pod-prog" type="range" min="0" max="300" step="0.5" value="0" />
-          <div class="pod-times"><span id="pod-cur">00:00</span><span id="pod-dur">05:00</span></div>
-          <div class="pod-ctrls">
-            <button class="pod-sm-btn" onclick="skipPod(-15)">↺ 15s</button>
-            <button id="pod-play-btn" class="pod-play-btn" onclick="togglePod()">▶</button>
-            <button class="pod-sm-btn" onclick="skipPod(15)">15s ↻</button>
-            <button id="pod-rate-btn" class="pod-sm-btn" onclick="cyclePodRate()">1.0x</button>
-            <button id="pod-follow-btn" class="pod-sm-btn on" onclick="togglePodFollow()">🔄 跟随</button>
-          </div>
-        </div>
 
-        <div style="font-size:12px; font-weight:800; color:#526170; margin:0 2px 8px;">
-          💬 完整交锋文稿（点击任意一句直接跳播）
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:#526170; margin:0 2px 9px;">
+              💬 完整交锋文稿（点击任意一句直接跳播）
+            </div>
+            <div id="script-list" class="script-list"></div>
+          </div>
         </div>
-        <div id="script-list" class="script-list"></div>
       </section>
 
       <!-- TAB 3: PRACTICE / SM-2 / NOTES -->
@@ -594,62 +710,71 @@
         </div>
 
         <div id="sub-ifthen">
-          <div id="ifthen-list"></div>
-          <div class="action-row" style="margin-top:8px;">
+          <div id="ifthen-list" class="cards-2col"></div>
+          <div class="action-row" style="margin-top:12px; max-width:480px;">
             <button class="mini-btn" onclick="exportWeeklyLog()">📋 复制本周实战复盘</button>
             <button class="mini-btn quote" onclick="addCustomTrigger()">＋ 自定义 1 条</button>
           </div>
-          <div id="log-toast" style="text-align:center; font-size:12px; font-weight:800; color:#1E7A5F; margin-top:8px; opacity:0; transition:opacity 0.2s;">✓ 已复制到剪贴板！</div>
+          <div id="log-toast" style="font-size:12.5px; font-weight:800; color:#1E7A5F; margin-top:8px; opacity:0; transition:opacity 0.2s;">✓ 已复制到剪贴板！</div>
         </div>
 
         <div id="sub-sm2" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span id="sm2-summary" style="font-size:12px; color:#526170; font-weight:800;">30 张纯情境反向诊断卡</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span id="sm2-summary" style="font-size:12.5px; color:#526170; font-weight:800;">30 张纯情境反向诊断卡</span>
             <button class="pod-sm-btn" style="background:#0F4C5C;" onclick="openWarmup()">🔥 开刷到期题</button>
           </div>
-          <div id="sm2-list"></div>
+          <div id="sm2-list" class="cards-2col"></div>
         </div>
 
         <div id="sub-notes" style="display:none;">
-          <div id="notes-list"></div>
-          <button class="mini-btn" style="width:100%; margin-top:8px;" onclick="exportNotesMd()">📋 复制全部实战联想笔记 Markdown</button>
+          <div id="notes-list" class="cards-2col"></div>
+          <button class="mini-btn" style="max-width:340px; width:100%; margin-top:12px;" onclick="exportNotesMd()">📋 复制全部实战联想笔记 Markdown</button>
         </div>
       </section>
+      </div>
     </main>
 
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-pane="learn" onclick="switchTab('learn')">
-        <span class="ico">🎯</span><span>30集微课</span>
-      </button>
-      <button class="nav-btn" data-pane="podcast" onclick="switchTab('podcast')">
-        <span class="ico">🎧</span><span>交锋播客</span>
-      </button>
-      <button class="nav-btn" data-pane="review" onclick="switchTab('review')">
-        <span class="ico">⚡</span><span>实战复刷<span id="nav-due-badge" class="nav-badge">3</span></span>
-      </button>
+      <div class="nav-inner">
+        <button class="nav-btn active" data-pane="learn" onclick="switchTab('learn')">
+          <span class="ico">🎯</span><span>30集微课</span>
+        </button>
+        <button class="nav-btn" data-pane="podcast" onclick="switchTab('podcast')">
+          <span class="ico">🎧</span><span>交锋播客</span>
+        </button>
+        <button class="nav-btn" data-pane="review" onclick="switchTab('review')">
+          <span class="ico">⚡</span><span>实战复刷<span id="nav-due-badge" class="nav-badge">3</span></span>
+        </button>
+      </div>
     </nav>
 
     <!-- Fullscreen Lesson Runner Overlay -->
     <div id="lesson-overlay" class="overlay">
       <div class="lo-head">
-        <button class="lo-close" onclick="closeLesson()">✕</button>
-        <div class="lo-prog-bar"><div id="lo-fill" class="lo-prog-fill" style="width:0%"></div></div>
-        <div id="lo-step" class="lo-step">1/10</div>
-        <button id="auto-play-pill" class="auto-pill on" onclick="toggleAutoPlay()">▶ 连播开</button>
+        <div class="lo-head-inner">
+          <button class="lo-close" onclick="closeLesson()">✕</button>
+          <div class="lo-prog-bar"><div id="lo-fill" class="lo-prog-fill" style="width:0%"></div></div>
+          <div id="lo-step" class="lo-step">1/10</div>
+          <button id="auto-play-pill" class="auto-pill on" onclick="toggleAutoPlay()">▶ 连播开</button>
+        </div>
       </div>
-      <div id="lo-body" class="lo-body"></div>
+      <div id="lo-body" class="lo-body"><div id="lo-body-inner" class="lo-body-inner"></div></div>
       <div class="lo-foot">
-        <button id="lo-prev" class="btn-back" onclick="stepLesson(-1)">上一页</button>
-        <button id="lo-next" class="btn-next" onclick="stepLesson(1)">下一页 →</button>
+        <div class="lo-foot-inner">
+          <button id="lo-prev" class="btn-back" onclick="stepLesson(-1)">上一页</button>
+          <button id="lo-next" class="btn-next" onclick="stepLesson(1)">下一页 →</button>
+        </div>
       </div>
     </div>
 
     <!-- Fullscreen SM-2 Interleaved Warmup Overlay -->
     <div id="warmup-overlay" class="overlay">
       <div class="lo-head">
-        <button class="lo-close" onclick="closeWarmup()">✕</button>
-        <div class="lo-prog-bar"><div id="wu-fill" class="lo-prog-fill" style="width:0%"></div></div>
-        <div id="wu-step" class="lo-step">1/3</div>
+        <div class="lo-head-inner">
+          <button class="lo-close" onclick="closeWarmup()">✕</button>
+          <div class="lo-prog-bar"><div id="wu-fill" class="lo-prog-fill" style="width:0%"></div></div>
+          <div id="wu-step" class="lo-step">1/3</div>
+        </div>
       </div>
       <div id="wu-body" class="lo-body"></div>
     </div>
@@ -799,27 +924,48 @@
       }
 
       let html = '';
-      let lastStage = -1;
-      eps.forEach(ep => {
-        if (!q && activeSymptom === null && ep.stage !== lastStage) {
-          lastStage = ep.stage;
-          const stObj = BD.stages.find(s => s.id === ep.stage);
-          html += `<div class="stage-hdr"><span>${stObj.name}</span><span>${stObj.range}</span></div>`;
-        }
-        const isDone = doneEps.includes(ep.id);
-        html += `
-          <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
-            <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
-            <div class="lc-body">
-              <div class="lc-meta">
-                <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
-                ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+      if (!q && activeSymptom === null) {
+        const grouped = {};
+        eps.forEach(ep => { (grouped[ep.stage] = grouped[ep.stage] || []).push(ep); });
+        Object.keys(grouped).sort((a, b) => a - b).forEach(stId => {
+          const stObj = BD.stages.find(s => s.id === Number(stId));
+          html += `<div class="stage-hdr"><span>${stObj.name}</span><span>${stObj.range}</span></div><div class="ep-grid">`;
+          grouped[stId].forEach(ep => {
+            const isDone = doneEps.includes(ep.id);
+            html += `
+              <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
+                <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
+                <div class="lc-body">
+                  <div class="lc-meta">
+                    <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
+                    ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+                  </div>
+                  <div class="lc-title">${ep.title}</div>
+                </div>
+                <div class="lc-go">›</div>
+              </div>`;
+          });
+          html += `</div>`;
+        });
+      } else {
+        html += `<div class="ep-grid">`;
+        eps.forEach(ep => {
+          const isDone = doneEps.includes(ep.id);
+          html += `
+            <div class="lesson-card ${isDone ? 'done' : ''}" onclick="openLesson('${ep.id}', 0)">
+              <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
+              <div class="lc-body">
+                <div class="lc-meta">
+                  <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
+                  ${ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : ''}
+                </div>
+                <div class="lc-title">${ep.title}</div>
               </div>
-              <div class="lc-title">${ep.title}</div>
-            </div>
-            <div class="lc-go">›</div>
-          </div>`;
-      });
+              <div class="lc-go">›</div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
       list.innerHTML = html;
     }
 
@@ -851,11 +997,11 @@
         document.getElementById('wu-fill').style.width = '100%';
         document.getElementById('wu-step').textContent = '完成';
         document.getElementById('wu-body').innerHTML = `
-          <div style="text-align:center; padding:34px 12px;">
+          <div class="wu-center" style="text-align:center; padding:34px 12px;">
             <div style="font-size:52px;">🔥</div>
             <div class="s-title" style="margin-top:10px;">今日 1 分钟交错热身完成！</div>
-            <div style="font-size:13.5px; color:#526170; margin-top:6px;">大脑在无章节提示下完成 3 次真实情境检索，间隔已按艾宾浩斯曲线自动更新。</div>
-            <button class="btn-next good" style="width:100%; margin-top:22px;" onclick="closeWarmup()">回到全书地图 ✓</button>
+            <div style="font-size:14px; color:#526170; margin-top:6px;">大脑在无章节提示下完成 3 次真实情境检索，间隔已按艾宾浩斯曲线自动更新。</div>
+            <button class="btn-next good" style="width:100%; max-width:360px; margin-top:22px;" onclick="closeWarmup()">回到全书地图 ✓</button>
           </div>`;
         return;
       }
@@ -863,15 +1009,17 @@
       document.getElementById('wu-fill').style.width = Math.round(((wuIdx) / wuQueue.length) * 100) + '%';
       document.getElementById('wu-step').textContent = `${wuIdx + 1}/${wuQueue.length}`;
       document.getElementById('wu-body').innerHTML = `
-        <span class="step-chip" style="background:#FEF5E6; color:#D97706;">交错情境盲测 · 不提示章节名</span>
-        <div class="s-card" style="font-size:14.5px; line-height:1.65;">${c.front}</div>
-        <button id="wu-reveal" class="btn-next" style="width:100%; margin-bottom:12px;" onclick="document.getElementById('wu-ans').classList.add('show'); this.style.display='none'; document.getElementById('wu-rate-row').style.display='flex';">
-          👀 我想好了，揭晓高杠杆诊断
-        </button>
-        <div id="wu-ans" class="rev-ans" style="font-size:13.8px;">${c.back}</div>
-        <div id="wu-rate-row" class="rev-btns" style="display:none;">
-          <button class="rev-btn warn" onclick="finishWuItem('${c.id}', false)">🤔 犹豫/答偏（明天再考）</button>
-          <button class="rev-btn ok" onclick="finishWuItem('${c.id}', true)">⚡ 秒认出（拉长间隔）</button>
+        <div class="wu-center">
+          <span class="step-chip" style="background:#FEF5E6; color:#D97706;">交错情境盲测 · 不提示章节名</span>
+          <div class="s-card" style="font-size:15px; line-height:1.68;">${c.front}</div>
+          <button id="wu-reveal" class="btn-next" style="width:100%; margin-bottom:12px;" onclick="document.getElementById('wu-ans').classList.add('show'); this.style.display='none'; document.getElementById('wu-rate-row').style.display='flex';">
+            👀 我想好了，揭晓高杠杆诊断
+          </button>
+          <div id="wu-ans" class="rev-ans" style="font-size:14.2px;">${c.back}</div>
+          <div id="wu-rate-row" class="rev-btns" style="display:none;">
+            <button class="rev-btn warn" onclick="finishWuItem('${c.id}', false)">🤔 犹豫/答偏（明天再考）</button>
+            <button class="rev-btn ok" onclick="finishWuItem('${c.id}', true)">⚡ 秒认出（拉长间隔）</button>
+          </div>
         </div>`;
     }
     function finishWuItem(cid, good) {
@@ -934,8 +1082,9 @@
       nextBtn.textContent = curCardIdx === total - 1 ? '完成并返回地图 ✓' : '下一页 →';
       nextBtn.className = 'btn-next' + (curCardIdx === total - 1 ? ' good' : '');
 
-      const body = document.getElementById('lo-body');
-      body.scrollTop = 0;
+      const bodyScroll = document.getElementById('lo-body');
+      const body = document.getElementById('lo-body-inner');
+      bodyScroll.scrollTop = 0;
 
       if (card.type === 'story') {
         const cuesHtml = card.cues.map((c, idx) =>
@@ -943,7 +1092,7 @@
         ).join('');
         const itemsHtml = card.items && card.items.length ? `
           <div class="s-card">
-            <div style="font-size:11px; font-weight:800; color:#526170; margin-bottom:5px;">✨ 随语音自动亮灯（点击条目可直接跳听）</div>
+            <div style="font-size:11.5px; font-weight:800; color:#526170; margin-bottom:6px;">✨ 随语音自动亮灯（点击条目可直接跳听）</div>
             ${card.items.map((it, i) => `
               <div class="s-bullet ${i === 0 ? 'lit' : ''} ${it.accent ? 'acc-' + it.accent : ''}" onclick="jumpStory(${it.at || 0})">
                 <span class="s-tag">${it.tag}</span>
@@ -954,26 +1103,30 @@
         body.innerHTML = `
           <span class="step-chip">${curEp.id} · ${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="story-stage">
-            ${card.img ? `<img class="s-img" src="${card.img}" alt="" />` : ''}
-            <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放完整故事（${Math.round(card.duration)} 秒，实时同步大字字幕）</div>
-            <div class="story-controls">
-              <div class="sc-top">
-                <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
-                <div class="sc-slider-wrap">
-                  <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(card.duration)}" step="0.2" value="0" oninput="seekStory(this.value)" />
-                  <div class="sc-time"><span id="sc-cur">00:00</span><span>${fmtTime(card.duration)}</span></div>
+          <div class="story-layout">
+            <div class="story-stage">
+              ${card.img ? `<img class="s-img" src="${card.img}" alt="" />` : ''}
+              <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放完整故事（${Math.round(card.duration)} 秒，实时同步大字字幕）</div>
+              <div class="story-controls">
+                <div class="sc-top">
+                  <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
+                  <div class="sc-slider-wrap">
+                    <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(card.duration)}" step="0.2" value="0" oninput="seekStory(this.value)" />
+                    <div class="sc-time"><span id="sc-cur">00:00</span><span>${fmtTime(card.duration)}</span></div>
+                  </div>
+                  <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
                 </div>
-                <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
+                <div class="sc-extras">
+                  <button id="sc-tr-btn" class="sc-ext-btn" onclick="toggleCueDrawer()">📜 同步逐句文字稿（点句跳播）</button>
+                </div>
               </div>
-              <div class="sc-extras">
-                <button id="sc-tr-btn" class="sc-ext-btn" onclick="toggleCueDrawer()">📜 同步逐句文字稿（点句跳播）</button>
-              </div>
+              <div id="cue-drawer" class="cue-drawer">${cuesHtml}</div>
             </div>
-            <div id="cue-drawer" class="cue-drawer">${cuesHtml}</div>
+            <div>
+              ${itemsHtml}
+              ${card.note ? `<div class="s-note">💡 ${card.note}</div>` : ''}
+            </div>
           </div>
-          ${itemsHtml}
-          ${card.note ? `<div class="s-note">💡 ${card.note}</div>` : ''}
         `;
         storyAudio.src = card.audio;
         storyAudio.playbackRate = RATES[storyRateIdx];
@@ -982,115 +1135,129 @@
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="slinky-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div class="action-row">
-              <button class="mini-btn" onclick="runSlinkyAnim('spring')">🌀 松手：金属弹簧</button>
-              <button class="mini-btn quote" onclick="runSlinkyAnim('box')">📦 松手：空纸盒</button>
+          <div class="toy-box toy-layout">
+            <canvas id="slinky-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div class="action-row" style="margin-bottom:12px;">
+                <button class="mini-btn" onclick="runSlinkyAnim('spring')">🌀 松手：金属弹簧</button>
+                <button class="mini-btn quote" onclick="runSlinkyAnim('box')">📦 松手：空纸盒</button>
+              </div>
+              <div id="slinky-note" class="m-fb"></div>
             </div>
-          </div>
-          <div id="slinky-note" class="m-fb"></div>`;
+          </div>`;
         runSlinkyAnim('spring');
       } else if (card.type === 'toy_pyramid') {
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <button class="pyr-btn active" onclick="pickPyr(this, 0)">★ 顶层：功能与目标（终极核弹）</button>
-            <button class="pyr-btn" onclick="pickPyr(this, 1)">▲ 中层：内在连接与规则（剧烈变革）</button>
-            <button class="pyr-btn" onclick="pickPyr(this, 2)">● 底层：具体要素与人员（影响最弱）</button>
-            <div id="pyr-out" class="m-fb good" style="margin-top:8px;"></div>
+          <div class="toy-box toy-layout">
+            <div>
+              <button class="pyr-btn active" onclick="pickPyr(this, 0)">★ 顶层：功能与目标（终极核弹）</button>
+              <button class="pyr-btn" onclick="pickPyr(this, 1)">▲ 中层：内在连接与规则（剧烈变革）</button>
+              <button class="pyr-btn" onclick="pickPyr(this, 2)">● 底层：具体要素与人员（影响最弱）</button>
+            </div>
+            <div id="pyr-out" class="m-fb good"></div>
           </div>`;
         pickPyr(document.querySelectorAll('.pyr-btn')[0], 0);
       } else if (card.type === 'toy_bathtub') {
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="bath-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
-              <span>流入水龙头（第 15 天调小后）</span><span id="bt-in-v" style="color:#1E7A5F;">60%</span>
+          <div class="toy-box toy-layout">
+            <canvas id="bath-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>流入水龙头（第 15 天调小后）</span><span id="bt-in-v" style="color:#1E7A5F;">60%</span>
+              </div>
+              <input id="bt-in" class="big-slider" type="range" min="10" max="100" step="5" value="60" oninput="drawBathtub()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>流出排水口（恒定消耗/偿还）</span><span id="bt-out-v" style="color:#B9382C;">45%</span>
+              </div>
+              <input id="bt-out" class="big-slider" type="range" min="10" max="100" step="5" value="45" oninput="drawBathtub()" />
+              <div id="bt-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-            <input id="bt-in" class="big-slider" type="range" min="10" max="100" step="5" value="60" oninput="drawBathtub()" />
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
-              <span>流出排水口（恒定消耗/偿还）</span><span id="bt-out-v" style="color:#B9382C;">45%</span>
-            </div>
-            <input id="bt-out" class="big-slider" type="range" min="10" max="100" step="5" value="45" oninput="drawBathtub()" />
-          </div>
-          <div id="bt-diag" class="m-fb"></div>`;
+          </div>`;
         drawBathtub();
       } else if (card.type === 'toy_delay') {
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="m-delay-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
-              <span>你的反应速度（交付固定 6 天）</span><span id="md-val" style="color:#0F4C5C;">1.5 天</span>
+          <div class="toy-box toy-layout">
+            <canvas id="m-delay-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>你的反应速度（交付固定 6 天）</span><span id="md-val" style="color:#0F4C5C;">1.5 天</span>
+              </div>
+              <input id="md-react" class="big-slider" type="range" min="1.5" max="8.0" step="0.5" value="1.5" oninput="drawMiniDelay()" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#F6F3EC; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>💡 打开第 6 级杠杆：看见在途订单</span>
+                <input id="md-pipe" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawMiniDelay()" />
+              </label>
+              <div id="md-diag" class="m-fb bad" style="margin-top:10px;"></div>
             </div>
-            <input id="md-react" class="big-slider" type="range" min="1.5" max="8.0" step="0.5" value="1.5" oninput="drawMiniDelay()" />
-            <label style="display:flex; align-items:center; justify-content:space-between; background:#F6F3EC; padding:9px 11px; border-radius:10px; font-size:12.8px; font-weight:800; margin-top:6px;">
-              <span>💡 打开第 6 级杠杆：看见在途订单</span>
-              <input id="md-pipe" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawMiniDelay()" />
-            </label>
-          </div>
-          <div id="md-diag" class="m-fb bad"></div>`;
+          </div>`;
         drawMiniDelay();
       } else if (card.type === 'toy_sonar') {
         const isE = card.skin === 'energy';
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="sn-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
-              <span>${isE ? '加班透支强度' : '船队捕捞强度'}</span><span id="sn-val" style="color:#0F4C5C;">70%</span>
+          <div class="toy-box toy-layout">
+            <canvas id="sn-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>${isE ? '加班透支强度' : '船队捕捞强度'}</span><span id="sn-val" style="color:#0F4C5C;">70%</span>
+              </div>
+              <input id="sn-eff" class="big-slider" type="range" min="25" max="90" step="5" value="70" oninput="drawSonar('${card.skin}')" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#FDEEEC; padding:9px 11px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🚨 ${isE ? '开启咖啡因硬撑（屏蔽困倦刹车）' : '开启声呐拖网（拆掉自然刹车）'}</span>
+                <input id="sn-on" type="checkbox" checked style="width:18px; height:18px; accent-color:#B9382C;" onchange="drawSonar('${card.skin}')" />
+              </label>
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:9px 11px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🛡️ 开启 35% 红线硬熔断规则</span>
+                <input id="sn-guard" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawSonar('${card.skin}')" />
+              </label>
+              <div id="sn-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-            <input id="sn-eff" class="big-slider" type="range" min="25" max="90" step="5" value="70" oninput="drawSonar('${card.skin}')" />
-            <label style="display:flex; align-items:center; justify-content:space-between; background:#FDEEEC; padding:8px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
-              <span>🚨 ${isE ? '开启咖啡因硬撑（屏蔽困倦刹车）' : '开启声呐拖网（拆掉自然刹车）'}</span>
-              <input id="sn-on" type="checkbox" checked style="width:18px; height:18px; accent-color:#B9382C;" onchange="drawSonar('${card.skin}')" />
-            </label>
-            <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:8px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
-              <span>🛡️ 开启 35% 红线硬熔断规则</span>
-              <input id="sn-guard" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawSonar('${card.skin}')" />
-            </label>
-          </div>
-          <div id="sn-diag" class="m-fb"></div>`;
+          </div>`;
         drawSonar(card.skin);
       } else if (card.type === 'toy_erosion') {
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="er-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div style="display:flex; justify-content:space-between; font-size:12.8px; font-weight:800;">
-              <span>心软妥协度（向糟糕现状看齐）</span><span id="er-val" style="color:#B9382C;">65%</span>
+          <div class="toy-box toy-layout">
+            <canvas id="er-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>心软妥协度（向糟糕现状看齐）</span><span id="er-val" style="color:#B9382C;">65%</span>
+              </div>
+              <input id="er-slide" class="big-slider" type="range" min="0" max="90" step="5" value="65" oninput="drawErosion()" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:10px 12px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🚀 向上锚定历史最佳表现（绝不降标）</span>
+                <input id="er-best" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawErosion()" />
+              </label>
+              <div id="er-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-            <input id="er-slide" class="big-slider" type="range" min="0" max="90" step="5" value="65" oninput="drawErosion()" />
-            <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:9px 11px; border-radius:9px; font-size:12.5px; font-weight:800; margin-top:6px;">
-              <span>🚀 向上锚定历史最佳表现（绝不降标）</span>
-              <input id="er-best" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawErosion()" />
-            </label>
-          </div>
-          <div id="er-diag" class="m-fb"></div>`;
+          </div>`;
         drawErosion();
       } else if (card.type === 'toy_burden') {
         body.innerHTML = `
           <span class="step-chip chip-play">${card.chip}</span>
           <div class="s-title">${card.title}</div>
-          <div class="toy-box">
-            <canvas id="bd-cv" class="toy-canvas" width="360" height="190"></canvas>
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
-              <span>短期救火/止痛药依赖</span><span id="bd-fix-v" style="color:#B9382C;">80%</span>
+          <div class="toy-box toy-layout">
+            <canvas id="bd-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>短期救火/止痛药依赖</span><span id="bd-fix-v" style="color:#B9382C;">80%</span>
+              </div>
+              <input id="bd-fix" class="big-slider" type="range" min="0" max="100" step="5" value="80" oninput="drawBurden()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>底层重构/自愈能力投资</span><span id="bd-fund-v" style="color:#1E7A5F;">15%</span>
+              </div>
+              <input id="bd-fund" class="big-slider" type="range" min="0" max="100" step="5" value="15" oninput="drawBurden()" />
+              <div id="bd-diag" class="m-fb" style="margin-top:10px;"></div>
             </div>
-            <input id="bd-fix" class="big-slider" type="range" min="0" max="100" step="5" value="80" oninput="drawBurden()" />
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
-              <span>底层重构/自愈能力投资</span><span id="bd-fund-v" style="color:#1E7A5F;">15%</span>
-            </div>
-            <input id="bd-fund" class="big-slider" type="range" min="0" max="100" step="5" value="15" oninput="drawBurden()" />
-          </div>
-          <div id="bd-diag" class="m-fb"></div>`;
+          </div>`;
         drawBurden();
       } else if (card.type === 'done') {
         if (!doneEps.includes(curEp.id)) {
@@ -1100,26 +1267,30 @@
         const added = ifThenList.some(x => x.id === card.ifthen.id);
         const savedNote = userNotes[curEp.id] || '';
         body.innerHTML = `
-          <div style="text-align:center; padding:8px 4px 6px;">
-            <div style="font-size:40px;">🏆</div>
+          <div style="text-align:center; padding:8px 4px 12px;">
+            <div style="font-size:42px;">🏆</div>
             <div class="s-title" style="margin-top:4px;">${card.title}</div>
           </div>
-          <div class="s-card" style="background:#0F4C5C; color:#FFFEFA; border:none;">
-            <div style="font-size:11px; color:#FDE68A; font-weight:800; margin-bottom:6px;">本集必背核心心法</div>
-            ${card.mantras.map((m, i) => `<div style="font-size:13.8px; font-weight:700; line-height:1.5; margin-bottom:5px;">0${i+1}. ${m}</div>`).join('')}
-          </div>
-          <div class="s-card" style="background:#FFFBF0; border-color:rgba(217,119,6,0.45);">
-            <div style="font-size:12px; font-weight:800; color:#92400E;">🎤 15 秒生成效应（手机语音说 1 句大白话联想）：</div>
-            <div style="font-size:12px; color:#6B7785; margin-top:2px;">这集让你瞬间想到了工作/生活里的哪件真事或哪个人？</div>
-            <input id="ep-note-inp" class="note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="点键盘麦克风说 15 个字，自动存入「实战联想」本..." oninput="saveEpNote('${curEp.id}', this.value)" />
-          </div>
-          <div class="ifthen-card">
-            <div style="font-size:11.5px; font-weight:800; color:#1E7A5F; margin-bottom:5px;">🎯 装入本周 If-Then 行为改变开关</div>
-            <div class="it-if">${card.ifthen.ifTxt}</div>
-            <div class="it-then">${card.ifthen.thenTxt}</div>
-            <button id="add-it-btn" class="btn-next good" style="width:100%; margin-top:10px; padding:10px;" onclick="enrollEpTrigger()" ${added ? 'disabled' : ''}>
-              ${added ? '✓ 已装入我的「实战改变」清单' : '＋ 装入我的本周实战触发器'}
-            </button>
+          <div class="done-layout">
+            <div>
+              <div class="s-card" style="background:#0F4C5C; color:#FFFEFA; border:none;">
+                <div style="font-size:11.5px; color:#FDE68A; font-weight:800; margin-bottom:6px;">本集必背核心心法</div>
+                ${card.mantras.map((m, i) => `<div style="font-size:14.2px; font-weight:700; line-height:1.52; margin-bottom:6px;">0${i+1}. ${m}</div>`).join('')}
+              </div>
+              <div class="s-card" style="background:#FFFBF0; border-color:rgba(217,119,6,0.45);">
+                <div style="font-size:12.5px; font-weight:800; color:#92400E;">🎤 15 秒生成效应（语音说 1 句大白话联想）：</div>
+                <div style="font-size:12px; color:#6B7785; margin-top:2px;">这集让你瞬间想到了工作/生活里的哪件真事或哪个人？</div>
+                <input id="ep-note-inp" class="note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="点键盘麦克风说 15 个字，自动存入「实战联想」本..." oninput="saveEpNote('${curEp.id}', this.value)" />
+              </div>
+            </div>
+            <div class="ifthen-card">
+              <div style="font-size:12px; font-weight:800; color:#1E7A5F; margin-bottom:6px;">🎯 装入本周 If-Then 行为改变开关</div>
+              <div class="it-if">${card.ifthen.ifTxt}</div>
+              <div class="it-then">${card.ifthen.thenTxt}</div>
+              <button id="add-it-btn" class="btn-next good" style="width:100%; margin-top:12px; padding:11px;" onclick="enrollEpTrigger()" ${added ? 'disabled' : ''}>
+                ${added ? '✓ 已装入我的「实战改变」清单' : '＋ 装入我的本周实战触发器'}
+              </button>
+            </div>
           </div>`;
       }
     }
@@ -1260,22 +1431,23 @@
         : '<b>📦 空纸盒：</b>一模一样的松手动作，只啪嗒砸地——结构决定行为。';
       function frame() {
         t += 0.055;
-        ctx.clearRect(0, 0, cv.width, cv.height);
+        const w = cv.width, h = cv.height, cx = w / 2, floorY = h - 22;
+        ctx.clearRect(0, 0, w, h);
         ctx.strokeStyle = '#D8D1C4'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(20, 170); ctx.lineTo(340, 170); ctx.stroke();
-        ctx.fillStyle = '#0F4C5C'; ctx.fillRect(150, 16, 60, 12);
+        ctx.beginPath(); ctx.moveTo(24, floorY); ctx.lineTo(w - 24, floorY); ctx.stroke();
+        ctx.fillStyle = '#0F4C5C'; ctx.fillRect(cx - 38, 18, 76, 14);
         if (kind === 'spring') {
-          const bY = 124 + Math.sin(t * 3.4) * 36 * Math.exp(-t * 0.14);
-          ctx.strokeStyle = '#0F4C5C'; ctx.lineWidth = 3;
+          const bY = (h * 0.65) + Math.sin(t * 3.4) * (h * 0.2) * Math.exp(-t * 0.14);
+          ctx.strokeStyle = '#0F4C5C'; ctx.lineWidth = 3.2;
           for (let i = 0; i < 10; i++) {
-            const y = 32 + ((bY - 32) / 10) * i;
-            ctx.beginPath(); ctx.ellipse(180, y, 28, 7, 0, 0, Math.PI * 2); ctx.stroke();
+            const y = 38 + ((bY - 38) / 10) * i;
+            ctx.beginPath(); ctx.ellipse(cx, y, 36, 9, 0, 0, Math.PI * 2); ctx.stroke();
           }
         } else {
-          const y = Math.min(128, 32 + 0.5 * 380 * t * t);
-          ctx.fillStyle = '#D97706'; ctx.fillRect(145, y, 70, 42);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('空纸盒', 180, y + 26);
+          const y = Math.min(floorY - 48, 38 + 0.5 * 480 * t * t);
+          ctx.fillStyle = '#D97706'; ctx.fillRect(cx - 42, y, 84, 48);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('空纸盒', cx, y + 30);
         }
         if (t < 8) slinkyRaf = requestAnimationFrame(frame);
       }
@@ -1592,6 +1764,16 @@
       navigator.clipboard?.writeText(md).catch(() => {});
       alert('已复制全部实战联想笔记 Markdown！');
     }
+
+    // Keyboard shortcuts for tablet keyboard & desktop
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('lesson-overlay').classList.contains('open')) return;
+      if (e.key === 'ArrowRight' && curEp && curCardIdx < curEp.cards.length - 1) stepLesson(1, false);
+      else if (e.key === 'ArrowLeft' && curEp && curCardIdx > 0) stepLesson(-1, false);
+      else if (e.key === ' ' && curEp && curEp.cards[curCardIdx]?.type === 'story') { e.preventDefault(); toggleStory(); }
+      else if (e.key === 'Escape') closeLesson();
+    });
 
     // Boot
     initHomeControls();
