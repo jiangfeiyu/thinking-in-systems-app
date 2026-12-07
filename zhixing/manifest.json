@@ -1,0 +1,11 @@
+{
+  "name": "《知行：技术人的管理之路》50 集全书实战微课 V3",
+  "short_name": "知行微课",
+  "description": "刘建国《知行：技术人的管理之路（第2版）》50 集双半场原声精讲 × 4 步真交互闯关 × 2026 AI 时代技术管理特辑",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF6F0",
+  "theme_color": "#0F4C5C"
+}
