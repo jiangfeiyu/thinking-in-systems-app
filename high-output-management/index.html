@@ -1,0 +1,3709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B3B6F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>《格鲁夫给经理人的第一课》38 集全书实战微课 V3</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-2: #EDE8DD;
+      --card: #FFFEFA;
+      --line: #DDD5C7;
+      --ink: #1B2632;
+      --slate: #526170;
+      --teal: #1B3B6F;
+      --teal-soft: #EAF0FA;
+      --amber: #D97706;
+      --amber-soft: #FEF5E6;
+      --emerald: #1E7A5F;
+      --emerald-soft: #EAF6F1;
+      --crimson: #B9382C;
+      --crimson-soft: #FDEEEC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      background: var(--paper);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .phone-frame {
+      width: 100%;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Inner responsive container */
+    .topbar-inner, .view-inner, .nav-inner, .lo-head-inner, .lo-body-inner, .lo-foot-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--teal);
+      color: #FFFEFA;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+      flex-shrink: 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-inner > div:first-child { min-width: 0; }
+    .tb-title { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+    .tb-sub { font-size: 11px; color: #C5E2E8; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tb-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(253,230,138,0.45);
+      color: #FDE68A;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tb-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .book-sw-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      text-decoration: none;
+      background: rgba(253,230,138,0.2); border: 1px solid rgba(253,230,138,0.55);
+      color: #FDE68A; font-size: 11px; font-weight: 800;
+      padding: 5px 9px; border-radius: 999px; white-space: nowrap;
+      transition: background 0.16s;
+    }
+    .book-sw-btn:hover { background: rgba(253,230,138,0.34); }
+    .rail-book-sw {
+      margin-top: 6px; width: 100%; border-radius: 10px; padding: 6px 6px;
+      font-size: 10.5px; text-align: center;
+    }
+    .rail-book-sw .sw-long { display: none; }
+
+    .view-area {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 13px 14px 24px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: var(--card);
+      border-top: 1.5px solid var(--line);
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+    .nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 560px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate);
+      padding: 4px 0;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--teal); }
+    .nav-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+    .rail-brand, .rail-foot { display: none; }
+    .lo-workspace { flex: 1; min-height: 0; display: flex; overflow: hidden; position: relative; }
+    .lo-outline { display: none; }
+    .lo-outline-btn { display: none; }
+    .hook-layout { display: block; }
+
+    /* Resume + Warmup Cards */
+    .resume-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFBF0;
+      border: 1.5px solid var(--amber);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 11px;
+      cursor: pointer;
+    }
+    .resume-pill.show { display: flex; }
+    .rp-txt { font-size: 13px; font-weight: 800; color: #7C4A03; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp-go { font-size: 12px; font-weight: 800; color: #fff; background: var(--amber); padding: 4px 10px; border-radius: 8px; flex-shrink: 0; }
+
+    .warmup-card {
+      background: linear-gradient(140deg, #1B3B6F 0%, #274E8E 100%);
+      color: #FFFEFA;
+      border-radius: 17px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 22px rgba(15, 76, 92, 0.22);
+      cursor: pointer;
+    }
+    .wc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wc-kicker { font-size: 11px; font-weight: 800; color: #FDE68A; letter-spacing: 0.7px; }
+    .wc-due { background: rgba(253,230,138,0.22); color: #FDE68A; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .wc-title { font-size: 16.5px; font-weight: 900; margin-top: 5px; }
+    .wc-sub { font-size: 12px; color: #D3EBF0; margin-top: 3px; }
+
+    /* Emergency Search Box */
+    .search-box {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .search-input-row { display: flex; gap: 7px; align-items: center; }
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .search-clr {
+      border: none; background: var(--paper-2); color: var(--slate);
+      padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: none;
+    }
+    .search-clr.show { display: inline-block; }
+    .chip-wrap {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    }
+    .sym-chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--slate);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sym-chip.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); }
+
+    /* Stage Filter Pills */
+    .stage-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .stage-scroll::-webkit-scrollbar { display: none; }
+    .st-pill {
+      white-space: nowrap;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .st-pill.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); }
+
+    .stage-hdr {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 10px 2px 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27,38,50,0.04);
+    }
+    .lesson-card:active { transform: scale(0.985); }
+    .lesson-card.done { border-color: var(--emerald); background: #F7FCF9; }
+    .lesson-card.interactive { border-color: #C7D7DC; background: var(--card); }
+    .lc-num {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--teal); color: #FDE68A;
+      font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .lesson-card.done .lc-num { background: var(--emerald); color: #fff; }
+    .lc-body { flex: 1; min-width: 0; }
+    .lc-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--amber); }
+    .lc-toy-tag { background: var(--emerald-soft); color: var(--emerald); padding: 1px 6px; border-radius: 6px; font-size: 10.5px; }
+    .lc-v2-tag { background: var(--emerald-soft); color: var(--emerald); padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 800; border: 1px solid rgba(30,122,95,0.25); }
+    .lc-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.32; }
+    .lc-go { font-size: 18px; color: var(--teal); font-weight: 900; }
+
+    /* Fullscreen Overlays (Lesson & Warmup SM-2) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+    }
+    .overlay.open { display: flex; }
+    .lo-head {
+      padding: calc(10px + env(safe-area-inset-top)) 14px 9px;
+      background: var(--card); border-bottom: 1px solid var(--line);
+    }
+    .lo-head-inner { display: flex; align-items: center; gap: 10px; }
+    .lo-close {
+      border: none; background: var(--paper-2); color: var(--ink);
+      width: 34px; height: 34px; border-radius: 9px; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    .lo-prog-bar { flex: 1; height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+    .lo-prog-fill { height: 100%; background: var(--emerald); border-radius: 999px; transition: width 0.25s; }
+    .lo-step { font-size: 12px; font-weight: 800; color: var(--slate); min-width: 36px; text-align: right; }
+    .auto-pill {
+      border: 1.5px solid var(--line); background: var(--paper); color: var(--slate);
+      font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .auto-pill.on { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+
+    .lo-phase-bar {
+      display: none; gap: 7px; margin: 8px auto 0; max-width: 1180px; width: 100%;
+    }
+    .lo-phase-bar.show { display: flex; }
+    .lo-phase-btn {
+      flex: 1; border: 1.5px solid var(--line); background: var(--paper); color: var(--slate);
+      font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 10px;
+      cursor: pointer; font-family: inherit; transition: all 0.16s;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .lo-phase-btn.active {
+      background: var(--teal); color: #FDE68A; border-color: var(--teal);
+      box-shadow: 0 3px 8px rgba(15,76,92,0.16);
+    }
+    .lo-phase-btn.drill.active {
+      background: var(--emerald); color: #FFFEFA; border-color: var(--emerald);
+      box-shadow: 0 3px 8px rgba(30,122,95,0.2);
+    }
+
+    .lo-body { flex: 1; min-width: 0; overflow-y: auto; padding: 14px 14px 22px; }
+    .lo-foot {
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line);
+    }
+    .lo-foot-inner { display: flex; gap: 10px; max-width: 720px; }
+    .btn-back {
+      width: 78px; padding: 12px 0; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--paper);
+      color: var(--slate); font-weight: 800; font-size: 13.5px; cursor: pointer;
+    }
+    .btn-next {
+      flex: 1; padding: 12px 0; border-radius: 12px; border: none;
+      background: var(--teal); color: #FFFEFA; font-weight: 800; font-size: 14.5px; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 76, 92, 0.2);
+    }
+    .btn-next.good { background: var(--emerald); }
+
+    /* Story Audio Player + Live Caption Bar */
+    .story-stage {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 11px;
+      box-shadow: 0 6px 18px rgba(15, 76, 92, 0.08);
+    }
+    .s-img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+    .live-cap-bar {
+      background: #142030;
+      color: #F8F6F1;
+      border-left: 6px solid #D97706;
+      padding: 10px 13px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      font-size: 14.8px;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+    .live-cap-bar.idle { color: #A6B8C8; font-weight: 500; font-size: 13px; border-left-color: #1B3B6F; }
+
+    .story-controls { padding: 9px 11px 11px; background: #FBF9F4; border-top: 1px solid #EAE3D7; }
+    .sc-top { display: flex; align-items: center; gap: 9px; }
+    .sc-play {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: var(--teal); color: #FDE68A; font-size: 15px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sc-play.playing { background: var(--amber); color: #fff; }
+    .sc-slider-wrap { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .sc-slider { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .sc-time { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--slate); font-family: Consolas, monospace; }
+    .sc-rate {
+      border: 1.5px solid var(--line); background: var(--card); color: var(--teal);
+      font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 8px; cursor: pointer;
+    }
+    .sc-extras { display: flex; gap: 7px; margin-top: 8px; }
+    .sc-ext-btn {
+      flex: 1; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--card); color: var(--slate);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .sc-ext-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+
+    .cue-drawer {
+      display: none; max-height: 185px; overflow-y: auto;
+      padding: 7px 11px 9px; background: #FFFEFA; border-top: 1px dashed #E2DACB;
+    }
+    .cue-drawer.show { display: block; }
+    .cue-line {
+      padding: 6px 8px; border-radius: 8px; font-size: 12.8px; line-height: 1.46;
+      color: var(--slate); cursor: pointer; margin-bottom: 3px; display: flex; gap: 7px;
+    }
+    .cue-line .ct { font-family: Consolas, monospace; font-size: 10.5px; color: #8B98A5; flex-shrink: 0; margin-top: 2px; }
+    .cue-line.now { background: var(--teal-soft); color: var(--teal); font-weight: 800; }
+
+    /* Content Cards */
+    .step-chip {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; margin-bottom: 7px;
+      background: var(--teal-soft); color: var(--teal);
+    }
+    .chip-play { background: var(--emerald-soft); color: var(--emerald); }
+    .s-title {
+      font-family: "Songti SC", "Source Han Serif SC", Georgia, serif;
+      font-size: 19.5px; font-weight: 900; line-height: 1.28; margin-bottom: 9px;
+    }
+    .s-card {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 14px; padding: 11px 13px; font-size: 13.8px; line-height: 1.58; margin-bottom: 10px;
+    }
+    .s-bullet {
+      display: flex; gap: 8px; align-items: flex-start;
+      padding: 7px 8px; border-radius: 10px; margin-bottom: 4px;
+      border: 1.5px solid transparent; transition: all 0.2s; cursor: pointer;
+    }
+    .s-bullet:last-child { margin-bottom: 0; }
+    .s-bullet.lit { background: var(--amber-soft); border-color: rgba(217,119,6,0.48); }
+    .s-bullet.acc-crimson { border-left: 4px solid var(--crimson); background: #FFF8F7; }
+    .s-bullet.acc-emerald { border-left: 4px solid var(--emerald); background: #F5FCF9; }
+    .s-bullet.acc-amber { border-left: 4px solid var(--amber); background: #FFFBF2; }
+    .s-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+      background: var(--teal); color: #FDE68A; white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    }
+    .s-bullet.lit .s-tag { background: var(--amber); color: #fff; }
+    .s-note {
+      background: #F4EFE4; border-left: 4px solid var(--amber); border-radius: 9px;
+      padding: 9px 11px; font-size: 12.8px; font-weight: 700; color: var(--ink); margin-bottom: 10px;
+    }
+
+    /* Sandboxes */
+    .toy-box {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 15px; padding: 12px; margin-bottom: 10px;
+    }
+    .toy-canvas {
+      width: 100%; height: 190px; background: #FCFBF7;
+      border: 1px solid #E5DFD3; border-radius: 11px; display: block; margin-bottom: 10px;
+    }
+    .big-slider { width: 100%; height: 10px; accent-color: var(--teal); margin: 6px 0; }
+    .m-fb {
+      border-radius: 11px; padding: 11px 12px; font-size: 13px; line-height: 1.55;
+      border-left: 5px solid var(--teal); background: var(--teal-soft);
+    }
+    .m-fb.good { background: var(--emerald-soft); border-left-color: var(--emerald); }
+    .m-fb.bad { background: var(--crimson-soft); border-left-color: var(--crimson); }
+    .m-fb.warn { background: var(--amber-soft); border-left-color: var(--amber); }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      flex: 1; padding: 9px 10px; border-radius: 10px;
+      border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--teal);
+      font-size: 12.8px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn.quote { border-color: var(--line); background: var(--paper); color: var(--slate); }
+    .pyr-btn {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 2px solid var(--line); background: var(--paper);
+      font-size: 13.5px; font-weight: 800; margin-bottom: 7px; cursor: pointer;
+    }
+    .pyr-btn.active { border-color: var(--teal); background: var(--teal); color: #FDE68A; }
+
+    /* Route A Interactive Lesson Engines */
+    .chip-hook { background: var(--amber-soft); color: #B45309; }
+    .chip-quiz { background: #EFE9FA; color: #5B21B6; }
+    .case-ribbon {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(90deg, #1B3B6F 0%, #274E8E 100%); color: #FDE68A;
+      border-radius: 10px; padding: 7px 12px; font-size: 11.8px; font-weight: 800; margin-bottom: 9px;
+      box-shadow: 0 4px 10px rgba(15,76,92,0.14);
+    }
+    .case-ribbon span:last-child { color: #D3EBF0; font-weight: 700; font-size: 11px; }
+    .story-lead {
+      background: #FFFBF0; border-left: 4px solid var(--amber); border-radius: 10px;
+      padding: 9px 12px; font-size: 13px; line-height: 1.54; margin-bottom: 10px; color: var(--ink);
+    }
+    .hook-wrap { max-width: 1160px; margin: 0 auto; }
+    .hook-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .hm-pill {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .hm-lbl { font-size: 11.2px; color: var(--slate); font-weight: 700; }
+    .hm-val { font-size: 13px; font-weight: 900; font-family: Consolas, monospace; }
+    .hm-val.good { color: var(--emerald); }
+    .hm-val.bad { color: var(--crimson); }
+    .hm-val.warn { color: var(--amber); }
+    .lever-switch {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #F4FBF8; border: 1.5px solid #B7E0D0; border-radius: 11px;
+      padding: 9px 11px; margin: 8px 0 9px; cursor: pointer; transition: all 0.16s;
+    }
+    .lever-switch.on { background: var(--emerald-soft); border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(30,122,95,0.16); }
+    .lever-sw-txt { font-size: 12.5px; font-weight: 800; color: #0F513D; line-height: 1.38; }
+    .lever-sw-sub { font-size: 11px; font-weight: 600; color: #3A6B5C; margin-top: 2px; }
+    .layer-scene {
+      border-radius: 13px; overflow: hidden; padding: 13px 11px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .layer-scene.theme-iceberg {
+      border: 1.5px solid #B7D4DF;
+      background: linear-gradient(180deg, #E8F4F8 0%, #D5EAF2 27%, #1C5D73 28%, #0E3849 62%, #082330 100%);
+    }
+    .layer-scene.theme-ladder {
+      border: 1.5px solid #E5D4B3;
+      background: linear-gradient(180deg, #FFFBF0 0%, #F7EFE0 50%, #EFE6D5 100%);
+    }
+    .layer-scene.theme-rings {
+      border: 1.5px solid #C6DCE2;
+      background: linear-gradient(180deg, #F3F9FA 0%, #E7F2F5 55%, #DAEAF0 100%);
+    }
+    .layer-card-btn {
+      border: 2px solid #D5CEC2; border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.16s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #FFFEFA; color: var(--ink); width: 100%;
+    }
+    .layer-card-btn.active { border-color: var(--teal); background: #EEF7F9; box-shadow: 0 0 0 3px rgba(15,76,92,0.18); transform: scale(1.01); }
+    .layer-card-btn.seen .ice-check { background: var(--emerald); color: #fff; }
+    .layer-scene.theme-ladder .layer-card-btn .ice-check,
+    .layer-scene.theme-rings .layer-card-btn .ice-check { background: var(--teal-soft); color: var(--teal); }
+    .layer-scene.theme-ladder .layer-card-btn.seen .ice-check,
+    .layer-scene.theme-rings .layer-card-btn.seen .ice-check { background: var(--emerald); color: #fff; }
+    .model-quote {
+      margin-top: 10px; background: #EEF6F8; border: 1px solid #C5DFE6; border-left: 4px solid var(--teal);
+      border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; color: var(--teal); font-weight: 700;
+    }
+    .ddt-switch {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #FFF7F6; border: 1.5px solid #EBC3BE; border-radius: 11px;
+      padding: 9px 11px; margin: 8px 0 9px; cursor: pointer; transition: all 0.16s;
+    }
+    .ddt-switch.on { background: #FDEEEC; border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(185,56,44,0.14); }
+    .ddt-sw-txt { font-size: 12.4px; font-weight: 800; color: #8A241B; line-height: 1.38; }
+    .ddt-sw-sub { font-size: 11px; font-weight: 600; color: #7C443E; margin-top: 2px; }
+    .opt-track-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 11px 0; background: #FBF9F4; }
+    .opt-tr-btn {
+      flex: 1; min-width: 120px; border: 1px solid var(--line); background: var(--card); color: var(--slate);
+      font-size: 11.2px; font-weight: 800; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-family: inherit;
+    }
+    .opt-tr-btn.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+    .bnd-case-bar { display: flex; gap: 7px; margin-bottom: 8px; }
+    .bnd-case-pill {
+      flex: 1; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--paper); color: var(--slate); font-size: 11.8px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .bnd-case-pill.active { background: #FFFBF0; border-color: var(--amber); color: #92400E; }
+    .hardin-box {
+      background: linear-gradient(135deg, #102242 0%, #1B3B6F 100%); color: #FFFEFA;
+      border-radius: 11px; padding: 10px 12px; font-size: 12.4px; line-height: 1.52; margin-top: 9px;
+    }
+    .hardin-box b { color: #FDE68A; }
+
+    .m-opt {
+      width: 100%; text-align: left; padding: 12px 13px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      font-size: 13.8px; font-weight: 700; line-height: 1.48; margin-bottom: 8px;
+      cursor: pointer; transition: all 0.16s; font-family: inherit; display: block;
+    }
+    .m-opt:hover { border-color: var(--teal); background: #F7FBFC; }
+    .m-opt.ok { border-color: var(--emerald); background: var(--emerald-soft); color: #0F513D; }
+    .m-opt.bad { border-color: var(--crimson); background: var(--crimson-soft); color: #8A241B; }
+    .m-opt.hint-ok { border: 2px dashed var(--emerald); background: #F5FCF9; }
+
+    .seg-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+    .seg-btn {
+      flex: 1; min-width: 90px; padding: 8px 8px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--slate);
+      font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.16s;
+    }
+    .seg-btn.active { background: var(--teal); color: #FDE68A; border-color: var(--teal); box-shadow: 0 4px 10px rgba(15,76,92,0.18); }
+
+    /* Iceberg Interactive Toy */
+    .ice-scene {
+      border-radius: 13px; overflow: hidden; border: 1.5px solid #B7D4DF;
+      background: linear-gradient(180deg, #E8F4F8 0%, #D5EAF2 27%, #1C5D73 28%, #0E3849 62%, #082330 100%);
+      padding: 13px 11px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .ice-prog {
+      align-self: stretch; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: #1B3B6F; padding: 0 2px 2px;
+    }
+    .ice-layer {
+      border: 2px solid rgba(255,255,255,0.45); border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.18s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .ice-layer.l1 { width: 68%; background: rgba(255,255,255,0.94); color: var(--ink); border-color: #93C5D8; }
+    .ice-layer.l2 { width: 86%; background: rgba(232,243,245,0.16); color: #EBF7FA; border-color: rgba(186,230,253,0.42); }
+    .ice-layer.l3 { width: 98%; background: rgba(15,76,92,0.42); color: #FFFEFA; border-color: rgba(253,230,138,0.42); }
+    .ice-layer.active { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.35); transform: scale(1.015); }
+    .ice-layer.l1.active { background: #FFFDF7; }
+    .ice-layer.l2.active { background: rgba(217,119,6,0.28); }
+    .ice-layer.l3.active { background: rgba(30,122,95,0.52); border-color: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,0.32); }
+    .ice-l-title { font-size: 13.5px; font-weight: 900; }
+    .ice-l-sub { font-size: 11.2px; opacity: 0.88; margin-top: 2px; }
+    .ice-check {
+      font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); white-space: nowrap; flex-shrink: 0;
+    }
+    .ice-layer.l1 .ice-check { background: var(--teal-soft); color: var(--teal); }
+    .ice-layer.seen .ice-check { background: var(--emerald); color: #fff; }
+    .ice-waterline {
+      width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: #BAE6FD;
+      letter-spacing: 0.5px; padding: 3px 0; border-top: 1.5px dashed rgba(186,230,253,0.7);
+      border-bottom: 1.5px dashed rgba(186,230,253,0.35); background: rgba(14,56,73,0.38); border-radius: 6px;
+    }
+    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 9px; }
+    .cmp-card { border-radius: 10px; padding: 10px 11px; font-size: 12.8px; line-height: 1.5; }
+    .cmp-card.bad { background: var(--crimson-soft); border-left: 4px solid var(--crimson); }
+    .cmp-card.good { background: var(--emerald-soft); border-left: 4px solid var(--emerald); }
+    .cmp-tag { font-size: 11px; font-weight: 900; margin-bottom: 3px; }
+    .cmp-card.bad .cmp-tag { color: var(--crimson); }
+    .cmp-card.good .cmp-tag { color: var(--emerald); }
+
+    /* Nonlinear KPI Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 10px; }
+    .kpi-box {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 6px; text-align: center;
+    }
+    .kpi-lbl { font-size: 10.8px; font-weight: 800; color: var(--slate); }
+    .kpi-val { font-size: 14.5px; font-weight: 900; margin-top: 2px; font-family: Consolas, monospace; color: var(--ink); line-height: 1.25; }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.good { color: var(--emerald); }
+    .kpi-val.bad { color: var(--crimson); }
+
+    /* Boundary SVG Lens */
+    .bnd-stage {
+      background: #FCFBF7; border: 1.5px solid #E5DFD3; border-radius: 13px; overflow: hidden;
+    }
+    .bnd-status {
+      padding: 8px 11px; font-size: 12.2px; font-weight: 800; border-bottom: 1px solid #E8E1D4;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .bnd-status.s-narrow { background: var(--crimson-soft); color: var(--crimson); }
+    .bnd-status.s-right { background: var(--emerald-soft); color: var(--emerald); }
+    .bnd-status.s-wide { background: var(--amber-soft); color: #92400E; }
+    .bnd-svg { width: 100%; height: auto; display: block; }
+
+    /* Transfer Quiz Pair */
+    .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .quiz-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 15px;
+      padding: 13px; box-shadow: 0 4px 12px rgba(27,38,50,0.04);
+    }
+    .quiz-card.solved { border-color: var(--emerald); }
+    .quiz-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; background: var(--teal-soft); color: var(--teal); margin-bottom: 8px;
+    }
+    .quiz-prompt { font-size: 14px; font-weight: 700; line-height: 1.56; margin-bottom: 11px; color: var(--ink); }
+
+    /* Collapsible Optional Audio Pill on Interactive Toys */
+    .opt-audio-wrap {
+      margin-top: 11px; border: 1.5px dashed #C7D6DC; border-radius: 13px;
+      background: #F7FAFB; overflow: hidden;
+    }
+    .opt-audio-toggle {
+      width: 100%; border: none; background: transparent; padding: 10px 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 800; color: var(--teal); cursor: pointer; font-family: inherit;
+    }
+    .opt-audio-panel { display: none; border-top: 1px solid #DCE7EB; }
+    .opt-audio-panel.open { display: block; }
+    .opt-audio-panel .live-cap-bar { min-height: 44px; font-size: 13.5px; padding: 8px 12px; }
+    .opt-audio-panel .story-controls { padding: 8px 11px; }
+
+    /* Podcast Tab */
+    .pod-ep-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+    .pod-ep-bar::-webkit-scrollbar { display: none; }
+    .pod-ep-pill {
+      white-space: nowrap; border: 1.5px solid var(--line); background: var(--card);
+      color: var(--slate); font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .pod-ep-pill.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+    .pod-card {
+      background: linear-gradient(155deg, #102242 0%, #1B3B6F 100%);
+      color: #FFFEFA; border-radius: 18px; padding: 15px 15px 13px; margin-bottom: 11px;
+      box-shadow: 0 12px 24px rgba(15, 76, 92, 0.25); position: sticky; top: 0; z-index: 10;
+    }
+    .pod-tag { font-size: 10.5px; font-weight: 800; color: #FDE68A; letter-spacing: 0.8px; }
+    .pod-title { font-size: 15.8px; font-weight: 900; margin-top: 3px; line-height: 1.3; }
+    .pod-live-cap {
+      margin-top: 9px; background: rgba(10, 18, 28, 0.72); border-left: 4px solid #FDE68A;
+      border-radius: 9px; padding: 8px 10px; min-height: 52px; font-size: 13.2px; line-height: 1.44;
+    }
+    .pod-live-spk { font-size: 11px; font-weight: 800; color: #FDE68A; margin-bottom: 2px; }
+    .pod-prog { width: 100%; accent-color: #FDE68A; margin: 9px 0 3px; cursor: pointer; }
+    .pod-times { display: flex; justify-content: space-between; font-size: 11px; color: #C5E2E8; font-family: Consolas, monospace; }
+    .pod-ctrls { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; gap: 5px; }
+    .pod-sm-btn {
+      background: rgba(255,255,255,0.14); border: none; color: #fff;
+      padding: 7px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .pod-sm-btn.on { background: rgba(253,230,138,0.24); color: #FDE68A; border: 1px solid rgba(253,230,138,0.5); }
+    .pod-play-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: none;
+      background: #FDE68A; color: #1B3B6F; font-size: 19px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .script-list { display: flex; flex-direction: column; gap: 8px; }
+    .bubble {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 13px; padding: 10px 12px; cursor: pointer;
+    }
+    .bubble.role-B { background: #FFFBF4; border-left: 4px solid var(--amber); }
+    .bubble.role-A { border-left: 4px solid var(--teal); }
+    .bubble.now { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 4px 12px rgba(15,76,92,0.14); }
+    .b-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 3px; }
+    .b-spk-A { color: var(--teal); }
+    .b-spk-B { color: var(--amber); }
+    .b-time { color: var(--slate); font-family: Consolas, monospace; }
+    .b-txt { font-size: 13.2px; line-height: 1.54; color: var(--ink); }
+
+    /* Tab 3: Practice / SM-2 / Notes */
+    .sub-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--paper-2); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .sub-seg-btn {
+      border: none; background: transparent; padding: 7px 4px; border-radius: 9px;
+      font-size: 12px; font-weight: 800; color: var(--slate); cursor: pointer;
+    }
+    .sub-seg-btn.active { background: var(--card); color: var(--teal); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .ifthen-card {
+      background: var(--card); border: 1.5px solid var(--line); border-left: 6px solid var(--emerald);
+      border-radius: 14px; padding: 12px 13px; margin-bottom: 10px;
+    }
+    .it-if { font-size: 13.2px; font-weight: 800; color: var(--crimson); line-height: 1.46; }
+    .it-then { font-size: 13.2px; font-weight: 700; color: var(--teal); margin-top: 5px; line-height: 1.46; }
+    .it-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; }
+    .it-cnt { font-size: 11.5px; font-weight: 800; color: var(--emerald); background: var(--emerald-soft); padding: 4px 9px; border-radius: 999px; }
+    .it-hit-btn {
+      border: none; background: var(--emerald); color: #fff;
+      font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+    }
+
+    .rev-card {
+      background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--teal);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .rev-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 800; }
+    .rev-due-badge { background: var(--crimson-soft); color: var(--crimson); padding: 2px 8px; border-radius: 999px; }
+    .rev-ok-badge { background: var(--emerald-soft); color: var(--emerald); padding: 2px 8px; border-radius: 999px; }
+    .rev-q { font-size: 13.8px; line-height: 1.56; margin-bottom: 10px; }
+    .rev-ans {
+      display: none; background: var(--emerald-soft); border-left: 4px solid var(--emerald);
+      border-radius: 9px; padding: 10px; font-size: 13px; line-height: 1.55; margin-bottom: 9px;
+    }
+    .rev-ans.show { display: block; }
+    .rev-btns { display: flex; gap: 7px; }
+    .rev-btn {
+      flex: 1; padding: 9px 6px; border-radius: 9px; border: 1.5px solid var(--line);
+      background: var(--paper); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .rev-btn.ok { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .rev-btn.warn { background: var(--amber-soft); color: #92400E; border-color: var(--amber); }
+
+    .note-input {
+      width: 100%; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 10px 11px; font-size: 13.5px; font-family: inherit;
+      background: #FFFEFA; color: var(--ink); margin-top: 8px;
+    }
+
+    /* ========== TABLET & DESKTOP LEFT-RIGHT ADAPTIVE LAYOUTS ========== */
+    .home-top-grid { display: block; }
+    .ep-grid { display: block; }
+    .story-layout { display: block; }
+    .toy-layout { display: block; }
+    .done-layout { display: block; }
+    .pod-layout { display: block; }
+    .cards-2col { display: block; }
+    .wu-center { width: 100%; max-width: 760px; margin: 0 auto; }
+
+    /* ALL Tablets & Up (>= 720px): True Left-Right App Shell + Left-Right Content Cards! */
+    @media (min-width: 720px) {
+      /* 1. Left-Right App Shell: Deep-teal Left Navigation Rail + Right Main Workspace */
+      .phone-frame {
+        display: grid;
+        grid-template-columns: 88px 1fr;
+        grid-template-rows: 1fr;
+      }
+      .topbar { display: none; }
+      .bottom-nav {
+        grid-column: 1;
+        grid-row: 1;
+        background: linear-gradient(180deg, #142C54 0%, #1B3B6F 60%, #224680 100%);
+        border-top: none;
+        border-right: 1.5px solid rgba(255,255,255,0.12);
+        padding: calc(16px + env(safe-area-inset-top)) 8px calc(16px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 20;
+      }
+      .rail-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+        margin-bottom: 12px;
+      }
+      .rb-logo {
+        width: 42px; height: 42px; border-radius: 13px;
+        background: rgba(253,230,138,0.18); border: 1.5px solid rgba(253,230,138,0.55);
+        color: #FDE68A; font-size: 20px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .rb-title { display: none; }
+      .rb-sub { display: none; }
+      .rb-streak {
+        background: rgba(255,255,255,0.12); border: 1px solid rgba(253,230,138,0.42);
+        color: #FDE68A; font-size: 10.5px; font-weight: 800;
+        padding: 3px 7px; border-radius: 999px; white-space: nowrap;
+      }
+      .nav-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: none;
+        flex: 1;
+      }
+      .nav-btn {
+        color: #C7E3E9;
+        padding: 10px 6px;
+        border-radius: 12px;
+        font-size: 11px;
+        gap: 4px;
+        transition: all 0.16s;
+      }
+      .nav-btn:hover { background: rgba(255,255,255,0.09); color: #FFFEFA; }
+      .nav-btn.active {
+        background: rgba(253,230,138,0.18);
+        color: #FDE68A;
+        box-shadow: inset 3px 0 0 #FDE68A;
+      }
+      .rail-foot {
+        display: block;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.14);
+      }
+      .rail-wu-btn {
+        width: 100%; border: 1px solid rgba(253,230,138,0.48);
+        background: rgba(217,119,6,0.28); color: #FDE68A;
+        border-radius: 11px; padding: 9px 6px; font-size: 11px; font-weight: 800;
+        cursor: pointer; font-family: inherit; text-align: center; line-height: 1.3;
+      }
+      .rail-wu-btn:hover { background: rgba(217,119,6,0.45); }
+
+      .view-area {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 18px 20px 28px;
+      }
+
+      /* 2. Home & Tab Grids (Left-Right) */
+      .home-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 14px;
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .home-top-grid .warmup-card, .home-top-grid .search-box {
+        margin-bottom: 0; display: flex; flex-direction: column; justify-content: center;
+      }
+      .ep-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+        margin-bottom: 10px;
+      }
+      .ep-grid .lesson-card { margin-bottom: 0; height: 100%; padding: 13px 14px; }
+      .lc-title { font-size: 14.8px; }
+      .cards-2col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+        align-items: start;
+      }
+      .cards-2col .ifthen-card, .cards-2col .rev-card, .cards-2col .s-card { margin-bottom: 0; }
+      .sub-seg { max-width: 520px; }
+
+      /* 3. Podcast Left-Right */
+      .pod-layout {
+        display: grid;
+        grid-template-columns: 315px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .pod-layout .pod-card { position: sticky; top: 0; margin-bottom: 0; }
+      .pod-ep-bar { flex-wrap: wrap; }
+
+      /* 4. Lesson Overlay: ALL Cards Left-Right Starting at 720px! */
+      .lo-head { padding: calc(10px + env(safe-area-inset-top)) 18px 9px; }
+      .lo-body { padding: 16px 18px 24px; }
+      .lo-foot { padding: 10px 18px calc(12px + env(safe-area-inset-bottom)); }
+      .s-title { font-size: 20.5px; margin-bottom: 11px; }
+      .live-cap-bar { font-size: 15.2px; padding: 11px 14px; min-height: 54px; }
+
+      .story-layout {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .story-layout .story-stage { position: sticky; top: 0; margin-bottom: 0; }
+
+      .hook-layout {
+        display: grid;
+        grid-template-columns: 0.96fr 1.04fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .toy-layout {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .toy-canvas { height: 255px; margin-bottom: 0; }
+
+      .quiz-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      .done-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .cmp-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Toggleable Left Step Outline inside Lesson Overlay */
+      .lo-outline-btn {
+        display: inline-flex; align-items: center; gap: 4px;
+        border: 1.5px solid var(--line); background: var(--paper); color: var(--teal);
+        font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 9px;
+        cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      }
+      .lo-outline-btn.on { background: var(--teal); color: #FDE68A; border-color: var(--teal); }
+      .lo-outline {
+        width: 214px; flex-shrink: 0;
+        background: #FAF7F0; border-right: 1.5px solid var(--line);
+        overflow-y: auto; padding: 12px 10px 20px;
+      }
+      .lo-outline.open { display: block; }
+      .lo-out-ep { font-size: 12px; font-weight: 900; color: var(--teal); padding: 0 4px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; line-height: 1.35; }
+      .lo-out-sec { font-size: 10.5px; font-weight: 900; color: var(--slate); letter-spacing: 0.4px; padding: 6px 4px 4px; }
+      .lo-out-item {
+        width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+        border-radius: 9px; padding: 7px 8px; margin-bottom: 3px; cursor: pointer;
+        font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ink);
+        display: flex; align-items: flex-start; gap: 6px; line-height: 1.32;
+      }
+      .lo-out-item:hover { background: var(--paper-2); }
+      .lo-out-item.active { background: var(--teal); color: #FDE68A; font-weight: 800; }
+      .lo-out-item.drill.active { background: var(--emerald); color: #FFFEFA; }
+      .lo-out-num {
+        font-family: Consolas, monospace; font-size: 10.5px; font-weight: 900;
+        opacity: 0.78; flex-shrink: 0; margin-top: 1px;
+      }
+    }
+
+    /* Tablet Landscape & Desktop (>= 1000px): Full Left Sidebar + Open Left Step Directory */
+    @media (min-width: 1000px) {
+      .phone-frame {
+        grid-template-columns: 216px 1fr;
+      }
+      .bottom-nav {
+        padding: calc(20px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+      }
+      .rail-brand {
+        align-items: flex-start;
+        text-align: left;
+        padding: 2px 4px 16px;
+      }
+      .rb-title { display: block; font-size: 16.5px; font-weight: 900; color: #FFFEFA; line-height: 1.25; }
+      .rb-sub { display: block; font-size: 11px; color: #B8DCE3; line-height: 1.35; }
+      .rb-streak { font-size: 11.5px; padding: 4px 10px; margin-top: 2px; }
+      .rail-book-sw { font-size: 11.8px; padding: 7px 10px; justify-content: flex-start; }
+      .rail-book-sw .sw-short { display: none; }
+      .rail-book-sw .sw-long { display: inline; }
+      .nav-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 11px 12px;
+        font-size: 13.8px;
+        gap: 10px;
+      }
+      .nav-btn .ico { font-size: 18px; }
+      .rail-wu-btn { font-size: 12.5px; padding: 10px 10px; }
+
+      .view-area { padding: 22px 26px 32px; }
+      .lo-head { padding: calc(11px + env(safe-area-inset-top)) 22px 10px; }
+      .lo-body { padding: 18px 22px 26px; }
+      .s-title { font-size: 22.5px; margin-bottom: 13px; }
+      .story-layout { gap: 20px; }
+      .hook-layout { gap: 20px; }
+      .toy-layout { gap: 20px; }
+      .toy-canvas { height: 285px; }
+      .quiz-grid { gap: 18px; }
+      .done-layout { gap: 20px; }
+      .pod-layout { grid-template-columns: 370px 1fr; gap: 22px; }
+      .b-txt { font-size: 14.2px; }
+    }
+
+    @media (min-width: 1220px) {
+      .ep-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <div class="tb-title">《格鲁夫给经理人的第一课》38 集</div>
+          <div class="tb-sub">原声精讲 · 真交互闯关 · 艾宾浩斯复刷 · 手机/平板左右分栏</div>
+        </div>
+        <div class="tb-actions">
+          <a class="book-sw-btn" href="../">📚 系统</a><a class="book-sw-btn" href="../effective-executive/">📚 卓有成效</a>
+          <div id="top-streak" class="tb-badge">⚡ 0/38 集</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="view-area" id="main-scroll">
+      <div class="view-inner">
+      <!-- TAB 1: FULL 30-EPISODE MAP & EMERGENCY SEARCH -->
+      <section id="pane-learn" class="tab-pane active">
+        <div id="resume-pill" class="resume-pill" onclick="resumeLast()">
+          <span id="rp-txt" class="rp-txt">▶ 继续上次学习</span>
+          <span class="rp-go">直达断点</span>
+        </div>
+
+        <div class="home-top-grid">
+          <div class="warmup-card" onclick="openWarmup()">
+            <div class="wc-top">
+              <span class="wc-kicker">🔥 艾宾浩斯跨章交错复刷（1 / 3 / 7 / 21 天）</span>
+              <span id="wc-due" class="wc-due">今日到期 3 题</span>
+            </div>
+            <div class="wc-title">今日 1 分钟情境热身（随机混考）</div>
+            <div class="wc-sub">不看章节名，10 秒认出管理困局对应的格鲁夫公式与高杠杆动作</div>
+          </div>
+
+          <div class="search-box">
+            <div class="search-input-row">
+              <input id="em-search" class="search-input" type="text" placeholder="🔍 遇事急诊反查：如 瓶颈 / 1on1 / TRM / 绩效 / 离职..." oninput="renderHome()" />
+              <button id="em-clr" class="search-clr" onclick="clearSearch()">清除</button>
+            </div>
+            <div id="sym-chips" class="chip-wrap"></div>
+          </div>
+        </div>
+
+        <div id="stage-pills" class="stage-scroll"></div>
+        <div id="lesson-list"></div>
+      </section>
+
+      <!-- TAB 2: 4-EPISODE DUAL-HOST DEBATE PODCASTS -->
+      <section id="pane-podcast" class="tab-pane">
+        <div id="pod-ep-bar" class="pod-ep-bar"></div>
+
+        <div class="pod-layout">
+          <div class="pod-card">
+            <div class="pod-tag">DUAL-HOST DEBATE · 4 集交锋专辑 · 锁屏可听</div>
+            <div id="pod-title" class="pod-title">-</div>
+            <div class="pod-live-cap">
+              <div class="pod-live-spk" id="pod-live-spk">🎧 点击播放开始双人交锋</div>
+              <div id="pod-live-txt">-</div>
+            </div>
+            <audio id="pod-audio" preload="metadata"></audio>
+            <input id="pod-seek" class="pod-prog" type="range" min="0" max="300" step="0.5" value="0" />
+            <div class="pod-times"><span id="pod-cur">00:00</span><span id="pod-dur">05:00</span></div>
+            <div class="pod-ctrls">
+              <button class="pod-sm-btn" onclick="skipPod(-15)">↺ 15s</button>
+              <button id="pod-play-btn" class="pod-play-btn" onclick="togglePod()">▶</button>
+              <button class="pod-sm-btn" onclick="skipPod(15)">15s ↻</button>
+              <button id="pod-rate-btn" class="pod-sm-btn" onclick="cyclePodRate()">1.0x</button>
+              <button id="pod-follow-btn" class="pod-sm-btn on" onclick="togglePodFollow()">🔄 跟随</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:#526170; margin:0 2px 9px;">
+              💬 完整交锋文稿（点击任意一句直接跳播）
+            </div>
+            <div id="script-list" class="script-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRACTICE / SM-2 / NOTES -->
+      <section id="pane-review" class="tab-pane">
+        <div class="sub-seg">
+          <button id="sub-ifthen-btn" class="sub-seg-btn active" onclick="switchSubTab('ifthen')">🎯 If-Then</button>
+          <button id="sub-sm2-btn" class="sub-seg-btn" onclick="switchSubTab('sm2')">🔁 30 情境卡</button>
+          <button id="sub-notes-btn" class="sub-seg-btn" onclick="switchSubTab('notes')">📝 实战联想</button>
+        </div>
+
+        <div id="sub-ifthen">
+          <div id="ifthen-list" class="cards-2col"></div>
+          <div class="action-row" style="margin-top:12px; max-width:480px;">
+            <button class="mini-btn" onclick="exportWeeklyLog()">📋 复制本周实战复盘</button>
+            <button class="mini-btn quote" onclick="addCustomTrigger()">＋ 自定义 1 条</button>
+          </div>
+          <div id="log-toast" style="font-size:12.5px; font-weight:800; color:#1E7A5F; margin-top:8px; opacity:0; transition:opacity 0.2s;">✓ 已复制到剪贴板！</div>
+        </div>
+
+        <div id="sub-sm2" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span id="sm2-summary" style="font-size:12.5px; color:#526170; font-weight:800;">30 张纯情境反向诊断卡</span>
+            <button class="pod-sm-btn" style="background:#1B3B6F;" onclick="openWarmup()">🔥 开刷到期题</button>
+          </div>
+          <div id="sm2-list" class="cards-2col"></div>
+        </div>
+
+        <div id="sub-notes" style="display:none;">
+          <div id="notes-list" class="cards-2col"></div>
+          <button class="mini-btn" style="max-width:340px; width:100%; margin-top:12px;" onclick="exportNotesMd()">📋 复制全部实战联想笔记 Markdown</button>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="rail-brand">
+        <div class="rb-logo">格</div>
+        <div class="rb-title">《格鲁夫第一课》<br>38 集实战微课</div>
+        <div class="rb-sub">原声精讲 × 真交互闯关</div>
+        <div id="rail-streak" class="rb-streak">⚡ 0/38 集</div>
+        <a class="book-sw-btn rail-book-sw" href="../">
+          <span class="sw-short">📚 系统</span>
+          <span class="sw-long">📚 切书：系统之美 →</span>
+        </a>
+        <a class="book-sw-btn rail-book-sw" href="../effective-executive/">
+          <span class="sw-short">📚 卓效</span>
+          <span class="sw-long">📚 切书：卓有成效 →</span>
+        </a>
+      </div>
+      <div class="nav-inner">
+        <button class="nav-btn active" data-pane="learn" onclick="switchTab('learn')">
+          <span class="ico">🎯</span><span>38集微课</span>
+        </button>
+        <button class="nav-btn" data-pane="podcast" onclick="switchTab('podcast')">
+          <span class="ico">🎧</span><span>交锋播客</span>
+        </button>
+        <button class="nav-btn" data-pane="review" onclick="switchTab('review')">
+          <span class="ico">⚡</span><span>实战复刷<span id="nav-due-badge" class="nav-badge">3</span></span>
+        </button>
+      </div>
+      <div class="rail-foot">
+        <button class="rail-wu-btn" onclick="openWarmup()">🔥 1分钟<br>交错热身</button>
+      </div>
+    </nav>
+
+    <!-- Fullscreen Lesson Runner Overlay -->
+    <div id="lesson-overlay" class="overlay">
+      <div class="lo-head">
+        <div class="lo-head-inner">
+          <button class="lo-close" onclick="closeLesson()">✕</button>
+          <button id="lo-outline-btn" class="lo-outline-btn" onclick="toggleLessonOutline()">◧ 目录</button>
+          <div class="lo-prog-bar"><div id="lo-fill" class="lo-prog-fill" style="width:0%"></div></div>
+          <div id="lo-step" class="lo-step">1/10</div>
+          <button id="auto-play-pill" class="auto-pill on" onclick="toggleAutoPlay()">▶ 连播开</button>
+        </div>
+        <div id="lo-phase-bar" class="lo-phase-bar">
+          <button id="phase-story-btn" class="lo-phase-btn active" onclick="jumpPhase('story')">🎧 上半场：原声精讲 (1–9)</button>
+          <button id="phase-drill-btn" class="lo-phase-btn drill" onclick="jumpPhase('drill')">🎮 下半场：真交互闯关 (10–15)</button>
+        </div>
+      </div>
+      <div class="lo-workspace">
+        <aside id="lo-outline" class="lo-outline"></aside>
+        <div id="lo-body" class="lo-body"><div id="lo-body-inner" class="lo-body-inner"></div></div>
+      </div>
+      <div class="lo-foot">
+        <div class="lo-foot-inner">
+          <button id="lo-prev" class="btn-back" onclick="stepLesson(-1)">上一页</button>
+          <button id="lo-next" class="btn-next" onclick="stepLesson(1)">下一页 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen SM-2 Interleaved Warmup Overlay -->
+    <div id="warmup-overlay" class="overlay">
+      <div class="lo-head">
+        <div class="lo-head-inner">
+          <button class="lo-close" onclick="closeWarmup()">✕</button>
+          <div class="lo-prog-bar"><div id="wu-fill" class="lo-prog-fill" style="width:0%"></div></div>
+          <div id="wu-step" class="lo-step">1/3</div>
+        </div>
+      </div>
+      <div id="wu-body" class="lo-body"></div>
+    </div>
+  </div>
+
+  <audio id="story-audio" preload="metadata"></audio>
+  <script src="data/book_data.js"></script>
+  <script>
+    const BD = window.BOOK_DATA;
+    const RATES = [1.0, 1.25, 1.5];
+    const SM2_STEPS = [1, 3, 7, 21]; // days
+
+    // ---------- Persistent Local State ----------
+    let doneEps = JSON.parse(localStorage.getItem('hom3_done') || '[]');
+    let lastPos = JSON.parse(localStorage.getItem('hom3_last') || 'null'); // {epId, idx}
+    let autoPlayNext = JSON.parse(localStorage.getItem('hom3_auto') ?? 'true');
+    let sm2State = JSON.parse(localStorage.getItem('hom3_sm2') || '{}'); // id -> {level, dueTs}
+    let userNotes = JSON.parse(localStorage.getItem('hom3_notes') || '{}'); // epId -> text
+    let ifThenList = JSON.parse(localStorage.getItem('hom3_ifthen') || 'null') || [
+      { id: 'hom_ep07_def', ifTxt: 'IF 下属干活慢我忍不住想一把抢过来自己连夜写完', thenTxt: 'THEN 立刻松手！改用 30 分钟拆解标准 + 现场辅导培训，把 1 小时杠杆放大成团队 10 倍产出', hits: 0 },
+      { id: 'hom_ep10_def', ifTxt: 'IF 下属一周忙成陀螺、我觉得没空开 1on1 想随手取消', thenTxt: 'THEN 绝不取消！把 1on1 留给下属主导议程，花 60 分钟提前排雷撬动未来两周全部产出', hits: 0 },
+      { id: 'hom_ep24_def', ifTxt: 'IF 面对下属接手新任务我想凭习惯一把放权或全程死盯', thenTxt: 'THEN 先评估他在这个具体任务上的 TRM 成熟度：低成熟给明确指令，高成熟只对齐目标与关键节点', hits: 0 }
+    ];
+
+    function saveAll() {
+      localStorage.setItem('hom3_done', JSON.stringify(doneEps));
+      localStorage.setItem('hom3_last', JSON.stringify(lastPos));
+      localStorage.setItem('hom3_auto', JSON.stringify(autoPlayNext));
+      localStorage.setItem('hom3_sm2', JSON.stringify(sm2State));
+      localStorage.setItem('hom3_notes', JSON.stringify(userNotes));
+      localStorage.setItem('hom3_ifthen', JSON.stringify(ifThenList));
+    }
+
+    function fmtTime(s) {
+      if (!isFinite(s) || s < 0) return '00:00';
+      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    // ---------- SM-2 Interleaved Spaced Repetition ----------
+    function getDueCards() {
+      const now = Date.now();
+      return BD.situationalDeck.filter(c => {
+        const st = sm2State[c.id];
+        return !st || st.dueTs <= now;
+      });
+    }
+
+    function rateSm2(cardId, good) {
+      const prev = sm2State[cardId] || { level: 0, dueTs: 0 };
+      const nextLv = good ? Math.min(SM2_STEPS.length - 1, prev.level + (prev.dueTs ? 1 : 0)) : 0;
+      const days = good ? SM2_STEPS[nextLv] : 1;
+      sm2State[cardId] = {
+        level: good ? Math.min(SM2_STEPS.length - 1, prev.level + 1) : 0,
+        days,
+        dueTs: Date.now() + days * 86400 * 1000
+      };
+      saveAll();
+    }
+
+    // ---------- Navigation ----------
+    let activeStage = 0; // 0 = all
+    let activeSymptom = null;
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
+      document.getElementById('pane-' + name).classList.add('active');
+      if (name === 'review') { renderIfThen(); renderSm2List(); renderNotesList(); }
+    }
+    function switchSubTab(sub) {
+      ['ifthen', 'sm2', 'notes'].forEach(k => {
+        document.getElementById(`sub-${k}-btn`).classList.toggle('active', k === sub);
+        document.getElementById(`sub-${k}`).style.display = k === sub ? 'block' : 'none';
+      });
+      if (sub === 'sm2') renderSm2List();
+      if (sub === 'notes') renderNotesList();
+    }
+
+    // ---------- Home Rendering & Emergency Search ----------
+    function initHomeControls() {
+      document.getElementById('sym-chips').innerHTML = BD.symptoms.map((s, i) =>
+        `<button class="sym-chip" id="sym-${i}" onclick="toggleSymptom(${i})">${s.label}</button>`
+      ).join('');
+      document.getElementById('stage-pills').innerHTML =
+        `<button class="st-pill active" id="st-0" onclick="pickStage(0)">全部 38 集</button>` +
+        BD.stages.map(s => `<button class="st-pill" id="st-${s.id}" onclick="pickStage(${s.id})">${s.range}</button>`).join('');
+    }
+
+    function pickStage(sid) {
+      activeStage = sid;
+      document.querySelectorAll('.st-pill').forEach(el => el.classList.remove('active'));
+      document.getElementById('st-' + sid).classList.add('active');
+      renderHome();
+    }
+
+    function toggleSymptom(idx) {
+      activeSymptom = activeSymptom === idx ? null : idx;
+      document.querySelectorAll('.sym-chip').forEach((el, i) => el.classList.toggle('active', i === activeSymptom));
+      document.getElementById('em-search').value = '';
+      renderHome();
+    }
+
+    function clearSearch() {
+      document.getElementById('em-search').value = '';
+      activeSymptom = null;
+      document.querySelectorAll('.sym-chip').forEach(el => el.classList.remove('active'));
+      renderHome();
+    }
+
+    function renderHome() {
+      // Resume banner
+      const rp = document.getElementById('resume-pill');
+      if (lastPos && BD.episodes.some(e => e.id === lastPos.epId)) {
+        const ep = BD.episodes.find(e => e.id === lastPos.epId);
+        rp.classList.add('show');
+        document.getElementById('rp-txt').textContent = `▶ 上次读到：${ep.id} 第 ${lastPos.idx + 1} 页 · ${ep.title}`;
+      } else {
+        rp.classList.remove('show');
+      }
+
+      // Warmup count
+      const due = getDueCards();
+      const showDue = Math.min(3, due.length);
+      document.getElementById('wc-due').textContent = due.length ? `今日推荐 ${showDue} 题（共 ${due.length} 到期）` : '今日全部清零 ✓';
+      document.getElementById('nav-due-badge').textContent = due.length;
+      document.getElementById('top-streak').textContent = `⚡ ${doneEps.length}/38 集`;
+      const rs = document.getElementById('rail-streak');
+      if (rs) rs.textContent = `⚡ ${doneEps.length}/38 集`;
+
+      // Filtering
+      const q = (document.getElementById('em-search').value || '').trim().toLowerCase();
+      document.getElementById('em-clr').classList.toggle('show', !!(q || activeSymptom !== null));
+
+      let eps = BD.episodes;
+      if (activeSymptom !== null) {
+        const sym = BD.symptoms[activeSymptom];
+        eps = eps.filter(e => sym.eps.includes(e.id));
+      } else if (q) {
+        eps = eps.filter(e => e.searchText.includes(q));
+      } else if (activeStage > 0) {
+        eps = eps.filter(e => e.stage === activeStage);
+      }
+
+      const list = document.getElementById('lesson-list');
+      if (!eps.length) {
+        list.innerHTML = `<div class="s-card" style="text-align:center; padding:24px;">未找到匹配集数，试试切换症状标签或清空搜索词。</div>`;
+        return;
+      }
+
+      let html = '';
+      if (!q && activeSymptom === null) {
+        const grouped = {};
+        eps.forEach(ep => { (grouped[ep.stage] = grouped[ep.stage] || []).push(ep); });
+        Object.keys(grouped).sort((a, b) => a - b).forEach(stId => {
+          const stObj = BD.stages.find(s => s.id === Number(stId));
+          html += `<div class="stage-hdr"><span>${stObj.name}</span><span>${stObj.range}</span></div><div class="ep-grid">`;
+          grouped[stId].forEach(ep => {
+            const isDone = doneEps.includes(ep.id);
+            const isV2 = !!ep.interactiveBadge;
+            html += `
+              <div class="lesson-card ${isDone ? 'done' : ''} ${isV2 ? 'interactive' : ''}" onclick="openLesson('${ep.id}', 0)">
+                <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
+                <div class="lc-body">
+                  <div class="lc-meta">
+                    <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
+                    ${isV2 ? `<span class="lc-v2-tag">${ep.interactiveBadge}</span>` : (ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : '')}
+                  </div>
+                  <div class="lc-title">${ep.title}</div>
+                </div>
+                <div class="lc-go">›</div>
+              </div>`;
+          });
+          html += `</div>`;
+        });
+      } else {
+        html += `<div class="ep-grid">`;
+        eps.forEach(ep => {
+          const isDone = doneEps.includes(ep.id);
+          const isV2 = !!ep.interactiveBadge;
+          html += `
+            <div class="lesson-card ${isDone ? 'done' : ''} ${isV2 ? 'interactive' : ''}" onclick="openLesson('${ep.id}', 0)">
+              <div class="lc-num">${isDone ? '✓' : ep.id.replace('EP', '')}</div>
+              <div class="lc-body">
+                <div class="lc-meta">
+                  <span>${ep.id} · ${ep.chapterTag} · ${ep.durationMin}分钟</span>
+                  ${isV2 ? `<span class="lc-v2-tag">${ep.interactiveBadge}</span>` : (ep.hasSandbox ? '<span class="lc-toy-tag">🎮 含微沙盘</span>' : '')}
+                </div>
+                <div class="lc-title">${ep.title}</div>
+              </div>
+              <div class="lc-go">›</div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      list.innerHTML = html;
+    }
+
+    function resumeLast() {
+      if (lastPos) openLesson(lastPos.epId, lastPos.idx);
+    }
+
+    // ---------- SM-2 Warmup Runner (3 Interleaved Cards) ----------
+    let wuQueue = [];
+    let wuIdx = 0;
+
+    function openWarmup() {
+      const due = getDueCards();
+      const pool = due.length ? due : BD.situationalDeck;
+      // Shuffle for true Interleaving!
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      wuQueue = shuffled.slice(0, 3);
+      wuIdx = 0;
+      document.getElementById('warmup-overlay').classList.add('open');
+      renderWarmupCard();
+    }
+    function closeWarmup() {
+      document.getElementById('warmup-overlay').classList.remove('open');
+      renderHome();
+      renderSm2List();
+    }
+    function renderWarmupCard() {
+      if (wuIdx >= wuQueue.length) {
+        document.getElementById('wu-fill').style.width = '100%';
+        document.getElementById('wu-step').textContent = '完成';
+        document.getElementById('wu-body').innerHTML = `
+          <div class="wu-center" style="text-align:center; padding:34px 12px;">
+            <div style="font-size:52px;">🔥</div>
+            <div class="s-title" style="margin-top:10px;">今日 1 分钟交错热身完成！</div>
+            <div style="font-size:14px; color:#526170; margin-top:6px;">大脑在无章节提示下完成 3 次真实情境检索，间隔已按艾宾浩斯曲线自动更新。</div>
+            <button class="btn-next good" style="width:100%; max-width:360px; margin-top:22px;" onclick="closeWarmup()">回到全书地图 ✓</button>
+          </div>`;
+        return;
+      }
+      const c = wuQueue[wuIdx];
+      document.getElementById('wu-fill').style.width = Math.round(((wuIdx) / wuQueue.length) * 100) + '%';
+      document.getElementById('wu-step').textContent = `${wuIdx + 1}/${wuQueue.length}`;
+      document.getElementById('wu-body').innerHTML = `
+        <div class="wu-center">
+          <span class="step-chip" style="background:#FEF5E6; color:#D97706;">交错情境盲测 · 不提示章节名</span>
+          <div class="s-card" style="font-size:15px; line-height:1.68;">${c.front}</div>
+          <button id="wu-reveal" class="btn-next" style="width:100%; margin-bottom:12px;" onclick="document.getElementById('wu-ans').classList.add('show'); this.style.display='none'; document.getElementById('wu-rate-row').style.display='flex';">
+            👀 我想好了，揭晓高杠杆诊断
+          </button>
+          <div id="wu-ans" class="rev-ans" style="font-size:14.2px;">${c.back}</div>
+          <div id="wu-rate-row" class="rev-btns" style="display:none;">
+            <button class="rev-btn warn" onclick="finishWuItem('${c.id}', false)">🤔 犹豫/答偏（明天再考）</button>
+            <button class="rev-btn ok" onclick="finishWuItem('${c.id}', true)">⚡ 秒认出（拉长间隔）</button>
+          </div>
+        </div>`;
+    }
+    function finishWuItem(cid, good) {
+      rateSm2(cid, good);
+      wuIdx++;
+      renderWarmupCard();
+    }
+
+    // ---------- Story Audio Player & Lesson Runner ----------
+    const storyAudio = document.getElementById('story-audio');
+    let curEp = null;
+    let curCardIdx = 0;
+    let storyRateIdx = 0;
+    let autoTimer = null;
+
+    function stopStoryAudio() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      storyAudio.pause();
+      storyAudio.currentTime = 0;
+    }
+
+    function toggleAutoPlay() {
+      autoPlayNext = !autoPlayNext;
+      saveAll();
+      const pill = document.getElementById('auto-play-pill');
+      pill.classList.toggle('on', autoPlayNext);
+      pill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+    }
+
+    let lessonOutlineOpen = null;
+
+    function toggleLessonOutline() {
+      const el = document.getElementById('lo-outline');
+      const btn = document.getElementById('lo-outline-btn');
+      if (!el) return;
+      lessonOutlineOpen = !el.classList.contains('open');
+      el.classList.toggle('open', lessonOutlineOpen);
+      if (btn) btn.classList.toggle('on', lessonOutlineOpen);
+    }
+
+    function renderLessonOutline() {
+      const el = document.getElementById('lo-outline');
+      const btn = document.getElementById('lo-outline-btn');
+      if (!el || !curEp) return;
+      const shouldOpen = lessonOutlineOpen !== null ? lessonOutlineOpen : (window.innerWidth >= 1000);
+      el.classList.toggle('open', shouldOpen);
+      if (btn) btn.classList.toggle('on', shouldOpen);
+
+      const dStart = curEp.drillStartIdx || 0;
+      const shortType = c => {
+        if (c.type === 'story') return (c.title || '原声精讲').slice(0, 14);
+        if (c.type === 'hook') return '案发盲测（先卡壳）';
+        if (c.type === 'quiz_pair') return '2 场换皮高压过招';
+        if (c.type === 'done') return '通关沉淀 & If-Then';
+        return (c.title || c.chip || '互动机关').slice(0, 14);
+      };
+
+      let html = `<div class="lo-out-ep">${curEp.id} · ${curEp.title}</div>`;
+      if (dStart > 0) html += `<div class="lo-out-sec">🎧 上半场 · 原声精讲</div>`;
+      curEp.cards.forEach((c, idx) => {
+        if (dStart > 0 && idx === dStart) {
+          html += `<div class="lo-out-sec" style="margin-top:6px; color:#1E7A5F;">🎮 下半场 · 真交互闯关</div>`;
+        }
+        const isDrill = dStart > 0 && idx >= dStart;
+        html += `
+          <button class="lo-out-item ${isDrill ? 'drill' : ''} ${idx === curCardIdx ? 'active' : ''}" id="lo-oi-${idx}" onclick="jumpToCard(${idx})">
+            <span class="lo-out-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span>${shortType(c)}</span>
+          </button>`;
+      });
+      el.innerHTML = html;
+      document.getElementById('lo-oi-' + curCardIdx)?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function jumpToCard(idx) {
+      if (!curEp) return;
+      curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, idx));
+      renderCard(false);
+    }
+
+    function openLesson(epId, startIdx = 0) {
+      podAudio.pause();
+      document.getElementById('pod-play-btn').textContent = '▶';
+      curEp = BD.episodes.find(e => e.id === epId);
+      curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, startIdx));
+      const pill = document.getElementById('auto-play-pill');
+      pill.classList.toggle('on', autoPlayNext);
+      pill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+      document.getElementById('lesson-overlay').classList.add('open');
+      renderCard(false);
+    }
+
+    function closeLesson() {
+      stopStoryAudio();
+      document.getElementById('lesson-overlay').classList.remove('open');
+      renderHome();
+    }
+
+    function renderCard(shouldAutoPlay = false) {
+      stopStoryAudio();
+      lastPos = { epId: curEp.id, idx: curCardIdx };
+      saveAll();
+
+      const total = curEp.cards.length;
+      const card = curEp.cards[curCardIdx];
+      document.getElementById('lo-fill').style.width = Math.round(((curCardIdx + 1) / total) * 100) + '%';
+      document.getElementById('lo-step').textContent = `${curCardIdx + 1}/${total}`;
+      document.getElementById('lo-prev').style.visibility = curCardIdx === 0 ? 'hidden' : 'visible';
+
+      const nextBtn = document.getElementById('lo-next');
+      const dStart = curEp.drillStartIdx || 0;
+      if (curCardIdx === total - 1) {
+        nextBtn.textContent = '完成并返回地图 ✓';
+        nextBtn.className = 'btn-next good';
+      } else if (dStart > 0 && curCardIdx === dStart - 1) {
+        const drillCnt = Math.max(1, total - dStart - 1);
+        nextBtn.textContent = `听完原声，进入 ${drillCnt} 步真交互闯关 →`;
+        nextBtn.className = 'btn-next good';
+      } else {
+        nextBtn.textContent = '下一页 →';
+        nextBtn.className = 'btn-next';
+      }
+
+      const phaseBar = document.getElementById('lo-phase-bar');
+      if (phaseBar) {
+        if (dStart > 0) {
+          phaseBar.classList.add('show');
+          const inDrill = curCardIdx >= dStart;
+          const stBtn = document.getElementById('phase-story-btn');
+          const drBtn = document.getElementById('phase-drill-btn');
+          if (stBtn) {
+            stBtn.classList.toggle('active', !inDrill);
+            stBtn.textContent = `🎧 上半场：原声精讲 (1–${dStart})`;
+          }
+          if (drBtn) {
+            drBtn.classList.toggle('active', inDrill);
+            drBtn.textContent = `🎮 下半场：真交互闯关 (${dStart + 1}–${total})`;
+          }
+        } else {
+          phaseBar.classList.remove('show');
+        }
+      }
+
+      const autoPill = document.getElementById('auto-play-pill');
+      if (autoPill) {
+        if (card.type === 'story') {
+          autoPill.style.display = 'inline-block';
+          autoPill.classList.toggle('on', autoPlayNext);
+          autoPill.textContent = autoPlayNext ? '▶ 连播开' : '⏸ 连播关';
+        } else {
+          autoPill.style.display = 'none';
+        }
+      }
+
+      const bodyScroll = document.getElementById('lo-body');
+      const body = document.getElementById('lo-body-inner');
+      bodyScroll.scrollTop = 0;
+      renderLessonOutline();
+
+      if (card.type === 'story') {
+        const cuesHtml = card.cues.map((c, idx) =>
+          `<div class="cue-line" id="scue-${idx}" onclick="jumpStory(${c.s})"><span class="ct">${fmtTime(c.s)}</span><span>${c.t}</span></div>`
+        ).join('');
+        const itemsHtml = card.items && card.items.length ? `
+          <div class="s-card">
+            <div style="font-size:11.5px; font-weight:800; color:#526170; margin-bottom:6px;">✨ 随语音自动亮灯（点击条目可直接跳听）</div>
+            ${card.items.map((it, i) => `
+              <div class="s-bullet ${i === 0 ? 'lit' : ''} ${it.accent ? 'acc-' + it.accent : ''}" onclick="jumpStory(${it.at || 0})">
+                <span class="s-tag">${it.tag}</span>
+                <span>${it.txt}</span>
+              </div>`).join('')}
+          </div>` : '';
+
+        body.innerHTML = `
+          <span class="step-chip">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="story-layout">
+            <div class="story-stage">
+              ${card.img ? `<img class="s-img" src="${card.img}" alt="" />` : ''}
+              <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放完整故事（${Math.round(card.duration)} 秒，实时同步大字字幕）</div>
+              <div class="story-controls">
+                <div class="sc-top">
+                  <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
+                  <div class="sc-slider-wrap">
+                    <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(card.duration)}" step="0.2" value="0" oninput="seekStory(this.value)" />
+                    <div class="sc-time"><span id="sc-cur">00:00</span><span>${fmtTime(card.duration)}</span></div>
+                  </div>
+                  <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
+                </div>
+                <div class="sc-extras">
+                  <button id="sc-tr-btn" class="sc-ext-btn" onclick="toggleCueDrawer()">📜 同步逐句文字稿（点句跳播）</button>
+                </div>
+              </div>
+              <div id="cue-drawer" class="cue-drawer">${cuesHtml}</div>
+            </div>
+            <div>
+              ${itemsHtml}
+              ${card.note ? `<div class="s-note">💡 ${card.note}</div>` : ''}
+            </div>
+          </div>
+        `;
+        storyAudio.src = card.audio;
+        storyAudio.playbackRate = RATES[storyRateIdx];
+        if (shouldAutoPlay) toggleStory();
+      } else if (card.type === 'toy_slinky') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 物理体感</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="slinky-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div class="action-row" style="margin-bottom:12px;">
+                <button class="mini-btn" onclick="runSlinkyAnim('spring')">🌀 松手：金属弹簧</button>
+                <button class="mini-btn quote" onclick="runSlinkyAnim('box')">📦 松手：空纸盒</button>
+              </div>
+              <div id="slinky-note" class="m-fb"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        runSlinkyAnim('spring');
+      } else if (card.type === 'toy_pyramid') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>互动透视</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <div>
+              <button class="pyr-btn active" onclick="pickPyr(this, 0)">★ 顶层：功能与目标（终极核弹）</button>
+              <button class="pyr-btn" onclick="pickPyr(this, 1)">▲ 中层：内在连接与规则（剧烈变革）</button>
+              <button class="pyr-btn" onclick="pickPyr(this, 2)">● 底层：具体要素与人员（影响最弱）</button>
+            </div>
+            <div id="pyr-out" class="m-fb good"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        pickPyr(document.querySelectorAll('.pyr-btn')[0], 0);
+      } else if (card.type === 'toy_bathtub') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>存量沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="bath-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>流入水龙头（第 15 天调小后）</span><span id="bt-in-v" style="color:#1E7A5F;">60%</span>
+              </div>
+              <input id="bt-in" class="big-slider" type="range" min="10" max="100" step="5" value="60" oninput="drawBathtub()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>流出排水口（恒定消耗/偿还）</span><span id="bt-out-v" style="color:#B9382C;">45%</span>
+              </div>
+              <input id="bt-out" class="big-slider" type="range" min="10" max="100" step="5" value="45" oninput="drawBathtub()" />
+              <div id="bt-diag" class="m-fb" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawBathtub();
+      } else if (card.type === 'toy_delay') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>延迟沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="m-delay-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>你的反应速度（交付固定 6 天）</span><span id="md-val" style="color:#1B3B6F;">1.5 天</span>
+              </div>
+              <input id="md-react" class="big-slider" type="range" min="1.5" max="8.0" step="0.5" value="1.5" oninput="drawMiniDelay()" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#F6F3EC; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>💡 打开第 6 级杠杆：看见在途订单</span>
+                <input id="md-pipe" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawMiniDelay()" />
+              </label>
+              <div id="md-diag" class="m-fb bad" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawMiniDelay();
+      } else if (card.type === 'toy_sonar') {
+        const isE = card.skin === 'energy';
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>红线沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="sn-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>${isE ? '加班透支强度' : '船队捕捞强度'}</span><span id="sn-val" style="color:#1B3B6F;">70%</span>
+              </div>
+              <input id="sn-eff" class="big-slider" type="range" min="25" max="90" step="5" value="70" oninput="drawSonar('${card.skin}')" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#FDEEEC; padding:9px 11px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🚨 ${isE ? '开启咖啡因硬撑（屏蔽困倦刹车）' : '开启声呐拖网（拆掉自然刹车）'}</span>
+                <input id="sn-on" type="checkbox" checked style="width:18px; height:18px; accent-color:#B9382C;" onchange="drawSonar('${card.skin}')" />
+              </label>
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:9px 11px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🛡️ 开启 35% 红线硬熔断规则</span>
+                <input id="sn-guard" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawSonar('${card.skin}')" />
+              </label>
+              <div id="sn-diag" class="m-fb" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawSonar(card.skin);
+      } else if (card.type === 'toy_erosion') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>滑坡沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="er-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>心软妥协度（向糟糕现状看齐）</span><span id="er-val" style="color:#B9382C;">65%</span>
+              </div>
+              <input id="er-slide" class="big-slider" type="range" min="0" max="90" step="5" value="65" oninput="drawErosion()" />
+              <label style="display:flex; align-items:center; justify-content:space-between; background:#EAF6F1; padding:10px 12px; border-radius:9px; font-size:12.8px; font-weight:800; margin-top:8px;">
+                <span>🚀 向上锚定历史最佳表现（绝不降标）</span>
+                <input id="er-best" type="checkbox" style="width:18px; height:18px; accent-color:#1E7A5F;" onchange="drawErosion()" />
+              </label>
+              <div id="er-diag" class="m-fb" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawErosion();
+      } else if (card.type === 'toy_burden') {
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>上瘾沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="bd-cv" class="toy-canvas" width="540" height="270"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                <span>短期救火/止痛药依赖</span><span id="bd-fix-v" style="color:#B9382C;">80%</span>
+              </div>
+              <input id="bd-fix" class="big-slider" type="range" min="0" max="100" step="5" value="80" oninput="drawBurden()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-top:8px;">
+                <span>底层重构/自愈能力投资</span><span id="bd-fund-v" style="color:#1E7A5F;">15%</span>
+              </div>
+              <input id="bd-fund" class="big-slider" type="range" min="0" max="100" step="5" value="15" oninput="drawBurden()" />
+              <div id="bd-diag" class="m-fb" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawBurden();
+      } else if (card.type === 'toy_sim') {
+        const kLbls = card.kpiLabels || ['系统主存量', '关键风险/压力', '最终状态'];
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>实时动力学沙盘</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="toy-box toy-layout">
+            <canvas id="gsim-cv" class="toy-canvas" width="560" height="295"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800;">
+                <span>${card.sliderLbl || '投入/推进强度'}</span>
+                <span id="gsim-val" style="color:#1B3B6F; font-family:Consolas,monospace; font-size:15px;">${card.sliderVal ?? 45}${card.sliderUnit ?? '%'}</span>
+              </div>
+              <input id="gsim-slide" class="big-slider" type="range" min="${card.sliderMin ?? 10}" max="${card.sliderMax ?? 100}" step="1" value="${card.sliderVal ?? 45}" oninput="drawGenericSim()" />
+              <label id="gsim-lev-box" class="lever-switch">
+                <div>
+                  <div class="lever-sw-txt">${card.switchLbl || '🛡️ 开启系统高杠杆开关'}</div>
+                  <div class="lever-sw-sub">${card.switchSub || '打开后观察曲线如何瞬间反转'}</div>
+                </div>
+                <input id="gsim-lever" type="checkbox" style="width:20px; height:20px; accent-color:#1E7A5F; flex-shrink:0;" onchange="drawGenericSim()" />
+              </label>
+              <div class="kpi-strip">
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[0]}</div><div id="gsim-k0" class="kpi-val">-</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[1]}</div><div id="gsim-k1" class="kpi-val">-</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">${kLbls[2]}</div><div id="gsim-k2" class="kpi-val">-</div></div>
+              </div>
+              <div id="gsim-diag" class="m-fb"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawGenericSim();
+      } else if (card.type === 'toy_layers') {
+        const lCnt = card.cases[0].layers.length;
+        glState = { caseIdx: 0, layer: 0, seen: Array(lCnt).fill(false) };
+        glState.seen[0] = true;
+        const theme = card.theme || 'rings';
+        const isIce = theme === 'iceberg';
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>结构透视机关</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="seg-bar">
+            ${card.cases.map((cs, ci) => `<button class="seg-btn ${ci === 0 ? 'active' : ''}" id="gl-c-${ci}" onclick="setGenericLayerCase(${ci})">${cs.tab}</button>`).join('')}
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="layer-scene theme-${theme}">
+              <div class="ice-prog" style="${isIce ? '' : 'color:#1B3B6F;'}">
+                <span>逐层点击探测，对比表层与底层威力</span>
+                <span id="gl-seen-cnt">已探测 1/${lCnt}</span>
+              </div>
+              ${card.cases[0].layers.map((ly, li) => {
+                const wPct = theme === 'ladder' ? (68 + Math.round((li / Math.max(1, lCnt - 1)) * 30)) : (isIce ? (68 + li * 15) : 100);
+                const cls = isIce ? `ice-layer l${Math.min(3, li + 1)} ${li === 0 ? 'active seen' : ''}` : `layer-card-btn ${li === 0 ? 'active seen' : ''}`;
+                const water = (isIce && li === 0) ? '<div class="ice-waterline">🌊 水面线 · 多数人的归因止步于此 🌊</div>' : '';
+                return `
+                  <button class="${cls}" id="gl-l-${li}" style="width:${wPct}%" onclick="pickGenericLayer(${li})">
+                    <div>
+                      <div class="ice-l-title" id="gl-lt-${li}">${ly.title}</div>
+                      <div class="ice-l-sub" id="gl-ls-${li}">${ly.sub}</div>
+                    </div>
+                    <span class="ice-check">${li === 0 ? '✓ 已看' : '点我探测'}</span>
+                  </button>${water}`;
+              }).join('')}
+            </div>
+            <div id="gl-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        renderGenericLayerDetail();
+      } else if (card.type === 'toy_loop') {
+        gloopSeen = Array(card.modes.length).fill(false);
+        gloopSeen[0] = true;
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>因果回路手术刀</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="seg-bar">
+            ${card.modes.map((md, mi) => `<button class="seg-btn ${mi === 0 ? 'active' : ''}" id="gloop-b-${mi}" onclick="pickGenericLoop(${mi})">${md.tab}</button>`).join('')}
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="bnd-stage">
+              <div id="gloop-status" class="bnd-status s-narrow"></div>
+              <div id="gloop-svg-host"></div>
+            </div>
+            <div id="gloop-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        pickGenericLoop(0);
+      } else if (card.type === 'hook') {
+        const metrics = card.metrics || [
+          { lbl: 'Bug 平均修复时长', val: '2天 → 1天 (-50%)', cls: 'good' },
+          { lbl: '客户投诉率', val: '纹丝不动 +5% ↑', cls: 'bad' }
+        ];
+        body.innerHTML = `
+          <div class="hook-wrap">
+            ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 破案盲测</span></div>` : ''}
+            <span class="step-chip chip-hook">${curEp.id} · ${card.chip}</span>
+            <div class="s-title">${card.title}</div>
+            <div class="hook-layout">
+              <div>
+                <div class="s-card" style="border-left:5px solid var(--amber);">
+                  <div>${card.prompt}</div>
+                  <div class="hook-metrics">
+                    ${metrics.map(m => `<div class="hm-pill"><span class="hm-lbl">${m.lbl}</span><span class="hm-val ${m.cls}">${m.val}</span></div>`).join('')}
+                  </div>
+                </div>
+                ${buildOptionalAudioHtml(card)}
+              </div>
+              <div>
+                <div id="hook-opts">
+                  ${card.options.map((o, i) => `<button class="m-opt" id="hk-opt-${i}" onclick="pickHookOpt(${i})">${o.t}</button>`).join('')}
+                </div>
+                <div id="hook-fb" class="m-fb" style="display:none; margin-top:10px;"></div>
+                ${card.modelNote ? `<div id="hook-model-note" class="model-quote" style="display:none;">${card.modelNote}</div>` : ''}
+              </div>
+            </div>
+          </div>`;
+        setupOptionalAudio(card);
+      } else if (card.type === 'toy_iceberg') {
+        iceState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 破案进度 2/4</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          <div class="seg-bar">
+            <button class="seg-btn active" id="ice-c-0" onclick="setIceCase(0)">🔎 主线案件：昨夜大客户撤单案</button>
+            <button class="seg-btn" id="ice-c-1" onclick="setIceCase(1)">📖 原书对照：河流洪旱与统计失灵</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="ice-scene">
+              <div class="ice-prog">
+                <span>点击冰山三层，顺着撤单案由浅入深探测根因</span>
+                <span id="ice-seen-cnt">已下潜 1/3</span>
+              </div>
+              <button class="ice-layer l1 active seen" id="ice-l-0" onclick="pickIceLayer(0)">
+                <div>
+                  <div class="ice-l-title">① 事件层 · 水面之上 10%</div>
+                  <div class="ice-l-sub">👁️ 突发事故、个案吐槽、谁犯了错</div>
+                </div>
+                <span class="ice-check">已看</span>
+              </button>
+              <div class="ice-waterline">🌊 水面线 · 多数人的复盘止步于此 🌊</div>
+              <button class="ice-layer l2" id="ice-l-1" onclick="pickIceLayer(1)">
+                <div>
+                  <div class="ice-l-title">② 行为趋势层 · 水面之下 30%</div>
+                  <div class="ice-l-sub">📈 过去 6–12 个月的历史波动曲线</div>
+                </div>
+                <span class="ice-check">点我下潜</span>
+              </button>
+              <button class="ice-layer l3" id="ice-l-2" onclick="pickIceLayer(2)">
+                <div>
+                  <div class="ice-l-title">③ 系统结构层 · 冰山底座 60%</div>
+                  <div class="ice-l-sub">⚙️ 存量、激励错位与隐形反馈回路</div>
+                </div>
+                <span class="ice-check">点我下潜</span>
+              </button>
+            </div>
+            <div id="ice-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        renderIcebergDetail();
+      } else if (card.type === 'toy_nonlinear') {
+        nlSkin = 'ads';
+        nlCliffSeen = false;
+        nlDdtSeen = false;
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 破案进度 3/4</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="seg-bar">
+            <button class="seg-btn active" id="nl-s-ads" onclick="setNlSkin('ads')">🔎 主线：3倍砸补偿+广告</button>
+            <button class="seg-btn" id="nl-s-farm" onclick="setNlSkin('farm')">🌾 原书①：化肥烧苗/高速</button>
+            <button class="seg-btn" id="nl-s-ddt" onclick="setNlSkin('ddt')">🌲 原书②：DDT火山口</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <canvas id="nl-cv" class="toy-canvas" width="560" height="295"></canvas>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:800;">
+                <span id="nl-slider-lbl">补偿+广告投放加码强度</span>
+                <span id="nl-val" style="color:#1B3B6F; font-family:Consolas,monospace; font-size:15px;">30%</span>
+              </div>
+              <input id="nl-slide" class="big-slider" type="range" min="5" max="100" step="1" value="30" oninput="drawNonlinear()" />
+              <label id="nl-ddt-box" class="ddt-switch">
+                <div>
+                  <div id="nl-ddt-lbl" class="ddt-sw-txt">☠️ 连砸 3 季猛药（触发“主导回路切换”）</div>
+                  <div id="nl-ddt-sub" class="ddt-sw-sub">模拟原书 v04：毒死客户自然口碑/天敌，看曲线如何沦为火山口</div>
+                </div>
+                <input id="nl-ddt" type="checkbox" style="width:20px; height:20px; accent-color:#B9382C; flex-shrink:0;" onchange="drawNonlinear()" />
+              </label>
+              <div class="kpi-strip">
+                <div class="kpi-box"><div class="kpi-lbl">线性直觉预期</div><div id="nl-k-lin" class="kpi-val amber">+35</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">真实净产出</div><div id="nl-k-real" class="kpi-val good">+34</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">认知偏差</div><div id="nl-k-gap" class="kpi-val">-1</div></div>
+              </div>
+              <div id="nl-diag" class="m-fb"></div>
+            </div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        drawNonlinear();
+      } else if (card.type === 'toy_boundary') {
+        bndCase = 'main';
+        bndLevel = 0;
+        bndSeen = [true, false, false];
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>🔎 ${card.caseStep}</span><span>一案到底 · 破案进度 4/4</span></div>` : ''}
+          <span class="step-chip chip-play">${curEp.id} · ${card.chip}</span>
+          <div class="s-title">${card.title}</div>
+          ${card.storyLead ? `<div class="story-lead">${card.storyLead}</div>` : ''}
+          <div class="bnd-case-bar">
+            <button class="bnd-case-pill active" id="bnd-c-main" onclick="setBoundaryCase('main')">🔎 主线破案：研发修 Bug 为何无效</button>
+            <button class="bnd-case-pill" id="bnd-c-highway" onclick="setBoundaryCase('highway')">🛣️ 原书对照：修快速路治堵为何更堵</button>
+          </div>
+          <div class="seg-bar">
+            <button class="seg-btn active" id="bnd-b-0" onclick="pickBoundary(0)">🔍 过窄边界</button>
+            <button class="seg-btn" id="bnd-b-1" onclick="pickBoundary(1)">🎯 恰当边界（破案）</button>
+            <button class="seg-btn" id="bnd-b-2" onclick="pickBoundary(2)">🌐 过宽边界（瘫痪）</button>
+          </div>
+          <div class="toy-box toy-layout">
+            <div class="bnd-stage">
+              <div id="bnd-status" class="bnd-status s-narrow"></div>
+              <div id="bnd-svg-host"></div>
+            </div>
+            <div id="bnd-detail"></div>
+          </div>
+          ${buildOptionalAudioHtml(card)}`;
+        setupOptionalAudio(card);
+        pickBoundary(0);
+      } else if (card.type === 'quiz_pair') {
+        quizSolved = {};
+        body.innerHTML = `
+          ${card.caseStep ? `<div class="case-ribbon"><span>⚡ ${card.caseStep}</span><span>跨情境迁移检验</span></div>` : ''}
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
+            <span class="step-chip chip-quiz" style="margin-bottom:0;">${curEp.id} · ${card.chip}</span>
+            <span id="qp-prog" style="font-size:12px; font-weight:800; color:#5B21B6; background:#EFE9FA; padding:4px 10px; border-radius:999px;">过关进度：0 / ${card.quizzes.length}</span>
+          </div>
+          <div class="s-title">${card.title}</div>
+          ${card.intro ? `<div class="story-lead">${card.intro}</div>` : ''}
+          <div class="quiz-grid">
+            ${card.quizzes.map((q, qi) => `
+              <div class="quiz-card" id="qcard-${qi}">
+                <span class="quiz-tag">${q.tag}</span>
+                <div class="quiz-prompt">${q.prompt}</div>
+                <div>
+                  ${q.options.map((o, oi) => `<button class="m-opt" id="qp-${qi}-${oi}" onclick="pickQuizPairOpt(${qi}, ${oi})">${o.t}</button>`).join('')}
+                </div>
+                <div id="qp-fb-${qi}" class="m-fb" style="display:none; margin-top:8px;"></div>
+              </div>`).join('')}
+          </div>`;
+      } else if (card.type === 'done') {
+        if (!doneEps.includes(curEp.id)) {
+          doneEps.push(curEp.id);
+          saveAll();
+        }
+        const added = ifThenList.some(x => x.id === card.ifthen.id);
+        const savedNote = userNotes[curEp.id] || '';
+        body.innerHTML = `
+          <div style="text-align:center; padding:8px 4px 12px;">
+            <div style="font-size:42px;">🏆</div>
+            <div class="s-title" style="margin-top:4px;">${card.title}</div>
+          </div>
+          <div class="done-layout">
+            <div>
+              <div class="s-card" style="background:#1B3B6F; color:#FFFEFA; border:none;">
+                <div style="font-size:11.5px; color:#FDE68A; font-weight:800; margin-bottom:6px;">本集必背核心心法（覆盖全集知识）</div>
+                ${card.mantras.map((m, i) => `<div style="font-size:13.8px; font-weight:700; line-height:1.54; margin-bottom:7px;">0${i+1}. ${m}</div>`).join('')}
+              </div>
+              <div class="s-card" style="background:#FFFBF0; border-color:rgba(217,119,6,0.45);">
+                <div style="font-size:12.5px; font-weight:800; color:#92400E;">🎤 15 秒生成效应（结合你身边的真事）：</div>
+                <div style="font-size:12.2px; color:#526170; margin-top:3px; line-height:1.5;">${card.selfCheck || '这集让你瞬间想到了工作/生活里的哪件真事或哪个人？'}</div>
+                <input id="ep-note-inp" class="note-input" type="text" value="${savedNote.replace(/"/g, '&quot;')}" placeholder="点键盘麦克风说 15 个字，自动存入「实战联想」本..." oninput="saveEpNote('${curEp.id}', this.value)" />
+              </div>
+            </div>
+            <div>
+              <div class="ifthen-card">
+                <div style="font-size:12px; font-weight:800; color:#1E7A5F; margin-bottom:6px;">🎯 装入本周 If-Then 行为改变开关</div>
+                <div class="it-if">${card.ifthen.ifTxt}</div>
+                <div class="it-then">${card.ifthen.thenTxt}</div>
+                <button id="add-it-btn" class="btn-next good" style="width:100%; margin-top:12px; padding:11px;" onclick="enrollEpTrigger()" ${added ? 'disabled' : ''}>
+                  ${added ? '✓ 已装入我的「实战改变」清单' : '＋ 装入我的本周实战触发器'}
+                </button>
+              </div>
+              ${card.nextEp ? `<div class="s-note" style="margin-top:10px; margin-bottom:0;">${card.nextEp}</div>` : ''}
+            </div>
+          </div>`;
+      }
+    }
+
+    function saveEpNote(epId, txt) {
+      if (txt.trim()) userNotes[epId] = txt.trim();
+      else delete userNotes[epId];
+      saveAll();
+    }
+
+    function enrollEpTrigger() {
+      const card = curEp.cards[curCardIdx];
+      if (!ifThenList.some(x => x.id === card.ifthen.id)) {
+        ifThenList.unshift({ ...card.ifthen, hits: 0 });
+        saveAll();
+      }
+      const b = document.getElementById('add-it-btn');
+      if (b) { b.disabled = true; b.textContent = '✓ 已装入我的「实战改变」清单'; }
+    }
+
+    function stepLesson(delta, auto = false) {
+      if (delta > 0 && curCardIdx === curEp.cards.length - 1) { closeLesson(); return; }
+      curCardIdx = Math.max(0, Math.min(curEp.cards.length - 1, curCardIdx + delta));
+      const nextCard = curEp.cards[curCardIdx];
+      renderCard(auto && nextCard.type === 'story');
+    }
+
+    function jumpPhase(which) {
+      if (!curEp || !curEp.drillStartIdx) return;
+      const target = which === 'drill' ? curEp.drillStartIdx : 0;
+      if (curCardIdx === target) return;
+      curCardIdx = target;
+      renderCard(false);
+    }
+
+    // Touch swipe navigation on lesson body (ignoring sliders/inputs)
+    let touchX0 = 0, touchY0 = 0;
+    const loBody = document.getElementById('lo-body');
+    loBody.addEventListener('touchstart', e => {
+      if (e.target.closest('input, button, label, select, textarea')) { touchX0 = -1; return; }
+      touchX0 = e.touches[0].clientX; touchY0 = e.touches[0].clientY;
+    }, { passive: true });
+    loBody.addEventListener('touchend', e => {
+      if (touchX0 < 0) return;
+      const dx = e.changedTouches[0].clientX - touchX0;
+      const dy = e.changedTouches[0].clientY - touchY0;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0 && curCardIdx < curEp.cards.length - 1) stepLesson(1, false);
+        if (dx > 0 && curCardIdx > 0) stepLesson(-1, false);
+      }
+    }, { passive: true });
+
+    // Story Audio Controls & Live Sync
+    function toggleStory() {
+      const btn = document.getElementById('sc-play-btn');
+      if (storyAudio.paused) {
+        storyAudio.play().catch(() => {});
+        if (btn) { btn.classList.add('playing'); btn.textContent = '⏸'; }
+      } else {
+        storyAudio.pause();
+        if (btn) { btn.classList.remove('playing'); btn.textContent = '▶'; }
+      }
+    }
+    function seekStory(val) { storyAudio.currentTime = parseFloat(val); }
+    function jumpStory(t) {
+      storyAudio.currentTime = t;
+      if (storyAudio.paused) toggleStory();
+    }
+    function cycleStoryRate() {
+      storyRateIdx = (storyRateIdx + 1) % RATES.length;
+      storyAudio.playbackRate = RATES[storyRateIdx];
+      const b = document.getElementById('sc-rate-btn');
+      if (b) b.textContent = RATES[storyRateIdx] + 'x';
+    }
+    function toggleCueDrawer() {
+      const d = document.getElementById('cue-drawer');
+      const b = document.getElementById('sc-tr-btn');
+      if (!d) return;
+      const open = d.classList.toggle('show');
+      if (b) b.classList.toggle('active', open);
+    }
+
+    storyAudio.addEventListener('timeupdate', () => {
+      if (!curEp) return;
+      const card = curEp.cards[curCardIdx];
+      if (!card || !card.audio) return;
+      const t = storyAudio.currentTime;
+      const seek = document.getElementById('sc-seek');
+      const curEl = document.getElementById('sc-cur');
+      if (seek) seek.value = t;
+      if (curEl) curEl.textContent = fmtTime(t);
+
+      const activeTr = (card.audioTracks && card.audioTracks[curOptTrackIdx]) ? card.audioTracks[curOptTrackIdx] : card;
+      const cues = activeTr.cues || [];
+      let hit = -1;
+      for (let i = 0; i < cues.length; i++) {
+        if (t >= cues[i].s - 0.08 && t <= cues[i].e + 0.35) { hit = i; break; }
+      }
+      const capBar = document.getElementById('live-cap-bar');
+      if (hit >= 0 && capBar) {
+        capBar.classList.remove('idle');
+        capBar.textContent = cues[hit].t;
+      }
+      document.querySelectorAll('.cue-line.now').forEach(el => el.classList.remove('now'));
+      if (hit >= 0) {
+        const cl = document.getElementById('scue-' + hit);
+        if (cl) {
+          cl.classList.add('now');
+          const d = document.getElementById('cue-drawer');
+          if (d && d.classList.contains('show')) cl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      if (card.items && card.items.length) {
+        let bIdx = 0;
+        for (let i = 0; i < card.items.length; i++) {
+          if (t >= (card.items[i].at || 0)) bIdx = i;
+        }
+        document.querySelectorAll('.s-bullet').forEach((el, i) => el.classList.toggle('lit', i === bIdx));
+      }
+    });
+
+    storyAudio.addEventListener('ended', () => {
+      const btn = document.getElementById('sc-play-btn');
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '↺'; }
+      const curCard = curEp ? curEp.cards[curCardIdx] : null;
+      if (curCard && curCard.type === 'story' && autoPlayNext && curCardIdx < curEp.cards.length - 1) {
+        const nxt = curEp.cards[curCardIdx + 1];
+        if (nxt.type === 'story') {
+          autoTimer = setTimeout(() => stepLesson(1, true), 1200);
+        } else {
+          // Pause automatically on sandboxes / done cards!
+          autoTimer = setTimeout(() => stepLesson(1, false), 1400);
+        }
+      }
+    });
+
+    // ---------- Mini Sandboxes ----------
+    let slinkyRaf = null;
+    function runSlinkyAnim(kind) {
+      if (slinkyRaf) cancelAnimationFrame(slinkyRaf);
+      const cv = document.getElementById('slinky-cv'); if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const note = document.getElementById('slinky-note');
+      let t = 0;
+      note.className = 'm-fb ' + (kind === 'spring' ? 'good' : 'bad');
+      note.innerHTML = kind === 'spring'
+        ? '<b>🌀 金属螺旋弹簧：</b>松手后内在弹性结构让它反复弹跳！'
+        : '<b>📦 空纸盒：</b>一模一样的松手动作，只啪嗒砸地——结构决定行为。';
+      function frame() {
+        t += 0.055;
+        const w = cv.width, h = cv.height, cx = w / 2, floorY = h - 22;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#D8D1C4'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(24, floorY); ctx.lineTo(w - 24, floorY); ctx.stroke();
+        ctx.fillStyle = '#1B3B6F'; ctx.fillRect(cx - 38, 18, 76, 14);
+        if (kind === 'spring') {
+          const bY = (h * 0.65) + Math.sin(t * 3.4) * (h * 0.2) * Math.exp(-t * 0.14);
+          ctx.strokeStyle = '#1B3B6F'; ctx.lineWidth = 3.2;
+          for (let i = 0; i < 10; i++) {
+            const y = 38 + ((bY - 38) / 10) * i;
+            ctx.beginPath(); ctx.ellipse(cx, y, 36, 9, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+        } else {
+          const y = Math.min(floorY - 48, 38 + 0.5 * 480 * t * t);
+          ctx.fillStyle = '#D97706'; ctx.fillRect(cx - 42, y, 84, 48);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('空纸盒', cx, y + 30);
+        }
+        if (t < 8) slinkyRaf = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    const PYR_T = [
+      '<b>★ 改变目标 = 终极核弹</b><br>把球赛目标从“比谁赢”改成“比谁输”，球员场地不变，全场打法瞬间颠覆。',
+      '<b>▲ 改变连接与规则 = 剧烈变革</b><br>把“教授给学生打分”改成“学生给教授打分”，或让开发者直连凌晨告警，行为立刻蜕变。',
+      '<b>● 更换要素 = 影响最弱</b><br>换光 11 名球员只要规则没动，它仍是同一支球队；只换人不改结构，半年必重演。'
+    ];
+    function pickPyr(el, idx) {
+      document.querySelectorAll('.pyr-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const o = document.getElementById('pyr-out');
+      o.className = 'm-fb ' + (idx === 2 ? 'bad' : 'good');
+      o.innerHTML = PYR_T[idx];
+    }
+
+    function drawSimpleLines(cvId, lines, yMax, dangerY) {
+      const cv = document.getElementById(cvId); if (!cv) return;
+      const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+      const n = lines[0].data.length;
+      const xAt = i => 16 + (i / Math.max(1, n - 1)) * (w - 28);
+      const yAt = v => (h - 18) - (Math.max(0, Math.min(yMax, v)) / yMax) * (h - 32);
+      if (dangerY !== undefined) {
+        const yd = yAt(dangerY);
+        ctx.fillStyle = 'rgba(185,56,44,0.10)'; ctx.fillRect(16, yd, w - 28, h - 18 - yd);
+        ctx.strokeStyle = '#B9382C'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(16, yd); ctx.lineTo(w - 12, yd); ctx.stroke(); ctx.setLineDash([]);
+      }
+      lines.forEach(l => {
+        ctx.strokeStyle = l.color; ctx.lineWidth = l.w || 2.8;
+        if (l.dash) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        l.data.forEach((v, i) => i === 0 ? ctx.moveTo(xAt(i), yAt(v)) : ctx.lineTo(xAt(i), yAt(v)));
+        ctx.stroke(); ctx.setLineDash([]);
+      });
+    }
+
+    function drawBathtub() {
+      const inflow = parseInt(document.getElementById('bt-in').value, 10);
+      const outflow = parseInt(document.getElementById('bt-out').value, 10);
+      document.getElementById('bt-in-v').textContent = inflow + '%';
+      document.getElementById('bt-out-v').textContent = outflow + '%';
+      let stock = 30; const sh = [];
+      for (let t = 0; t <= 45; t++) {
+        sh.push(stock);
+        const curIn = t < 15 ? 90 : inflow;
+        stock = Math.max(0, Math.min(100, stock + (curIn - outflow) * 0.065));
+      }
+      drawSimpleLines('bath-cv', [{ data: sh, color: '#1B3B6F', w: 3.2 }], 100);
+      const d = document.getElementById('bt-diag');
+      if (inflow > outflow) {
+        d.className = 'm-fb warn';
+        d.innerHTML = `<b>🛁 浴缸铁律验证！</b>第 15 天你把进水从 90% 砍到 ${inflow}%，但只要流入（${inflow}%）＞ 流出（${outflow}%），存量依然一路涨到 <b>${Math.round(sh[45])}%</b>！`;
+      } else if (inflow < outflow) {
+        d.className = 'm-fb good';
+        d.innerHTML = `<b>✓ 存量真正开始下降！</b>只有当流出（${outflow}%）大于流入（${inflow}%），存量才会回落至 ${Math.round(sh[45])}%。`;
+      } else {
+        d.className = 'm-fb';
+        d.innerHTML = `<b>⚖️ 动态平衡：</b>流入 = 流出（${inflow}%），存量稳稳锁定在 ${Math.round(sh[45])}%。`;
+      }
+    }
+
+    function drawMiniDelay() {
+      const react = parseFloat(document.getElementById('md-react').value);
+      const seePipe = document.getElementById('md-pipe').checked;
+      document.getElementById('md-val').textContent = `${react.toFixed(1)} 天`;
+      const deliv = 6, days = 65; let inv = 100, percDem = 10, pipe = Array(deliv).fill(10), stockouts = 0;
+      const invH = [], tgtH = [];
+      for (let t = 0; t <= days; t++) {
+        const dem = t >= 8 ? 11.5 : 10, tgt = percDem * 10;
+        invH.push(inv); tgtH.push(tgt);
+        const arr = pipe.shift();
+        if (inv + arr < dem - 0.01) stockouts++;
+        inv = Math.max(0, inv + arr - dem);
+        percDem += (dem - percDem) / 3;
+        const gap = seePipe ? (tgt + percDem * deliv) - (inv + pipe.reduce((a, b) => a + b, 0)) : (tgt - inv);
+        pipe.push(Math.max(0, percDem + gap / react));
+      }
+      const yMax = Math.max(180, Math.max(...invH) * 1.1);
+      drawSimpleLines('m-delay-cv', [
+        { data: tgtH, color: '#D97706', w: 1.8, dash: true },
+        { data: invH, color: stockouts > 0 ? '#B9382C' : '#1B3B6F', w: 2.8 }
+      ], yMax);
+      const amp = Math.round(Math.max(...invH.slice(8)) - Math.min(...invH.slice(8)));
+      const d = document.getElementById('md-diag');
+      if (seePipe) { d.className = 'm-fb good'; d.innerHTML = `<b>💡 第 6 级信息流生效！</b>看见在途订单后振幅仅 ${amp}，稳如泰山。`; }
+      else if (stockouts > 0 || amp > 75) { d.className = 'm-fb bad'; d.innerHTML = `<b>🚨 越心急越崩盘！</b>振幅 ${amp}${stockouts ? `、断货 ${stockouts} 天` : ''}。把滑块往右拖到 <b>7 天</b> 看看！`; }
+      else { d.className = 'm-fb good'; d.innerHTML = `<b>✓ 惊涛骇浪抚平！</b>放慢到 ${react} 天等在途落地再微调，振幅压低到 ${amp}，零断货。`; }
+    }
+
+    function drawSonar(skin) {
+      const eff = parseInt(document.getElementById('sn-eff').value, 10) / 100;
+      const sonar = document.getElementById('sn-on').checked;
+      const guard = document.getElementById('sn-guard').checked;
+      document.getElementById('sn-val').textContent = Math.round(eff * 100) + '%';
+      let stock = 85, dynE = eff, rest = false, tot = 0; const sh = [];
+      for (let t = 0; t <= 60; t++) {
+        if (guard) { if (stock < 38) rest = true; else if (stock > 62) rest = false; } else rest = false;
+        dynE = (!sonar && !guard) ? dynE + ((stock < 35 ? eff * 0.35 : eff) - dynE) * 0.28 : (rest ? eff * 0.18 : eff);
+        const catchable = sonar ? (stock > 2 ? 1 : stock / 2) : Math.min(1, stock / 55);
+        const harv = Math.min(stock, dynE * 24 * catchable);
+        sh.push(stock); tot += harv;
+        const allee = stock < 20 ? Math.pow(stock / 20, 2.2) : 1;
+        stock = Math.max(0, Math.min(100, stock + 0.45 * 0.95 * stock * (1 - stock / 100) * allee - harv));
+      }
+      drawSimpleLines('sn-cv', [{ data: sh, color: sh[60] < 15 ? '#B9382C' : '#1B3B6F', w: 3 }], 100, 20);
+      const d = document.getElementById('sn-diag');
+      if (sh[60] < 15) { d.className = 'm-fb bad'; d.innerHTML = `<b>🚨 碾穿 20% 红线永久崩盘！</b>累计总产出反而仅 ${Math.round(tot)}。打开下方「35% 红线硬熔断」对比总产出！`; }
+      else { d.className = 'm-fb good'; d.innerHTML = `<b>🌿 稳健永续！</b>剩余存量 ${Math.round(sh[60])}%，60 期累计总产出高达 <b>${Math.round(tot)}</b>！`; }
+    }
+
+    function drawErosion() {
+      const slide = parseInt(document.getElementById('er-slide').value, 10) / 100;
+      const bestOn = document.getElementById('er-best').checked;
+      document.getElementById('er-val').textContent = Math.round(slide * 100) + '%';
+      let g = 85, p = 76, best = 85; const gh = [], ph = [];
+      for (let w = 0; w <= 52; w++) {
+        gh.push(g); ph.push(p);
+        const shock = (w === 8 || w === 18) ? -8 : 0;
+        p = Math.max(10, Math.min(100, p + (g - p) * 0.16 - 4.4 + shock));
+        if (p > best) best = p;
+        g = bestOn ? Math.min(98, Math.max(g, best + 2)) : Math.max(15, g - Math.max(0, g - p) * slide * 0.22);
+      }
+      drawSimpleLines('er-cv', [{ data: gh, color: '#D97706', w: 2.2, dash: true }, { data: ph, color: '#1B3B6F', w: 3 }], 100, 45);
+      const d = document.getElementById('er-diag');
+      d.className = 'm-fb ' + (ph[52] < 50 ? 'bad' : ph[52] >= 75 ? 'good' : 'warn');
+      d.innerHTML = ph[52] < 50
+        ? `<b>🐸 温水煮青蛙成型：</b>目标从 85 滑到 ${Math.round(gh[52])}，实际表现跌到 ${Math.round(ph[52])} 分！把妥协度拉到 0% 或打开“向上锚定”。`
+        : `<b>⚓ 守住标杆成功：</b>第 52 周目标稳在 ${Math.round(gh[52])} 分，实际表现回升到 ${Math.round(ph[52])} 分！`;
+    }
+
+    function drawBurden() {
+      const fix = parseInt(document.getElementById('bd-fix').value, 10) / 100;
+      const fund = parseInt(document.getElementById('bd-fund').value, 10) / 100;
+      document.getElementById('bd-fix-v').textContent = Math.round(fix * 100) + '%';
+      document.getElementById('bd-fund-v').textContent = Math.round(fund * 100) + '%';
+      let cap = 68; const kh = [], ch = [];
+      for (let w = 0; w <= 52; w++) {
+        const af = w >= 30 ? 0 : fix;
+        kh.push(Math.max(5, Math.min(100, cap + af * 34 - 10)));
+        ch.push(cap);
+        cap = Math.max(4, Math.min(96, cap + fund * 2.15 * (w > 5 ? 1 : 0.4) - (af * 2.45 + 0.35)));
+      }
+      drawSimpleLines('bd-cv', [{ data: kh, color: '#1B3B6F', w: 3 }, { data: ch, color: '#B9382C', w: 2.4, dash: true }], 100, 25);
+      const d = document.getElementById('bd-diag');
+      d.className = 'm-fb ' + (ch[52] < 30 ? 'bad' : 'good');
+      d.innerHTML = ch[52] < 30
+        ? `<b>💉 救火成瘾雪崩：</b>前 25 周表面 KPI 光鲜，但红虚线（底层自愈力）萎缩到 ${Math.round(ch[52])} 分，第 30 周一停药瞬间崩盘！`
+        : `<b>🩺 双轨戒断成功：</b>底层自愈力重建到 ${Math.round(ch[52])} 分，第 30 周撤掉临时补丁依然稳健！`;
+    }
+
+    // ---------- Route A Interactive Lesson Engines (EP10 Unified V2 Benchmark) ----------
+    let curOptTrackIdx = 0;
+
+    function buildOptionalAudioHtml(card) {
+      const tracks = card.audioTracks || (card.audio ? [{ label: card.audioLabel || '🎧 可选听原声精讲', audio: card.audio, duration: card.duration, cues: card.cues }] : []);
+      if (!tracks.length) return '';
+      const t0 = tracks[0];
+      const dur = t0.duration ? Math.round(t0.duration) : 50;
+      const summaryLbl = tracks.length > 1 ? `🎧 可选听本步原声精讲（含 ${tracks.length} 段原声带字幕）` : t0.label;
+      return `
+        <div class="opt-audio-wrap">
+          <button class="opt-audio-toggle" onclick="toggleOptAudio()">
+            <span>${summaryLbl}</span>
+            <span id="opt-audio-chev">展开 ▾</span>
+          </button>
+          <div id="opt-audio-panel" class="opt-audio-panel">
+            ${tracks.length > 1 ? `
+              <div class="opt-track-tabs">
+                ${tracks.map((tr, i) => `<button class="opt-tr-btn ${i === 0 ? 'active' : ''}" id="opt-tr-${i}" onclick="selectOptTrack(${i})">${tr.label}</button>`).join('')}
+              </div>` : ''}
+            <div id="live-cap-bar" class="live-cap-bar idle">▶ 点击播放（${dur}秒原声，带实时同步字幕，不打断互动）</div>
+            <div class="story-controls">
+              <div class="sc-top">
+                <button id="sc-play-btn" class="sc-play" onclick="toggleStory()">▶</button>
+                <div class="sc-slider-wrap">
+                  <input id="sc-seek" class="sc-slider" type="range" min="0" max="${Math.ceil(t0.duration || 60)}" step="0.2" value="0" oninput="seekStory(this.value)" />
+                  <div class="sc-time"><span id="sc-cur">00:00</span><span id="sc-dur">${fmtTime(t0.duration || 60)}</span></div>
+                </div>
+                <button id="sc-rate-btn" class="sc-rate" onclick="cycleStoryRate()">${RATES[storyRateIdx]}x</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function setupOptionalAudio(card) {
+      curOptTrackIdx = 0;
+      const tracks = card.audioTracks || (card.audio ? [{ audio: card.audio }] : []);
+      if (!tracks.length) return;
+      storyAudio.src = tracks[0].audio;
+      storyAudio.playbackRate = RATES[storyRateIdx];
+    }
+
+    function selectOptTrack(idx) {
+      const card = curEp.cards[curCardIdx];
+      const tracks = card.audioTracks || [];
+      if (!tracks[idx]) return;
+      curOptTrackIdx = idx;
+      storyAudio.pause();
+      storyAudio.src = tracks[idx].audio;
+      storyAudio.currentTime = 0;
+      storyAudio.playbackRate = RATES[storyRateIdx];
+      tracks.forEach((_, i) => document.getElementById('opt-tr-' + i)?.classList.toggle('active', i === idx));
+      const seek = document.getElementById('sc-seek');
+      if (seek) { seek.max = Math.ceil(tracks[idx].duration || 60); seek.value = 0; }
+      const cur = document.getElementById('sc-cur');
+      if (cur) cur.textContent = '00:00';
+      const durEl = document.getElementById('sc-dur');
+      if (durEl) durEl.textContent = fmtTime(tracks[idx].duration || 60);
+      const cap = document.getElementById('live-cap-bar');
+      if (cap) { cap.classList.add('idle'); cap.textContent = `▶ 已切换：${tracks[idx].label}`; }
+      const btn = document.getElementById('sc-play-btn');
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '▶'; }
+      toggleStory();
+    }
+
+    function toggleOptAudio() {
+      const p = document.getElementById('opt-audio-panel');
+      const ch = document.getElementById('opt-audio-chev');
+      if (!p) return;
+      const opened = p.classList.toggle('open');
+      if (ch) ch.textContent = opened ? '收起 ▴' : '展开 ▾';
+    }
+
+    // 1. Hook Dilemma Engine
+    function pickHookOpt(idx) {
+      const card = curEp.cards[curCardIdx];
+      const opt = card.options[idx];
+      card.options.forEach((o, i) => {
+        const btn = document.getElementById('hk-opt-' + i);
+        if (!btn) return;
+        btn.classList.remove('ok', 'bad', 'hint-ok');
+        if (i === idx) btn.classList.add(o.good ? 'ok' : 'bad');
+        else if (!opt.good && o.good) btn.classList.add('hint-ok');
+      });
+      const fb = document.getElementById('hook-fb');
+      if (fb) {
+        fb.style.display = 'block';
+        fb.className = 'm-fb ' + (opt.good ? 'good' : 'warn');
+        fb.innerHTML = opt.fb;
+      }
+      const mn = document.getElementById('hook-model-note');
+      if (mn) mn.style.display = 'block';
+      const nextBtn = document.getElementById('lo-next');
+      if (nextBtn) {
+        nextBtn.className = 'btn-next good';
+        nextBtn.textContent = '带着撤单案，潜入冰山深查 →';
+      }
+    }
+
+    // 2. System Iceberg Engine (Main Case + Book v02 River/Econometrics)
+    let iceState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+    const ICE_DATA = [
+      {
+        name: '主线案件：昨夜大客户撤单案',
+        layers: [
+          {
+            badge: '① 事件层 · 杠杆威力 ★☆☆☆☆',
+            cls: 'bad',
+            slice: '<b>水面表象：</b>昨夜年付百万的头号大客户在群里发火解约，销售骂产品不好用、研发委屈“我们修 Bug 速度都翻倍了”。',
+            bad: '全员开批斗会查“昨天谁接的电话”、扣当事人绩效、写封道歉信草草收场——只看孤立事件，毫无预见性。',
+            good: '立刻按下追责暂停键，顺着撤单案往水下问：“这真是孤立倒霉事，还是过去一年反复重演的同一种曲线？”'
+          },
+          {
+            badge: '② 行为趋势层 · 杠杆威力 ★★★☆☆',
+            cls: 'warn',
+            slice: '<b>历史曲线：</b>拉出过去 12 个月数据吓了一跳——每逢季度末冲单后的<b>第 6 周</b>，客户投诉与撤单都会准时出现尖峰！',
+            bad: '只做统计外推：“那下季度第 6 周提前多排两班客服接电话灭火。”（只盯统计相关，治标不治本）',
+            good: '顺着 6 周延迟继续下潜：“为什么偏偏滞后 6 周爆雷？季度末究竟是什么底层结构在悄悄造单？”'
+          },
+          {
+            badge: '③ 系统结构层 · 杠杆威力 ★★★★★',
+            cls: 'good',
+            slice: '<b>底层回路：</b>销售只按“季度签单额”拿提成 → 季末狂画大饼透支承诺 → 交付缺少对齐 → 上线第 6 周落差爆发 → 研发被迫救火！',
+            bad: '只考核研发把修 Bug 从 2 天压到 1 天，却完全不动“销售提成与交付验收脱钩”的底层结构。',
+            good: '直击结构改连接：20% 销售尾款提成与“上线 60 天零重大落差验收”挂钩 + 交付前强制 1 页纸预期确认单！'
+          }
+        ]
+      },
+      {
+        name: '原书对照：河流洪旱与计量公式失效（v02）',
+        layers: [
+          {
+            badge: '① 事件层 · 晚间新闻与股评视角',
+            cls: 'bad',
+            slice: '<b>原书例证：</b>“今天美元跌了所以股市涨了”“昨天上游发洪水了”“某球队赢球了”——孤立事件就像只看明天天气不看气候。',
+            bad: '天天跟着单日新闻情绪追涨杀跌，或发一次洪水就临时堆一次沙袋。',
+            good: '把孤立事件连成时间轴：追问过去 10 年同一条河流、同一组指标的历史行为趋势。'
+          },
+          {
+            badge: '② 行为趋势层 · 计量统计的盲区',
+            cls: 'warn',
+            slice: '<b>原书例证：</b>连成历史曲线后发现：这条河近年雨季越来越涝、旱季越来越旱；或者公司连续 3 年客单价阶梯下滑。',
+            bad: '梅多斯提醒：很多计量经济学模型只盯流量间的统计相关——一旦底层存量与结构变了，过去灵验的公式瞬间全废！',
+            good: '不仅知其然（趋势），更要潜到底座查清存量与反馈结构，做到知其所以然！'
+          },
+          {
+            badge: '③ 系统结构层 · 森林蓄水与存量结构',
+            cls: 'good',
+            slice: '<b>原书例证：</b>挖到结构层才发现：上游植被被砍伐导致“土壤蓄水存量”暴跌，雨水存不住于是雨季暴洪、旱季干涸。',
+            bad: '只修高下游堤坝，不恢复上游土壤蓄水存量，洪旱反差只会愈演愈烈。',
+            good: '画清存量、流量和反馈回路：恢复上游林地蓄水存量，同时缓解雨季洪峰与旱季干涸！'
+          }
+        ]
+      }
+    ];
+
+    function setIceCase(cIdx) {
+      iceState.caseIdx = cIdx;
+      [0, 1].forEach(i => document.getElementById('ice-c-' + i)?.classList.toggle('active', i === cIdx));
+      renderIcebergDetail();
+    }
+
+    function pickIceLayer(lIdx) {
+      iceState.layer = lIdx;
+      iceState.seen[lIdx] = true;
+      [0, 1, 2].forEach(i => {
+        const el = document.getElementById('ice-l-' + i);
+        if (!el) return;
+        el.classList.toggle('active', i === lIdx);
+        el.classList.toggle('seen', iceState.seen[i]);
+        const ck = el.querySelector('.ice-check');
+        if (ck) ck.textContent = iceState.seen[i] ? '✓ 已探测' : '点我下潜';
+      });
+      const cnt = iceState.seen.filter(Boolean).length;
+      const cntEl = document.getElementById('ice-seen-cnt');
+      if (cntEl) cntEl.textContent = cnt === 3 ? '3/3 全部穿透 ✓' : `已下潜 ${cnt}/3`;
+      if (cnt === 3) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '穿透冰山 3 层！看老板如何开错猛药 →'; }
+      }
+      renderIcebergDetail();
+    }
+
+    function renderIcebergDetail() {
+      const host = document.getElementById('ice-detail');
+      if (!host) return;
+      const item = ICE_DATA[iceState.caseIdx].layers[iceState.layer];
+      const allSeen = iceState.seen.every(Boolean);
+      host.innerHTML = `
+        <div class="m-fb ${item.cls}" style="margin-bottom:9px;">
+          <div style="font-size:11.5px; font-weight:900; margin-bottom:4px;">${item.badge}</div>
+          <div>${item.slice}</div>
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-card bad">
+            <div class="cmp-tag">✕ 平庸救火反应</div>
+            <div>${item.bad}</div>
+          </div>
+          <div class="cmp-card good">
+            <div class="cmp-tag">✓ 系统下潜提问</div>
+            <div>${item.good}</div>
+          </div>
+        </div>
+        <div style="font-size:11.8px; color:#526170; font-weight:700; margin-top:9px; padding:7px 10px; background:var(--paper); border-radius:9px;">
+          ${allSeen
+            ? '🏆 <b>线索① 锁定！</b>记得也可以切上方「📖 原书对照」看看为什么计量统计公式一遇结构变化就会全废。'
+            : '👇 继续点击冰山水面下的「② 行为趋势层」与「③ 系统结构层」，把昨夜撤单案一挖到底！'}
+        </div>`;
+    }
+
+    // 3. Nonlinear Cliff + Loop Dominance Shift (DDT Volcano) Engine
+    let nlSkin = 'ads';
+    let nlCliffSeen = false;
+    let nlDdtSeen = false;
+
+    const NL_SKINS = {
+      ads: {
+        sliderLbl: '补偿补贴 + 广告轰炸加码强度',
+        ddtLbl: '☠️ 连续 3 季靠砸钱补偿续命（触发主导回路切换）',
+        ddtSub: '模拟原书 v04：毒死老客自然口碑与自驱复购，系统坐上火山口',
+        xMid: '50% 甜蜜区',
+        xHigh: '100% 刷屏反感'
+      },
+      farm: {
+        sliderLbl: '化肥施用量 / 高速车流密度（v03）',
+        ddtLbl: '☠️ 连年超标浓肥破坏土壤微生态（生态主导权切换）',
+        ddtSub: '土壤自然肥力归零：停肥立刻绝收，继续加肥成本飙升仍减产',
+        xMid: '50% 增产/畅通',
+        xHigh: '100% 烧苗/彻底堵死'
+      },
+      ddt: {
+        sliderLbl: '北美林区 DDT 杀虫剂喷洒强度（v04）',
+        ddtLbl: '☠️ 连年狂喷 DDT 毒死鸟类/蜘蛛/寄生蜂天敌！',
+        ddtSub: '主导回路切换：继续耗资千万喷药勉强续命，一旦停药虫害立刻毁灭森林',
+        xMid: '50% 喷药续命',
+        xHigh: '100% 剧毒反噬'
+      }
+    };
+
+    function setNlSkin(skin) {
+      nlSkin = skin;
+      ['ads', 'farm', 'ddt'].forEach(k => document.getElementById('nl-s-' + k)?.classList.toggle('active', k === skin));
+      const meta = NL_SKINS[skin];
+      const lbl = document.getElementById('nl-slider-lbl');
+      const dLbl = document.getElementById('nl-ddt-lbl');
+      const dSub = document.getElementById('nl-ddt-sub');
+      if (lbl) lbl.textContent = meta.sliderLbl;
+      if (dLbl) dLbl.textContent = meta.ddtLbl;
+      if (dSub) dSub.textContent = meta.ddtSub;
+      const cb = document.getElementById('nl-ddt');
+      if (cb && skin === 'ddt' && !cb.checked) {
+        cb.checked = true;
+      }
+      drawNonlinear();
+    }
+
+    function nonlinearRealVal(x, shifted = false) {
+      if (!shifted) {
+        if (x <= 55) return x * 1.12;
+        if (x <= 70) {
+          const u = (x - 55) / 15;
+          return 61.6 + 11.4 * Math.sin(u * Math.PI * 0.5);
+        }
+        const d = (x - 70) / 30;
+        return 73 - 102 * Math.pow(d, 1.65);
+      }
+      // Volcano / Loop-Dominance Shift curve (DDT tragedy!):
+      // Stopping the drug (low x) => catastrophic pest/churn collapse (-48)!
+      // Heavy spraying (x=55..72) => burns huge money just to limp barely above 0 (+12)!
+      // Over-spraying (x>75) => crashes negative again!
+      if (x < 55) {
+        const u = x / 55;
+        return -48 + 58 * Math.pow(u, 0.85);
+      }
+      if (x <= 72) {
+        const u = (x - 55) / 17;
+        return 10 + 5 * Math.sin(u * Math.PI);
+      }
+      const d = (x - 72) / 28;
+      return 10 - 52 * Math.pow(d, 1.5);
+    }
+
+    function drawNonlinear() {
+      const sl = document.getElementById('nl-slide');
+      const cv = document.getElementById('nl-cv');
+      const cb = document.getElementById('nl-ddt');
+      if (!sl || !cv) return;
+      const xVal = parseInt(sl.value, 10);
+      const shifted = !!(cb && cb.checked);
+      document.getElementById('nl-val').textContent = xVal + '%';
+      document.getElementById('nl-ddt-box')?.classList.toggle('on', shifted);
+
+      const linVal = Math.round(xVal * 1.15);
+      const realVal = Math.round(nonlinearRealVal(xVal, shifted));
+      const gap = realVal - linVal;
+
+      const kLin = document.getElementById('nl-k-lin');
+      const kReal = document.getElementById('nl-k-real');
+      const kGap = document.getElementById('nl-k-gap');
+      if (kLin) kLin.textContent = '+' + linVal;
+      if (kReal) {
+        kReal.textContent = (realVal >= 0 ? '+' : '') + realVal;
+        kReal.className = 'kpi-val ' + (realVal < 15 ? 'bad' : (xVal > 68 || shifted ? 'amber' : 'good'));
+      }
+      if (kGap) {
+        kGap.textContent = (gap >= 0 ? '+' : '') + gap;
+        kGap.className = 'kpi-val ' + (gap < -25 ? 'bad' : (gap < -8 ? 'amber' : ''));
+      }
+
+      if (xVal >= 76) nlCliffSeen = true;
+      if (shifted) nlDdtSeen = true;
+      if (nlCliffSeen || nlDdtSeen) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) {
+          nextBtn.className = 'btn-next good';
+          nextBtn.textContent = (nlCliffSeen && nlDdtSeen)
+            ? '断崖 + 火山口全掌握！进入最终边界破案 →'
+            : '已触发反噬！继续试开关或进入边界破案 →';
+        }
+      }
+
+      const ctx = cv.getContext('2d');
+      const w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 44, padR = 18, padT = 28, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yMin = -55, yMax = 125;
+      const xPx = v => padL + (v / 100) * plotW;
+      const yPx = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+      // Shaded zone
+      if (shifted) {
+        ctx.fillStyle = 'rgba(185,56,44,0.11)';
+        ctx.fillRect(xPx(0), yPx(0), plotW, yPx(yMin) - yPx(0));
+      } else {
+        ctx.fillStyle = 'rgba(185,56,44,0.09)';
+        ctx.fillRect(xPx(70), padT, xPx(100) - xPx(70), plotH);
+      }
+
+      // Grid lines
+      ctx.strokeStyle = '#E6E0D4'; ctx.lineWidth = 1;
+      [-40, 0, 40, 80, 120].forEach(yv => {
+        const py = yPx(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = '#738291'; ctx.font = '11px Consolas, sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), padL - 6, py + 4);
+      });
+      ctx.strokeStyle = '#B8AFA0'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, yPx(0)); ctx.lineTo(w - padR, yPx(0)); ctx.stroke();
+
+      // Vertical marker
+      ctx.strokeStyle = 'rgba(185,56,44,0.5)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(xPx(70), padT); ctx.lineTo(xPx(70), padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#B9382C'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(shifted ? '🌋 火山口：停药即毁灭，猛喷仅续命' : '⚠ 临界拐点 70%', shifted ? xPx(52) : xPx(70), padT - 9);
+
+      // Linear expectation dashed line
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.moveTo(xPx(0), yPx(0)); ctx.lineTo(xPx(100), yPx(115)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (shifted) {
+        // Ghost of old healthy curve so user sees the structural collapse!
+        ctx.strokeStyle = 'rgba(15,76,92,0.24)'; ctx.lineWidth = 2.2; ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const px = xPx(i), py = yPx(nonlinearRealVal(i, false));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Collapsed Volcano Curve in bold crimson
+        ctx.strokeStyle = '#B9382C'; ctx.lineWidth = 3.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const px = xPx(i), py = yPx(nonlinearRealVal(i, true));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else {
+        // Standard healthy nonlinear curve
+        ctx.strokeStyle = '#1B3B6F'; ctx.lineWidth = 3.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const px = xPx(i), py = yPx(nonlinearRealVal(i, false));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Highlight cliff drop segment
+        ctx.strokeStyle = '#B9382C'; ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        for (let i = 70; i <= 100; i++) {
+          const px = xPx(i), py = yPx(nonlinearRealVal(i, false));
+          if (i === 70) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Cursor & cognitive gap bar
+      const cx = xPx(xVal), cyLin = yPx(xVal * 1.15), cyReal = yPx(nonlinearRealVal(xVal, shifted));
+      ctx.strokeStyle = 'rgba(185,56,44,0.65)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx, cyLin); ctx.lineTo(cx, cyReal); ctx.stroke();
+
+      ctx.fillStyle = '#D97706';
+      ctx.beginPath(); ctx.arc(cx, cyLin, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.fillStyle = (shifted || xVal > 70) ? '#B9382C' : '#1B3B6F';
+      ctx.beginPath(); ctx.arc(cx, cyReal, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Legend & X labels
+      const sk = NL_SKINS[nlSkin];
+      ctx.fillStyle = '#D97706'; ctx.font = 'bold 11.2px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('--- 线性直觉', padL + 6, padT + 14);
+      ctx.fillStyle = shifted ? '#B9382C' : '#1B3B6F';
+      ctx.fillText(shifted ? '━━ 主导权切换后（火山口）' : '━━ 真实非线性曲线', padL + 86, padT + 14);
+      ctx.fillStyle = '#526170'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(shifted ? '0% 停药崩盘' : '投入 0%', xPx(9), h - 10);
+      ctx.fillText(sk.xMid, xPx(50), h - 10);
+      ctx.fillText(sk.xHigh, xPx(88), h - 10);
+
+      // Diagnosis text
+      const d = document.getElementById('nl-diag');
+      if (shifted) {
+        d.className = 'm-fb bad';
+        if (xVal < 45) {
+          d.innerHTML = nlSkin === 'ddt'
+            ? `<b>🌋 停药瞬间毁灭！（净产出 ${realVal}）</b>鸟类、蜘蛛等天敌已被 DDT 一锅端，一旦停药色卷蛾立刻吃光整片森林！把滑块往右拉到 60% 看看“勉强续命”的绝境。`
+            : nlSkin === 'farm'
+              ? `<b>🌋 停肥立刻绝收！（净产出 ${realVal}）</b>土壤自然微生态被连年浓肥摧毁，一降投入产量直接跌穿零线！`
+              : `<b>🌋 一停补贴客户雪崩！（净产出 ${realVal}）</b>连砸 3 季赔款补贴毒死了老客自驱复购（系统天敌），现在一停补贴投诉与流失瞬间跌穿零线！`;
+        } else {
+          d.innerHTML = nlSkin === 'ddt'
+            ? `<b>🌋 坐上火山口勉强续命！（投入 ${xVal}%，净产出仅 ${realVal}）</b>这就是原书 v04 的「主导地位转换」：林业局被迫年烧千万美元狂喷剧毒农药，只能换来微弱喘息，停又停不得！`
+            : `<b>🌋 坐上火山口！（投入 ${xVal}%，偏差 ${gap}）</b>自然调节回路已被线性猛药杀死——继续疯狂烧钱补贴/广告，也只能换来微弱喘息，彻底丧失利润空间！`;
+        }
+      } else if (xVal <= 55) {
+        d.className = 'm-fb';
+        d.innerHTML = nlSkin === 'farm'
+          ? `<b>🌱 线性增产区（${xVal}%）：</b>施 10 斤肥多收 2 斗、车少时多几辆车车速不变——大脑就在这里养成了“越多越好”的错觉！<b>往右拉过 75% 看断崖！</b>`
+          : `<b>😌 线性舒适区（${xVal}%）：</b>少量精准广告唤起好感、适度关怀稳住客户，投入与回报看似成正比。<b>把滑块拉过 75%，再试试打开上方「☠️ 连砸猛药」开关！</b>`;
+      } else if (xVal <= 72) {
+        d.className = 'm-fb warn';
+        d.innerHTML = nlSkin === 'farm'
+          ? `<b>⚠ 逼近密度/吸收临界点（${xVal}%）：</b>土壤快吸不动了，高速车距已逼近极限——再多挤一点就会瞬间突变！`
+          : `<b>⚠ 逼近饱和拐点（${xVal}%）：</b>老板要砸 3 倍预算，可精准受众已见顶，边际收益开始钝化，再加码即将断崖反噬！`;
+      } else {
+        d.className = 'm-fb bad';
+        d.innerHTML = nlSkin === 'farm'
+          ? `<b>🚨 断崖突变！（${xVal}%，偏差 ${gap}）</b>300 斤化肥活活烧死庄稼、高速多挤几辆车直接从时速 100 暴跌到 0 彻底堵死！`
+          : `<b>🚨 老板的 3 倍错药引爆断崖！（${xVal}%，偏差 ${gap}）</b>铺天盖地广告引发全网反感、疯狂补贴招来羊毛党，ROI 暴跌！<b>现在点上方「☠️ 连砸猛药」看更可怕的“主导回路切换”！</b>`;
+      }
+    }
+
+    // 4. Boundary Zoom Lens Engine (Main Case + Book v05/v06 Highway Paradox + v08 Hardin Quote)
+    let bndCase = 'main';
+    let bndLevel = 0;
+    let bndSeen = [true, false, false];
+
+    const BND_CASES = {
+      main: {
+        centerTitle: '研发修 Bug',
+        centerSub: '速度翻倍 2x ✓',
+        loopLabel: '⚡ 真正制造投诉与撤单的隐藏回路',
+        midNodes: ['销售过度承诺', '客户预期拉满', '交付上手断层', '客户投诉撤单'],
+        outerNodes: ['美联储加息', '宏观 GDP', 'AI 焦虑', '上游芯片', '行业寒冬', '竞品 PR'],
+        narrowLbl: '窄边界：只看研发部',
+        rightLbl: '恰当边界：端到端客户闭环',
+        wideLbl: '过宽边界：塞进一切宏观噪声（分析瘫痪）',
+        meta: [
+          {
+            statusCls: 's-narrow',
+            statusTxt: '🔴 过窄边界：真凶藏在云朵背后，客户投诉依然 +5%',
+            scope: '只框住了【研发修 Bug】一个孤立部门，把销售、交付、客户预期全当成“不管我的外部云朵 ☁️”。',
+            cost: '研发疯狂加班把修复时间砍半，结果内部效能拿了 A，头号大客户照样昨夜撤单！',
+            hardin: true,
+            rule: '<b>梅多斯边界法则①（v05）：</b>别小看流程图两端简化的“云朵”，无数灾难就藏在云朵背后！'
+          },
+          {
+            statusCls: 's-right',
+            statusTxt: '🟢 恰当边界：隐藏红线闭环现形！终于破案！',
+            scope: '刚好向外扩一圈：把【销售过度承诺 → 客户预期拉满 → 交付上手断层 → 研发修 Bug → 客户投诉撤单】完整请进边界，同时把宏观大盘大方化简为云。',
+            cost: '彻底破案！不用逼研发卷到 4 小时，只加“售前 1 页预期对齐单 + 交付 7 日上手陪跑”，立刻切断撤单主回路！',
+            hardin: true,
+            rule: '<b>梅多斯边界法则②（v06）：</b>每面对一个新问题，先忘掉旧部门墙，只把影响显著的核心回路请进边界！'
+          },
+          {
+            statusCls: 's-wide',
+            statusTxt: '🟠 过宽边界：38 条无关因素淹没杠杆，开会 3 小时零行动',
+            scope: '把美联储加息、全球 GDP、AI 焦虑、行业寒冬全塞进同一张蜘蛛网，美其名曰“全局系统思维”。',
+            cost: '这就是梅多斯痛批的<b>“我的模型比你的大”学术傲慢陷阱（v06）</b>：信号全被噪声淹没，最后得出“大环境不行没办法”，彻底分析瘫痪！',
+            hardin: false,
+            rule: '<b>梅多斯边界法则③（v06）：</b>系统思考不是把全世界都画进图里，而是有勇气把次要变量大方简化为云朵。'
+          }
+        ]
+      },
+      highway: {
+        centerTitle: '猛修城市快速路',
+        centerSub: '车道翻倍扩容 ✓',
+        loopLabel: '⚡ 原书 v05 经典悖论：修路引来更猛堵车回路',
+        midNodes: ['短期通行变快', '沿线狂建新楼盘', '郊区购车通勤暴增', '快速路重新堵死'],
+        outerNodes: ['国际油价', '宏观 GDP', '电池路线', '汇率波动', '老龄化率', '外贸顺差'],
+        narrowLbl: '窄边界：只看交通局修路',
+        rightLbl: '恰当边界：交通 + 地产开发闭环',
+        wideLbl: '过宽边界：画成百页宏观蜘蛛网（分析瘫痪）',
+        meta: [
+          {
+            statusCls: 's-narrow',
+            statusTxt: '🔴 窄边界惨剧：花百亿修完快速路，3 年后堵得比原来更死',
+            scope: '交通局只框住【修快速路拓宽车道】，把沿线土地规划和地产开发全甩在“云朵 ☁️”外面不管。',
+            cost: '通车头半年畅通无阻，结果沿线立刻冒出一大片新楼盘，车流翻倍涌入，快速路重新堵得水泄不通！',
+            hardin: true,
+            rule: '<b>原书 v05 警钟：</b>汽车排气管连着你的鼻子，公园栅栏挡不住酸雨——真实世界本无绝对边界！'
+          },
+          {
+            statusCls: 's-right',
+            statusTxt: '🟢 恰当边界：把“沿线地产+公交配套”请进同一张图！',
+            scope: '打破交通局与规划局的部门墙，把【修路 → 通行变快 → 沿线开发 → 车流暴增】请进同一边界，提前同步布局轨道交通与拥堵收费。',
+            cost: '看清诱导需求闭环后，不再陷入“越堵越修、越修越堵”的死循环，用高杠杆规则稳住城市通勤。',
+            hardin: true,
+            rule: '<b>原书 v06 境界：</b>不死守过去的政治边界、部门墙或学科壁垒，按当前核心问题动态重划边界！'
+          },
+          {
+            statusCls: 's-wide',
+            statusTxt: '🟠 过宽边界：从国际油价论证到人口老龄化，方案难产 5 年',
+            scope: '把国际油价、新能源电池路线、全球汇率全画进治堵模型，画了 8 页密密麻麻的蜘蛛网。',
+            cost: '泥沙俱下、信息过载——真正该立刻协调的“地产开发与公交配套”反而被淹没，掉进“我的模型比你的大”陷阱！',
+            hardin: false,
+            rule: '<b>原书 v06 原则：</b>只请对当前治堵影响显著的回路进边界，国际油价与汇率大方化简为云朵。'
+          }
+        ]
+      }
+    };
+
+    function setBoundaryCase(cKey) {
+      bndCase = cKey;
+      document.getElementById('bnd-c-main')?.classList.toggle('active', cKey === 'main');
+      document.getElementById('bnd-c-highway')?.classList.toggle('active', cKey === 'highway');
+      pickBoundary(bndLevel);
+    }
+
+    function renderBoundarySvg(lv) {
+      const cfg = BND_CASES[bndCase];
+      const showMid = lv >= 1;
+      const showWide = lv === 2;
+      const box = lv === 0
+        ? { x: 180, y: 94, w: 160, h: 94, stroke: '#B9382C', fill: 'rgba(185,56,44,0.06)', lbl: cfg.narrowLbl }
+        : lv === 1
+          ? { x: 84, y: 42, w: 352, h: 204, stroke: '#1E7A5F', fill: 'rgba(30,122,95,0.07)', lbl: cfg.rightLbl }
+          : { x: 10, y: 10, w: 500, h: 270, stroke: '#D97706', fill: 'rgba(217,119,6,0.06)', lbl: cfg.wideLbl };
+
+      const midOp = showMid ? 1 : 0.25;
+      const wideOp = showWide ? 0.92 : 0.14;
+      const loopColor = lv === 1 ? '#B9382C' : (lv === 2 ? '#94A3B8' : '#CBD5E1');
+      const loopW = lv === 1 ? 3 : 1.6;
+      const [m0, m1, m2, m3] = cfg.midNodes;
+      const [o0, o1, o2, o3, o4, o5] = cfg.outerNodes;
+
+      return `
+        <svg class="bnd-svg" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${loopColor}"/>
+            </marker>
+          </defs>
+
+          <g opacity="${wideOp}">
+            ${showWide ? `
+              <line x1="52" y1="42" x2="148" y2="82" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="468" y1="42" x2="372" y2="82" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="48" y1="246" x2="148" y2="206" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="472" y1="246" x2="372" y2="206" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="260" y1="26" x2="260" y2="112" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="52" y1="145" x2="195" y2="145" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="468" y1="145" x2="325" y2="145" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3"/>
+            ` : ''}
+            <g fill="#FEF5E6" stroke="#D97706" stroke-width="1.2">
+              <rect x="16" y="24" width="66" height="26" rx="13"/><rect x="438" y="24" width="66" height="26" rx="13"/>
+              <rect x="14" y="132" width="62" height="26" rx="13"/><rect x="444" y="132" width="62" height="26" rx="13"/>
+              <rect x="16" y="238" width="68" height="26" rx="13"/><rect x="436" y="238" width="68" height="26" rx="13"/>
+            </g>
+            <g fill="#92400E" font-size="10.5" font-weight="700" text-anchor="middle">
+              <text x="49" y="41">${o0}</text><text x="471" y="41">${o1}</text>
+              <text x="45" y="149">${o2}</text><text x="475" y="149">${o3}</text>
+              <text x="50" y="255">${o4}</text><text x="470" y="255">${o5}</text>
+            </g>
+          </g>
+
+          <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="16"
+                fill="${box.fill}" stroke="${box.stroke}" stroke-width="2.6" stroke-dasharray="8 5"/>
+          <text x="${box.x + 12}" y="${box.y + 18}" fill="${box.stroke}" font-size="11.2" font-weight="800">${box.lbl}</text>
+
+          <g opacity="${midOp}">
+            <path d="M 196 84 L 316 84" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 374 108 L 374 176" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 316 202 L 196 202" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            <path d="M 145 176 L 145 108" stroke="${loopColor}" stroke-width="${loopW}" fill="none" marker-end="url(#arr-red)"/>
+            ${lv === 1 ? `<text x="260" y="75" fill="#B9382C" font-size="10.8" font-weight="900" text-anchor="middle">${cfg.loopLabel}</text>` : ''}
+
+            <rect x="92" y="64" width="104" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="144" y="88" fill="#1B2632" font-size="11.5" font-weight="800" text-anchor="middle">${m0}</text>
+
+            <rect x="322" y="64" width="104" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="374" y="88" fill="#1B2632" font-size="11.5" font-weight="800" text-anchor="middle">${m1}</text>
+
+            <rect x="322" y="182" width="104" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="374" y="206" fill="#1B2632" font-size="11.5" font-weight="800" text-anchor="middle">${m2}</text>
+
+            <rect x="92" y="182" width="104" height="40" rx="10" fill="${lv === 1 ? '#FDEEEC' : '#F1F5F9'}" stroke="${lv === 1 ? '#B9382C' : '#94A3B8'}" stroke-width="1.8"/>
+            <text x="144" y="206" fill="#B9382C" font-size="11.5" font-weight="900" text-anchor="middle">${m3}</text>
+          </g>
+
+          ${lv === 0 ? `
+            <text x="192" y="64" font-size="15" text-anchor="middle">☁️</text>
+            <text x="422" y="64" font-size="15" text-anchor="middle">☁️</text>
+            <text x="422" y="182" font-size="15" text-anchor="middle">☁️</text>
+            <text x="192" y="182" font-size="15" text-anchor="middle">☁️</text>
+          ` : ''}
+
+          <rect x="196" y="122" width="128" height="48" rx="12" fill="#1B3B6F" stroke="#FDE68A" stroke-width="2.2"/>
+          <text x="260" y="144" fill="#FFFEFA" font-size="12" font-weight="900" text-anchor="middle">${cfg.centerTitle}</text>
+          <text x="260" y="161" fill="#FDE68A" font-size="10.5" font-weight="800" text-anchor="middle">${cfg.centerSub}</text>
+        </svg>`;
+    }
+
+    function pickBoundary(lv) {
+      bndLevel = lv;
+      bndSeen[lv] = true;
+      [0, 1, 2].forEach(i => document.getElementById('bnd-b-' + i)?.classList.toggle('active', i === lv));
+      const m = BND_CASES[bndCase].meta[lv];
+      const st = document.getElementById('bnd-status');
+      if (st) { st.className = 'bnd-status ' + m.statusCls; st.textContent = m.statusTxt; }
+      const host = document.getElementById('bnd-svg-host');
+      if (host) host.innerHTML = renderBoundarySvg(lv);
+      const det = document.getElementById('bnd-detail');
+      if (det) {
+        const explored = bndSeen.filter(Boolean).length;
+        det.innerHTML = `
+          <div class="s-card" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; color:#526170; margin-bottom:4px;">🔭 当前边界框住了什么</div>
+            <div style="font-size:13.2px;">${m.scope}</div>
+          </div>
+          <div class="m-fb ${lv === 1 ? 'good' : (lv === 0 ? 'bad' : 'warn')}" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; margin-bottom:3px;">真实系统后果</div>
+            <div>${m.cost}</div>
+          </div>
+          <div class="s-note" style="margin-bottom:0;">
+            ${m.rule}
+            <div style="font-size:11.5px; color:#526170; margin-top:5px;">${explored === 3 ? '🏆 3 种边界全部对比完毕！主线大案告破！' : `已对比 ${explored}/3 种边界，点上方按钮全部体验一次`}</div>
+          </div>
+          ${m.hardin ? `<div class="hardin-box"><b>💎 哈丁金句（原书 v08）：</b>根本没有什么“意料之外的副作用”！所谓副作用，不过是因为我们边界划得太窄，闭眼不看的那部分主要结果罢了。</div>` : ''}`;
+      }
+      if (bndSeen[1] && bndSeen.filter(Boolean).length >= 2) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '主线大案告破！去打 2 场换皮实战 →'; }
+      }
+    }
+
+    // 5. Dual Transfer Quiz Engine
+    let quizSolved = {};
+    function pickQuizPairOpt(qi, oi) {
+      const card = curEp.cards[curCardIdx];
+      const q = card.quizzes[qi];
+      const opt = q.options[oi];
+      q.options.forEach((o, i) => {
+        const btn = document.getElementById(`qp-${qi}-${i}`);
+        if (!btn) return;
+        btn.classList.remove('ok', 'bad', 'hint-ok');
+        if (i === oi) btn.classList.add(o.good ? 'ok' : 'bad');
+        else if (!opt.good && o.good) btn.classList.add('hint-ok');
+      });
+      const fb = document.getElementById(`qp-fb-${qi}`);
+      if (fb) {
+        fb.style.display = 'block';
+        fb.className = 'm-fb ' + (opt.good ? 'good' : 'bad');
+        fb.innerHTML = opt.fb;
+      }
+      quizSolved[qi] = true;
+      document.getElementById(`qcard-${qi}`)?.classList.add('solved');
+      const doneCnt = Object.keys(quizSolved).length;
+      const totalQ = card.quizzes.length;
+      const prog = document.getElementById('qp-prog');
+      if (prog) prog.textContent = doneCnt === totalQ ? `过关进度：${doneCnt} / ${totalQ} 全部攻克 ✓` : `过关进度：${doneCnt} / ${totalQ}`;
+      if (doneCnt === totalQ) {
+        const nextBtn = document.getElementById('lo-next');
+        if (nextBtn) { nextBtn.className = 'btn-next good'; nextBtn.textContent = '2/2 闯关完成，领取通关沉淀 →'; }
+      }
+    }
+
+    // ---------- Universal Data-Driven Interactive Engines (All 30 Episodes!) ----------
+    // Engine A: Generic Real-Time System Dynamics Canvas Simulator (10 real physics models)
+    function runSimModel(model, v, lever) {
+      const N = 50;
+      const a = [], b = [];
+      const u = v / 100;
+      let k0 = '', k1 = '', k2 = '', tone = 'good', dangerY = 20, yMax = 100;
+
+      if (model === 'bottleneck_flow') {
+        // EP02 & EP35: Breakfast factory limiting step vs pouring resources into non-bottlenecks
+        let out = 34, queue = 38;
+        for (let t = 0; t <= N; t++) {
+          a.push(out); b.push(queue);
+          if (lever) {
+            queue = Math.max(12, queue - 0.65);
+            out = Math.min(95, out + (94 - out) * 0.09);
+          } else {
+            queue = Math.min(96, 32 + u * 62);
+            out = Math.max(16, Math.min(46, 36 + u * 8 - (u > 0.65 ? (u - 0.65) * 35 : 0)));
+          }
+        }
+        k0 = Math.round(a[N]) + '总产出'; k1 = Math.round(b[N]) + '%瓶颈堆积'; k2 = lever ? '限制步骤突破' : (u > 0.65 ? '非瓶颈狂堆卡死' : '流程受限');
+        tone = lever ? 'good' : (u > 0.65 ? 'bad' : 'warn');
+      } else if (model === 'inspect_cost') {
+        // EP03: Late rework cost explosion vs Lowest-value-stage in-process inspection
+        let qual = 60, cost = 25;
+        for (let t = 0; t <= N; t++) {
+          a.push(qual); b.push(cost);
+          if (lever) {
+            cost = Math.max(12, cost - 0.25);
+            qual = Math.min(96, qual + (95 - qual) * 0.085);
+          } else {
+            cost = Math.min(98, 20 + u * 76);
+            qual = Math.max(10, Math.min(68, 62 - u * 48));
+          }
+        }
+        k0 = Math.round(a[N]) + '交付质量'; k1 = Math.round(b[N]) + '返工成本'; k2 = lever ? '低价拦截稳赢' : (a[N] < 28 ? '十倍返工雪崩' : '隐患漏网');
+        tone = lever ? 'good' : (a[N] < 28 ? 'bad' : 'warn');
+      } else if (model === 'paired_kpi') {
+        // EP04: Single KPI gaming vs Paired indicators (Quantity x Quality)
+        let realV = 50, fakeV = 45;
+        for (let t = 0; t <= N; t++) {
+          a.push(realV); b.push(fakeV);
+          if (lever) {
+            fakeV = Math.min(92, 50 + (90 - 50) * (t / N));
+            realV = Math.min(94, realV + (93 - realV) * 0.085);
+          } else {
+            fakeV = Math.min(98, 45 + u * 52);
+            realV = Math.max(8, Math.min(62, 54 - u * 44));
+          }
+        }
+        k0 = Math.round(a[N]) + '真实价值'; k1 = Math.round(b[N]) + '纸面KPI'; k2 = lever ? '指标配对均衡' : (a[N] < 25 ? '单指标刷歪崩坏' : '暗藏副作用');
+        tone = lever ? 'good' : (a[N] < 25 ? 'bad' : 'warn');
+      } else if (model === 'mgr_leverage') {
+        // EP06, EP07, EP08, EP36: Solo hero overtime vs High-leverage team multiplier
+        let teamOut = 32, soloBurn = 40;
+        for (let t = 0; t <= N; t++) {
+          a.push(teamOut); b.push(soloBurn);
+          if (lever) {
+            soloBurn = Math.max(25, soloBurn - 0.35);
+            teamOut = Math.min(96, teamOut + (95 - teamOut) * 0.09);
+          } else {
+            soloBurn = Math.min(98, 35 + u * 62);
+            teamOut = Math.max(12, Math.min(48, 38 - (u > 0.6 ? (u - 0.6) * 48 : 0)));
+          }
+        }
+        k0 = Math.round(a[N]) + '团队总产出'; k1 = Math.round(b[N]) + '%经理亲自救火'; k2 = lever ? '10倍杠杆腾飞' : (u > 0.65 ? '负杠杆拖垮团队' : '个人天花板');
+        tone = lever ? 'good' : (u > 0.65 ? 'bad' : 'warn');
+      } else if (model === 'meeting_1on1') {
+        // EP09, EP10, EP11: Interruptions & $2000 meetings vs 90-min 1on1 + batching
+        let focus = 42, drain = 35;
+        for (let t = 0; t <= N; t++) {
+          a.push(focus); b.push(drain);
+          if (lever) {
+            drain = Math.max(14, drain - 0.48);
+            focus = Math.min(94, focus + (93 - focus) * 0.085);
+          } else {
+            drain = Math.min(98, 28 + u * 68);
+            focus = Math.max(8, Math.min(54, 48 - u * 38));
+          }
+        }
+        k0 = Math.round(a[N]) + '两周对齐产出'; k1 = Math.round(b[N]) + '%水会干扰损耗'; k2 = lever ? '1on1高杠杆稳态' : (a[N] < 24 ? '时间全被水会烧光' : '频繁被打断');
+        tone = lever ? 'good' : (a[N] < 24 ? 'bad' : 'warn');
+      } else if (model === 'mbo_okr') {
+        // EP14 & EP15: Planning without today's action vs MBO/OKR rapid feedback
+        let align = 34, drift = 42;
+        for (let t = 0; t <= N; t++) {
+          a.push(align); b.push(drift);
+          if (lever) {
+            drift = Math.max(10, drift - 0.7);
+            align = Math.min(95, align + (94 - align) * 0.09);
+          } else {
+            drift = Math.min(96, 30 + u * 64);
+            align = Math.max(10, Math.min(50, 44 - u * 30));
+          }
+        }
+        k0 = Math.round(a[N]) + '目标达成度'; k1 = Math.round(b[N]) + '%航线偏离'; k2 = lever ? 'OKR高频纠偏' : (a[N] < 24 ? '年底才发现跑偏' : '规划脱离今天');
+        tone = lever ? 'good' : (a[N] < 24 ? 'bad' : 'warn');
+      } else if (model === 'trm_match') {
+        // EP24, EP25, EP37: Mismatched management style (or AI TRM) vs Dynamic TRM calibration
+        let perf = 46, err = 30;
+        for (let t = 0; t <= N; t++) {
+          a.push(perf); b.push(err);
+          if (lever) {
+            err = Math.max(8, err - 0.5);
+            perf = Math.min(96, perf + (95 - perf) * 0.09);
+          } else {
+            err = Math.min(96, 22 + u * 72);
+            perf = Math.max(8, Math.min(58, 52 - u * 42));
+          }
+        }
+        k0 = Math.round(a[N]) + '任务胜任度'; k1 = Math.round(b[N]) + '%失控/学费风险'; k2 = lever ? 'TRM精准匹配' : (a[N] < 24 ? '放手翻车客户买单' : '风格错配摩擦');
+        tone = lever ? 'good' : (a[N] < 24 ? 'bad' : 'warn');
+      } else if (model === 'review_lag') {
+        // EP26 & EP27: Potential trap & Peter Principle vs Output+Process dual review
+        let orgQ = 52, misp = 28;
+        for (let t = 0; t <= N; t++) {
+          a.push(orgQ); b.push(misp);
+          if (lever) {
+            misp = Math.max(10, misp - 0.4);
+            orgQ = Math.min(94, orgQ + (93 - orgQ) * 0.085);
+          } else {
+            misp = Math.min(95, 22 + u * 70);
+            orgQ = Math.max(12, Math.min(58, 54 - u * 38));
+          }
+        }
+        k0 = Math.round(a[N]) + '团队战斗力'; k1 = Math.round(b[N]) + '%错位晋升率'; k2 = lever ? '产出流程双校准' : (a[N] < 26 ? '彼得原理全面平庸' : '滞后盲评');
+        tone = lever ? 'good' : (a[N] < 26 ? 'bad' : 'warn');
+      } else if (model === 'comp_recycle') {
+        // EP31: Rigid promotion deadlock vs Merit bonus + Grove Recycling
+        let morale = 48, stuck = 36;
+        for (let t = 0; t <= N; t++) {
+          a.push(morale); b.push(stuck);
+          if (lever) {
+            stuck = Math.max(10, stuck - 0.6);
+            morale = Math.min(94, morale + (93 - morale) * 0.085);
+          } else {
+            stuck = Math.min(96, 28 + u * 66);
+            morale = Math.max(12, Math.min(56, 52 - u * 36));
+          }
+        }
+        k0 = Math.round(a[N]) + '组织活水度'; k1 = Math.round(b[N]) + '%高位卡死率'; k2 = lever ? '绩效+再回收盘活' : (a[N] < 26 ? '能人流失庸才占坑' : '激励失灵');
+        tone = lever ? 'good' : (a[N] < 26 ? 'bad' : 'warn');
+      } else {
+        // training_roi (EP32 & EP34): Skipping training vs Manager-led training 1hr -> 200hr leverage
+        let cap = 36, pit = 45;
+        for (let t = 0; t <= N; t++) {
+          a.push(cap); b.push(pit);
+          if (lever) {
+            pit = Math.max(10, pit - 0.75);
+            cap = Math.min(96, cap + (95 - cap) * 0.092);
+          } else {
+            pit = Math.min(96, 35 + u * 60);
+            cap = Math.max(14, Math.min(48, 42 - u * 24));
+          }
+        }
+        k0 = Math.round(a[N]) + '团队复利能力'; k1 = Math.round(b[N]) + '%重复踩坑率'; k2 = lever ? '培训200倍杠杆' : (a[N] < 26 ? '天天救火没完没了' : '能力停滞');
+        tone = lever ? 'good' : (a[N] < 26 ? 'bad' : 'warn');
+      }
+      return { a, b, k0, k1, k2, tone, dangerY, yMax };
+    }
+
+    function drawGenericSim() {
+      const card = curEp.cards[curCardIdx];
+      const sl = document.getElementById('gsim-slide');
+      const cb = document.getElementById('gsim-lever');
+      const cv = document.getElementById('gsim-cv');
+      if (!card || !sl || !cv) return;
+      const v = parseInt(sl.value, 10);
+      const lever = !!(cb && cb.checked);
+      document.getElementById('gsim-val').textContent = v + (card.sliderUnit ?? '%');
+      document.getElementById('gsim-lev-box')?.classList.toggle('on', lever);
+
+      const res = runSimModel(card.model, v, lever);
+      const k0 = document.getElementById('gsim-k0');
+      const k1 = document.getElementById('gsim-k1');
+      const k2 = document.getElementById('gsim-k2');
+      if (k0) { k0.textContent = res.k0; k0.className = 'kpi-val ' + (res.tone === 'bad' ? 'bad' : (res.tone === 'good' ? 'good' : 'amber')); }
+      if (k1) { k1.textContent = res.k1; k1.className = 'kpi-val amber'; }
+      if (k2) { k2.textContent = res.k2; k2.className = 'kpi-val ' + (res.tone === 'bad' ? 'bad' : (res.tone === 'good' ? 'good' : 'amber')); }
+
+      const ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+      ctx.clearRect(0, 0, w, h);
+      const padL = 38, padR = 16, padT = 28, padB = 26;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const n = res.a.length;
+      const xPx = i => padL + (i / Math.max(1, n - 1)) * plotW;
+      const yPx = val => padT + ((res.yMax - Math.max(0, Math.min(res.yMax, val))) / res.yMax) * plotH;
+
+      // Grid
+      ctx.strokeStyle = '#E6E0D4'; ctx.lineWidth = 1;
+      [0, 25, 50, 75, 100].forEach(yv => {
+        const py = yPx(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = '#738291'; ctx.font = '10.5px Consolas, sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), padL - 5, py + 3);
+      });
+
+      if (res.dangerY !== undefined) {
+        const yd = yPx(res.dangerY);
+        ctx.fillStyle = 'rgba(185,56,44,0.09)'; ctx.fillRect(padL, yd, plotW, yPx(0) - yd);
+        ctx.strokeStyle = 'rgba(185,56,44,0.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, yd); ctx.lineTo(w - padR, yd); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      // Curve B (dashed amber)
+      ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      res.b.forEach((val, i) => i === 0 ? ctx.moveTo(xPx(i), yPx(val)) : ctx.lineTo(xPx(i), yPx(val)));
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Curve A (bold teal/emerald/crimson)
+      ctx.strokeStyle = res.tone === 'bad' ? '#B9382C' : (lever ? '#1E7A5F' : '#1B3B6F');
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      res.a.forEach((val, i) => i === 0 ? ctx.moveTo(xPx(i), yPx(val)) : ctx.lineTo(xPx(i), yPx(val)));
+      ctx.stroke();
+
+      // Legend & X axis (dynamically spaced so long labels never touch)
+      const legA = card.legendA || '━━ 主系统状态';
+      const legB = card.legendB || '--- 暗线/压力';
+      ctx.font = 'bold 11.2px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = res.tone === 'bad' ? '#B9382C' : (lever ? '#1E7A5F' : '#1B3B6F');
+      ctx.fillText(legA, padL + 6, padT - 10);
+      const legBx = padL + 6 + Math.max(152, ctx.measureText(legA).width + 20);
+      ctx.fillStyle = '#D97706';
+      ctx.fillText(legB, Math.min(w - 150, legBx), padT - 10);
+      ctx.fillStyle = '#526170'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('起点 T0', xPx(2), h - 8);
+      ctx.fillText('中期演进', xPx(Math.floor(n / 2)), h - 8);
+      ctx.fillText('长期结果 T50', xPx(n - 4), h - 8);
+
+      const d = document.getElementById('gsim-diag');
+      if (d) {
+        if (lever) {
+          d.className = 'm-fb good';
+          d.innerHTML = card.diagLever;
+          const nb = document.getElementById('lo-next');
+          if (nb) { nb.className = 'btn-next good'; nb.textContent = '已亲测高杠杆反转，进入下一机关 →'; }
+        } else if (v >= 65 || res.tone === 'bad') {
+          d.className = 'm-fb bad';
+          d.innerHTML = card.diagHigh;
+        } else {
+          d.className = 'm-fb warn';
+          d.innerHTML = card.diagLow;
+        }
+      }
+    }
+
+    // Engine B: Generic Multi-Layer Explorer (Iceberg / Leverage Ladder / Structural Rings)
+    let glState = { caseIdx: 0, layer: 0, seen: [true, false, false] };
+
+    function setGenericLayerCase(cIdx) {
+      const card = curEp.cards[curCardIdx];
+      if (!card || !card.cases || !card.cases[cIdx]) return;
+      glState.caseIdx = cIdx;
+      card.cases.forEach((_, i) => document.getElementById('gl-c-' + i)?.classList.toggle('active', i === cIdx));
+      const lys = card.cases[cIdx].layers;
+      lys.forEach((ly, li) => {
+        const t = document.getElementById('gl-lt-' + li);
+        const s = document.getElementById('gl-ls-' + li);
+        if (t) t.textContent = ly.title;
+        if (s) s.textContent = ly.sub;
+      });
+      renderGenericLayerDetail();
+    }
+
+    function pickGenericLayer(lIdx) {
+      const card = curEp.cards[curCardIdx];
+      const lCnt = card.cases[0].layers.length;
+      glState.layer = lIdx;
+      glState.seen[lIdx] = true;
+      for (let i = 0; i < lCnt; i++) {
+        const el = document.getElementById('gl-l-' + i);
+        if (!el) continue;
+        el.classList.toggle('active', i === lIdx);
+        el.classList.toggle('seen', glState.seen[i]);
+        const ck = el.querySelector('.ice-check');
+        if (ck) ck.textContent = glState.seen[i] ? '✓ 已探测' : '点我探测';
+      }
+      const cnt = glState.seen.filter(Boolean).length;
+      const cntEl = document.getElementById('gl-seen-cnt');
+      if (cntEl) cntEl.textContent = cnt === lCnt ? `${lCnt}/${lCnt} 全部穿透 ✓` : `已探测 ${cnt}/${lCnt}`;
+      if (cnt === lCnt) {
+        const nb = document.getElementById('lo-next');
+        if (nb) { nb.className = 'btn-next good'; nb.textContent = `全部 ${lCnt} 层穿透！进入下一步 →`; }
+      }
+      renderGenericLayerDetail();
+    }
+
+    function renderGenericLayerDetail() {
+      const card = curEp.cards[curCardIdx];
+      const host = document.getElementById('gl-detail');
+      if (!card || !host) return;
+      const item = card.cases[glState.caseIdx].layers[glState.layer];
+      const allSeen = glState.seen.every(Boolean);
+      host.innerHTML = `
+        <div class="m-fb ${item.cls || 'warn'}" style="margin-bottom:9px;">
+          <div style="font-size:11.5px; font-weight:900; margin-bottom:4px;">${item.badge}</div>
+          <div>${item.slice}</div>
+        </div>
+        <div class="cmp-grid">
+          <div class="cmp-card bad">
+            <div class="cmp-tag">✕ 表层惯性误区</div>
+            <div>${item.bad}</div>
+          </div>
+          <div class="cmp-card good">
+            <div class="cmp-tag">✓ 系统高杠杆动作</div>
+            <div>${item.good}</div>
+          </div>
+        </div>
+        <div style="font-size:11.8px; color:#526170; font-weight:700; margin-top:9px; padding:7px 10px; background:var(--paper); border-radius:9px;">
+          ${allSeen
+            ? '🏆 <b>全部层次穿透完成！</b>也可以切换上方「📖 原书对照」标签对比梅多斯原书经典案例。'
+            : '👇 点击左侧每一层逐一探测，亲眼对比不同层级的杠杆落差！'}
+        </div>`;
+    }
+
+    // Engine C: Generic 3-Mode Interactive SVG Causal Loop Surgery
+    let gloopSeen = [true, false, false];
+
+    function renderGenericLoopSvg(md) {
+      const tone = md.loopTone || 'bad';
+      const loopColor = tone === 'good' ? '#1E7A5F' : (tone === 'warn' ? '#D97706' : '#B9382C');
+      const nodeBg = tone === 'good' ? '#EAF6F1' : (tone === 'warn' ? '#FEF5E6' : '#FDEEEC');
+      const boxStroke = loopColor;
+      const boxFill = tone === 'good' ? 'rgba(30,122,95,0.06)' : (tone === 'warn' ? 'rgba(217,119,6,0.06)' : 'rgba(185,56,44,0.06)');
+      const [n0, n1, n2, n3] = md.nodes || ['节点A', '节点B', '节点C', '节点D'];
+      const mkId = 'garr-' + tone;
+      return `
+        <svg class="bnd-svg" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="${mkId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="${loopColor}"/>
+            </marker>
+          </defs>
+          <rect x="28" y="20" width="464" height="240" rx="18" fill="${boxFill}" stroke="${boxStroke}" stroke-width="2.4" stroke-dasharray="8 5"/>
+          <text x="260" y="44" fill="${loopColor}" font-size="12" font-weight="900" text-anchor="middle">${md.loopLabel || '系统因果回路'}</text>
+
+          <path d="M 186 78 L 326 78" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 400 102 L 400 176" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 326 202 L 186 202" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+          <path d="M 120 176 L 120 102" stroke="${loopColor}" stroke-width="3" fill="none" marker-end="url(#${mkId})"/>
+
+          <rect x="54" y="58" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="120" y="84" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n0}</text>
+
+          <rect x="334" y="58" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="400" y="84" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n1}</text>
+
+          <rect x="334" y="182" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="400" y="208" fill="#1B2632" font-size="12.5" font-weight="800" text-anchor="middle">${n2}</text>
+
+          <rect x="54" y="182" width="132" height="42" rx="11" fill="${nodeBg}" stroke="${loopColor}" stroke-width="1.9"/>
+          <text x="120" y="208" fill="${loopColor}" font-size="12.5" font-weight="900" text-anchor="middle">${n3}</text>
+
+          <rect x="186" y="114" width="148" height="52" rx="13" fill="#1B3B6F" stroke="#FDE68A" stroke-width="2.2"/>
+          <text x="260" y="137" fill="#FFFEFA" font-size="12.5" font-weight="900" text-anchor="middle">${md.centerTitle || '核心动作'}</text>
+          <text x="260" y="155" fill="#FDE68A" font-size="10.8" font-weight="800" text-anchor="middle">${md.centerSub || ''}</text>
+        </svg>`;
+    }
+
+    function pickGenericLoop(idx) {
+      const card = curEp.cards[curCardIdx];
+      if (!card || !card.modes || !card.modes[idx]) return;
+      gloopSeen[idx] = true;
+      card.modes.forEach((_, i) => document.getElementById('gloop-b-' + i)?.classList.toggle('active', i === idx));
+      const m = card.modes[idx];
+      const st = document.getElementById('gloop-status');
+      if (st) { st.className = 'bnd-status ' + (m.statusCls || 's-narrow'); st.textContent = m.statusTxt; }
+      const host = document.getElementById('gloop-svg-host');
+      if (host) host.innerHTML = renderGenericLoopSvg(m);
+      const det = document.getElementById('gloop-detail');
+      if (det) {
+        const exp = gloopSeen.filter(Boolean).length;
+        const tot = card.modes.length;
+        det.innerHTML = `
+          <div class="s-card" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; color:#526170; margin-bottom:4px;">🔭 当前结构与连接</div>
+            <div style="font-size:13.2px;">${m.scope}</div>
+          </div>
+          <div class="m-fb ${m.loopTone === 'good' ? 'good' : (m.loopTone === 'bad' ? 'bad' : 'warn')}" style="margin-bottom:9px;">
+            <div style="font-size:11.5px; font-weight:900; margin-bottom:3px;">真实系统后果</div>
+            <div>${m.cost}</div>
+          </div>
+          <div class="s-note" style="margin-bottom:0;">
+            ${m.rule}
+            <div style="font-size:11.5px; color:#526170; margin-top:5px;">${exp === tot ? '🏆 全部模式对比完毕！进入换皮高压实战！' : `已对比 ${exp}/${tot} 种模式，点上方按钮切换体验`}</div>
+          </div>`;
+      }
+      if (gloopSeen[1] && gloopSeen.filter(Boolean).length >= 2) {
+        const nb = document.getElementById('lo-next');
+        if (nb) { nb.className = 'btn-next good'; nb.textContent = '已看穿因果回路！去打 2 场换皮实战 →'; }
+      }
+    }
+
+    // ---------- Podcast Album Tab (4 Dual-Host Episodes) ----------
+    const podAudio = document.getElementById('pod-audio');
+    const podSeek = document.getElementById('pod-seek');
+    let curPodIdx = 0;
+    let podRateIdx = 0;
+    let podAutoFollow = true;
+    let lastPodTurnIdx = -1;
+
+    function initPodcasts() {
+      const bar = document.getElementById('pod-ep-bar');
+      bar.innerHTML = BD.podcasts.map((p, i) =>
+        `<button class="pod-ep-pill ${i === 0 ? 'active' : ''}" id="pe-${i}" onclick="selectPodcast(${i})">${p.id.toUpperCase()} 交锋</button>`
+      ).join('');
+      if (BD.podcasts.length) selectPodcast(0, false);
+    }
+
+    function selectPodcast(idx, autoStart = false) {
+      curPodIdx = idx;
+      lastPodTurnIdx = -1;
+      document.querySelectorAll('.pod-ep-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const p = BD.podcasts[idx];
+      document.getElementById('pod-title').textContent = p.title;
+      document.getElementById('pod-live-spk').textContent = '🎧 林深 × 苏明 · 点击播放';
+      document.getElementById('pod-live-txt').textContent = p.subtitle;
+      document.getElementById('pod-dur').textContent = fmtTime(p.duration);
+      podSeek.max = Math.ceil(p.duration);
+      podSeek.value = 0;
+      document.getElementById('pod-cur').textContent = '00:00';
+      podAudio.src = p.audio;
+      podAudio.playbackRate = RATES[podRateIdx];
+      document.getElementById('pod-play-btn').textContent = '▶';
+      document.getElementById('script-list').innerHTML = p.turns.map(t => `
+        <div class="bubble role-${t.role}" id="turn-${t.idx}" onclick="jumpPod(${t.start})">
+          <div class="b-meta"><span class="b-spk-${t.role}">${t.speaker}</span><span class="b-time">${fmtTime(t.start)}</span></div>
+          <div class="b-txt">${t.text}</div>
+        </div>`).join('');
+      if (autoStart) togglePod();
+    }
+
+    function togglePod() {
+      if (podAudio.paused) {
+        podAudio.play().catch(() => {});
+        document.getElementById('pod-play-btn').textContent = '⏸';
+        const p = BD.podcasts[curPodIdx];
+        if ('mediaSession' in navigator && p) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: p.title, artist: '林深 × 苏明 · 《格鲁夫给经理人的第一课》双人交锋播客' });
+        }
+      } else {
+        podAudio.pause();
+        document.getElementById('pod-play-btn').textContent = '▶';
+      }
+    }
+    function skipPod(delta) { podAudio.currentTime = Math.max(0, Math.min(podAudio.duration || 300, podAudio.currentTime + delta)); }
+    function jumpPod(t) { podAudio.currentTime = t; if (podAudio.paused) togglePod(); }
+    function cyclePodRate() {
+      podRateIdx = (podRateIdx + 1) % RATES.length;
+      podAudio.playbackRate = RATES[podRateIdx];
+      document.getElementById('pod-rate-btn').textContent = RATES[podRateIdx] + 'x';
+    }
+    function togglePodFollow() {
+      podAutoFollow = !podAutoFollow;
+      document.getElementById('pod-follow-btn').classList.toggle('on', podAutoFollow);
+    }
+    podAudio.addEventListener('timeupdate', () => {
+      const p = BD.podcasts[curPodIdx]; if (!p) return;
+      const t = podAudio.currentTime;
+      podSeek.value = t;
+      document.getElementById('pod-cur').textContent = fmtTime(t);
+      const cur = p.turns.find(x => t >= x.start && t <= x.end + 0.35);
+      if (cur && cur.idx !== lastPodTurnIdx) {
+        lastPodTurnIdx = cur.idx;
+        document.getElementById('pod-live-spk').textContent = (cur.role === 'A' ? '🔷 ' : '🔶 ') + cur.speaker;
+        document.getElementById('pod-live-txt').textContent = cur.text;
+        document.querySelectorAll('.bubble.now').forEach(el => el.classList.remove('now'));
+        const el = document.getElementById('turn-' + cur.idx);
+        if (el) {
+          el.classList.add('now');
+          if (podAutoFollow && document.getElementById('pane-podcast').classList.contains('active')) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+    });
+    podAudio.addEventListener('ended', () => { document.getElementById('pod-play-btn').textContent = '▶'; });
+    podSeek.addEventListener('input', () => { lastPodTurnIdx = -1; podAudio.currentTime = parseFloat(podSeek.value); });
+
+    // ---------- Tab 3: If-Then / SM-2 All 30 / Notes ----------
+    function renderIfThen() {
+      document.getElementById('ifthen-list').innerHTML = ifThenList.map((it, i) => `
+        <div class="ifthen-card">
+          <div class="it-if">${it.ifTxt}</div>
+          <div class="it-then">${it.thenTxt}</div>
+          <div class="it-foot">
+            <span class="it-cnt">本周成功刹车：${it.hits || 0} 次</span>
+            <button class="it-hit-btn" onclick="hitTrigger(${i})">✓ 今日触发 +1</button>
+          </div>
+        </div>`).join('');
+    }
+    function hitTrigger(idx) { ifThenList[idx].hits = (ifThenList[idx].hits || 0) + 1; saveAll(); renderIfThen(); }
+    function addCustomTrigger() {
+      const ifT = prompt('输入触发场景（IF 遇到什么情况...）：', 'IF 我在会上感觉被挑衅想立刻反驳');
+      if (!ifT) return;
+      const thenT = prompt('输入替代动作（THEN 我立刻做什么...）：', 'THEN 先深吸一口气，问对方“你最担心出现什么结果？”');
+      if (!thenT) return;
+      ifThenList.unshift({ id: 'it_' + Date.now(), ifTxt: ifT, thenTxt: thenT, hits: 0 });
+      saveAll(); renderIfThen();
+    }
+    function exportWeeklyLog() {
+      const today = new Date().toISOString().slice(0, 10);
+      const md = `# 《格鲁夫给经理人的第一课》本周实战复盘（${today}）\n\n## If-Then 触发器打卡\n` +
+        ifThenList.map((it, i) => `${i+1}. **${it.ifTxt}** → ${it.thenTxt}（本周触发 **${it.hits || 0}** 次）`).join('\n');
+      navigator.clipboard?.writeText(md).catch(() => {});
+      const t = document.getElementById('log-toast'); t.style.opacity = '1'; setTimeout(() => t.style.opacity = '0', 2500);
+    }
+
+    function renderSm2List() {
+      const now = Date.now();
+      const dueCnt = getDueCards().length;
+      document.getElementById('sm2-summary').textContent = `共 30 张 · 当前到期 ${dueCnt} 张`;
+      document.getElementById('sm2-list').innerHTML = BD.situationalDeck.map((c, i) => {
+        const st = sm2State[c.id];
+        const isDue = !st || st.dueTs <= now;
+        const leftDays = st ? Math.max(1, Math.ceil((st.dueTs - now) / 86400000)) : 0;
+        return `
+          <div class="rev-card">
+            <div class="rev-meta">
+              <span style="color:#D97706;">#${String(c.num).padStart(2, '0')} · ${c.tag}</span>
+              <span class="${isDue ? 'rev-due-badge' : 'rev-ok-badge'}">${isDue ? '今日到期' : `${leftDays}天后复刷`}</span>
+            </div>
+            <div class="rev-q">${c.front}</div>
+            <div id="sm-ans-${i}" class="rev-ans">${c.back}</div>
+            <div class="rev-btns">
+              <button class="rev-btn" onclick="document.getElementById('sm-ans-${i}').classList.toggle('show')">👀 答案</button>
+              <button class="rev-btn warn" onclick="rateSm2('${c.id}', false); renderSm2List(); renderHome();">🤔 明天考</button>
+              <button class="rev-btn ok" onclick="rateSm2('${c.id}', true); renderSm2List(); renderHome();">⚡ 秒认出</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderNotesList() {
+      const entries = Object.entries(userNotes);
+      const box = document.getElementById('notes-list');
+      if (!entries.length) {
+        box.innerHTML = `<div class="s-card" style="text-align:center; padding:26px 14px; color:#526170;">还没有联想笔记。<br>每关通关时花 15 秒语音说一句“这集让我想到身边的哪件事”，就会自动沉淀在这里！</div>`;
+        return;
+      }
+      box.innerHTML = entries.map(([epId, txt]) => {
+        const ep = BD.episodes.find(e => e.id === epId);
+        return `<div class="s-card">
+          <div style="font-size:11.5px; font-weight:800; color:#D97706; margin-bottom:4px;">${epId} · ${ep ? ep.title : ''}</div>
+          <div style="font-size:14px; font-weight:600;">${txt}</div>
+        </div>`;
+      }).join('');
+    }
+    function exportNotesMd() {
+      const entries = Object.entries(userNotes);
+      const md = `# 《格鲁夫给经理人的第一课》我的实战联想法本\n\n` + entries.map(([ep, txt]) => `- **${ep}**：${txt}`).join('\n');
+      navigator.clipboard?.writeText(md).catch(() => {});
+      alert('已复制全部实战联想笔记 Markdown！');
+    }
+
+    // Keyboard shortcuts for tablet keyboard & desktop
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('lesson-overlay').classList.contains('open')) return;
+      if (e.key === 'ArrowRight' && curEp && curCardIdx < curEp.cards.length - 1) stepLesson(1, false);
+      else if (e.key === 'ArrowLeft' && curEp && curCardIdx > 0) stepLesson(-1, false);
+      else if (e.key === ' ' && curEp && curEp.cards[curCardIdx]?.type === 'story') { e.preventDefault(); toggleStory(); }
+      else if (e.key === 'Escape') closeLesson();
+    });
+
+    // Boot
+    initHomeControls();
+    initPodcasts();
+    renderHome();
+    renderIfThen();
+
+    // Optional deep-link hash support (#ep=EP10&step=2)
+    (function checkHashBoot() {
+      const h = (location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      const params = new URLSearchParams(h);
+      const epId = (params.get('ep') || '').toUpperCase();
+      const step = parseInt(params.get('step') || '0', 10) || 0;
+      if (epId && BD.episodes.some(e => e.id === epId)) {
+        openLesson(epId, step);
+      }
+    })();
+  </script>
+</body>
+</html>

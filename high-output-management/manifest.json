@@ -1,0 +1,10 @@
+{
+  "name": "《格鲁夫给经理人的第一课》38集实战微课",
+  "short_name": "格鲁夫第一课",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#1B3B6F",
+  "orientation": "any"
+}
